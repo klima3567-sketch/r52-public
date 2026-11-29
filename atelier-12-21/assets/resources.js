@@ -78,5 +78,6 @@ window.__resources = {
   "./Portfolio.dc.html": "ui/portfolio.txt?v=4fef54d2424f",
   "./Privacy.dc.html": "ui/privacy.txt?v=6b0c2a616e09",
   "./SiteFooter.dc.html": "ui/sitefooter.txt?v=d2a58aa9424a",
-  "./SiteHeader.dc.html": "ui/siteheader.txt?v=3e7aff062062"
+  "./SiteHeader.dc.html": "ui/siteheader.txt?v=3e7aff062062",
+  "a_city_of_london_vintage_suiting_jpg": "media/city-of-london-vintage-suiting.jpg?v=3fe7efda4182"
 };
