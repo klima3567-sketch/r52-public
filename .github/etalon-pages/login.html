@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#193a30">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SCRIPT_HASHES__; style-src 'unsafe-inline'; img-src data: blob:; frame-src 'self' about: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Вход в отчётность · Эталон</title>
+  <link rel="icon" type="image/svg+xml" href="__LOGO__">
+  <style>
+    :root{font:16px/1.48 Inter,"Segoe UI",Roboto,Arial,sans-serif;color:#1b332a;background:#edf2eb;color-scheme:light}
+    *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,input{font:inherit}
+    .entry{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;
+      background:linear-gradient(140deg,transparent 65%,#ccdaca66),repeating-linear-gradient(124deg,transparent 0 34px,#9fb8a00c 34px 35px),#edf2eb}
+    .card{width:min(100%,416px);background:#fff;border:1px solid #d3ded2;border-radius:20px;box-shadow:0 12px 50px #173a2b11;overflow:hidden}
+    .brand{display:flex;align-items:center;gap:12px;padding:24px 29px;background:#1a3b30;color:#f6faf1}
+    .brand img{width:41px;height:41px}.brand strong,.brand small{display:block}.brand strong{font-size:1.55rem;font-weight:720;letter-spacing:.095em;line-height:1.1}.brand small{font-size:.77rem;color:#c5d6c9}
+    .body{padding:27px 29px 30px}h1{margin:0 0 19px;font-size:1.82rem;line-height:1.14;letter-spacing:-.043em;font-weight:660}
+    form{display:grid;gap:15px}label{display:block;font-size:.88rem;font-weight:600;margin-bottom:5px}
+    .field{display:flex;align-items:stretch;border:1px solid #b8c8bb;background:#fff;border-radius:8px;overflow:hidden}
+    input{padding:10px 12px;width:100%;min-width:0;height:44px;background:transparent;color:#172e24;outline:0;border:0}
+    .field:focus-within{border-color:#38684d;box-shadow:0 0 0 3px #dce8dd}
+    .show{border:0;background:#f5f8f3;color:#476351;width:43px;cursor:pointer;display:grid;place-items:center;flex:none}
+    .show svg{width:19px;height:19px}.show b{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}button:focus-visible,a:focus-visible{outline:2px solid #d77f43;outline-offset:3px}
+    .primary{background:#28513d;color:white;border:1px solid #28513d;min-height:46px;border-radius:8px;font-weight:650;cursor:pointer;text-align:center;text-decoration:none;padding:9px 16px}
+    .primary:hover{background:#34624b}.primary:disabled{opacity:.68;cursor:progress}.message{margin:0;color:#9e332b;font-size:.87rem}.message:empty{display:none}
+    .workspace{position:fixed;inset:0}.workspace iframe{width:100%;height:100%;border:0;display:block;background:#f4f6f3}
+    @media(max-width:440px){.entry{padding:15px}.brand{padding:20px 21px}.body{padding:25px 21px}.card{border-radius:14px}}
+  </style>
+</head>
+<body>
+  <main class="entry" id="entry">
+    <div class="card">
+      <div class="brand"><img src="__LOGO__" alt=""><div><strong>ЭТАЛОН</strong><small>Строительная компания</small></div></div>
+      <div class="body">
+        <h1>Вход в отчётность</h1>
+        <form id="login" method="post">
+          <div><label for="account">Логин</label><div class="field"><input id="account" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="120"></div></div>
+          <div><label for="pass">Пароль</label><div class="field"><input id="pass" type="password" autocomplete="current-password" required maxlength="512">
+            <button type="button" class="show" id="show" aria-label="Показать пароль" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div></div>
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+          <button type="submit" class="primary" id="enter">Войти</button>
+        </form>
+        <a id="open-alone" class="primary" target="_blank" rel="noopener noreferrer" hidden>Открыть в отдельной вкладке</a>
+        <noscript><p>Для входа включите JavaScript в браузере.</p></noscript>
+      </div>
+    </div>
+  </main>
+  <div id="workspace" class="workspace" hidden></div>
+  <script type="application/json" id="sealed">__SEALED_BUNDLE__</script>
+  <script>__GATE_SCRIPT__</script>
+</body>
+</html>
