@@ -4,7 +4,7 @@
   const entry=$('entry'),form=$('login'),account=$('account'),pass=$('pass'),enter=$('enter'),message=$('message'),workspace=$('workspace');
   const enc=new TextEncoder(),dec=new TextDecoder();
   const vault=JSON.parse($('sealed').textContent);
-  const routes=new Set(['overview','marketing','sales','directions','control','archive','system']);
+  const routes=new Set(['overview','marketing','sales','directions','control','assistant','archive','system']);
   const storageId='etalon-pages-demo-edits-v1:'+vault.salt;
   const bundleContext=enc.encode('etalon/report-package/v1');
   const notesContext=enc.encode('etalon/local-demo-notes/v1');

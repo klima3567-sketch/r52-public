@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 from getpass import getpass
 
@@ -60,16 +61,34 @@ def assemble(dist):
 """
     markup = re.sub(r'\s*<script defer src="\./[^"]+"></script>', '', markup)
     markup = change(markup, '<link rel="stylesheet" href="./style.css">', '<style>\n'+style+'\n</style>')
+    markup = re.sub(r'<link rel="stylesheet" href="\./([\w-]+\.css)">',
+                    lambda m: '<style>\n'+(dist / m[1]).read_text()+'\n</style>', markup)
     markup = change(markup, '</body>', '<template id="access-context">@@ETALON_SESSION_CONFIG@@</template><script>'+source+'</script></body>')
     markup = markup.replace("./etalon.svg",logo)
     return {"page":markup,"demo":(dist / "demo.html").read_text()}, script_hash(source), logo
 
-def build(dist, target, login, password):
+def build(dist, target, login, password, previous=None):
     bundle, child_hash, logo = assemble(dist)
     data = gzip.compress(json.dumps(bundle,ensure_ascii=False,separators=(',',':')).encode(),mtime=0)
-    salt, iv = os.urandom(24), os.urandom(12)
-    secret=(login.strip().lower()+"\0"+password).encode()
+    old = None
+    salt = os.urandom(24)
+    if previous is not None:
+        match = re.search(r'<script type="application/json" id="sealed">([^<]+)</script>', previous.read_text())
+        if not match:
+            raise ValueError("Previous encrypted release is missing its envelope")
+        old = json.loads(match[1])
+        if old.get("version") != 1 or old["iterations"] != ITERATIONS:
+            raise ValueError("This previous release needs an explicit notes migration")
+        salt = base64.b64decode(old["salt"], validate=True)
+    secret=(unicodedata.normalize("NFKC", login.strip()).lower()+"\0"+password).encode()
     key=hashlib.pbkdf2_hmac("sha256",secret,salt,ITERATIONS,dklen=32)
+    iv = os.urandom(12)
+    if old is not None:
+        # Keep the existing browser-note key when the credentials still match.
+        old_iv = base64.b64decode(old["iv"], validate=True)
+        AESGCM(key).decrypt(old_iv, base64.b64decode(old["body"], validate=True), CONTEXT)
+        while iv == old_iv:
+            iv = os.urandom(12)
     sealed=AESGCM(key).encrypt(iv,data,CONTEXT)
     header={"version":1,"iterations":ITERATIONS,"salt":b64(salt),"iv":b64(iv),"body":b64(sealed)}
     gate = (HERE / "gate.js").read_text()
@@ -86,9 +105,10 @@ if __name__=="__main__":
     parser.add_argument("dist",type=Path)
     parser.add_argument("index",type=Path)
     parser.add_argument("--login",required=True)
+    parser.add_argument("--previous",type=Path,help="Previous release when keeping the login and existing browser notes")
     args=parser.parse_args()
     secret=getpass("Password for the published prototype: ")
     if len(secret)<20:
         raise SystemExit("Use a generated password of at least 20 characters.")
-    print("Encrypted release:",build(args.dist,args.index,args.login,secret),"bytes")
+    print("Encrypted release:",build(args.dist,args.index,args.login,secret,args.previous),"bytes")
 
