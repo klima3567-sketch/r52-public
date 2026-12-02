@@ -22,7 +22,7 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !mobileMenu.hidden) { showMenu(false); menuButton.focus(); }
   });
-  window.matchMedia('(max-width:780px)').addEventListener('change', () => showMenu(false));
+  window.matchMedia('(max-width:960px)').addEventListener('change', () => showMenu(false));
 
   const tabList = one('.example-picker');
   const tabs = all('[data-tab]', tabList);
