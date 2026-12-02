@@ -144,6 +144,42 @@ body{margin:0;background:#fff}
 .r52-promo .case-content[data-enter=true]{animation:case-enter .3s ease-out}
 @keyframes case-enter{from{transform:translateY(4px)}to{transform:none}}
 
+.r52-promo .consultation-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 19.5rem);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  align-items: center;
+  margin-top: clamp(1.2rem, 2.2vw, 2rem);
+  padding: clamp(1.5rem, 3.2vw, 3.15rem);
+  border: 1px solid #dcd7f0;
+  border-radius: 1.4rem;
+  background: linear-gradient(110deg, #f8f6ff, #ebe7fb);
+  scroll-margin-top: 1.5rem;
+}
+.r52-promo .consultation-copy h2 {
+  max-width: 24ch;
+  font-size: clamp(1.9rem, 2.7vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -.033em;
+  text-wrap: balance;
+}
+.r52-promo .consultation-copy p {
+  max-width: 57ch;
+  margin-top: .8rem;
+  color: var(--muted);
+  font-size: 1.06rem;
+  line-height: 1.45;
+}
+.r52-promo .consultation-btn { background: #35264d; color: #fff; }
+.r52-promo .consultation-btn:hover { background: #50346d; transform: translateY(-2px); }
+.r52-promo .consultation-action p {
+  max-width: 32ch;
+  margin-top: .65rem;
+  color: #5d526b;
+  font-size: .94rem;
+  line-height: 1.38;
+}
+
 .r52-promo .prize-section{padding:clamp(3.8rem,6.3vw,6.8rem) 0}
 .r52-promo .prize-stage{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr 1fr;border-radius:1.5rem;overflow:hidden;background:radial-gradient(ellipse at 78% 53%,#d1bafa 0%,transparent 42%),linear-gradient(100deg,#eee7fa 0%,#ece5f8 50%,#ded0f5 100%)}
 .r52-promo .prize-copy{align-self:center;padding:clamp(2rem,4.4vw,4.8rem);padding-right:0;z-index:1}
@@ -253,6 +289,9 @@ html.film-open{overflow:hidden}
   .r52-promo .timeline h3{font-size:1.25rem}.r52-promo .timeline li p{font-size:1rem}
   .r52-promo .step-date{font-size:.87rem}
   .r52-promo .example-lab{padding:1.1rem;border-radius:1.05rem}
+  .r52-promo .consultation-card{grid-template-columns:1fr;gap:1.15rem;padding:1.3rem;border-radius:1.05rem}
+  .r52-promo .consultation-copy h2{font-size:clamp(1.7rem,6.8vw,2.4rem)}
+  .r52-promo .consultation-btn{max-width:100%}
   .r52-promo .case-content{grid-template-columns:1fr;gap:1.25rem;margin-top:1.45rem}
   .r52-promo .example-picker a{font-size:.91rem;padding:.6rem .87rem}
   .r52-promo .case-story h3{font-size:1.85rem}
