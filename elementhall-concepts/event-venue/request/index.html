@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f8f6ee">
+<title>Уточнить дату и условия | Ивент-холл «Элемент»</title><meta name="description" content="Подготовка запроса на мероприятие и телефон менеджера ивент-холла «Элемент».">
+<link rel="stylesheet" href="../site.css"><link rel="icon" href="../assets/brandmark.webp" type="image/webp"><script src="../site.js" defer></script></head>
+<body><a href="#main" class="skip button">К содержанию</a>
+<header class="site-header"><div class="wrap head-row"><a class="brand" href="../" aria-label="Ивент-холл «Элемент», главная"><img src="../assets/brandmark.webp" alt="" width="36" height="36"><span><strong>ЭЛЕМЕНТ</strong><small>Ивент-холл</small></span></a>
+<nav id="site-nav" class="head-nav" aria-label="Основное меню"><a href="../events/">Мероприятия</a><a href="../halls/">Залы</a><a href="../services/">Оснащение</a><a href="../gallery/">Фото</a><a href="../contacts/">Контакты</a><a class="mobile-date" href="../request/">Уточнить дату</a></nav>
+<div class="head-right"><a class="mobile-call" href="tel:+79200323131" aria-label="Позвонить в «Элемент»">Позвонить</a><a class="button" href="../request/">Уточнить дату</a><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Меню</button></div></div></header><main id="main"><nav class="breadcrumbs wrap" aria-label="Хлебные крошки"><a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Уточнить дату</span></nav><section class="wrap page-intro"><div><h1>Уточнить дату и условия</h1></div><p class="lede">Укажите формат, число гостей и пожелания. С готовыми деталями проще уточнить доступность и договориться о просмотре.</p></section><style>
+.request-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.82fr);gap:clamp(1rem,3vw,2.4rem);align-items:start}
+.request-panel{background:#fffcf5;border:1px solid #dcd9cf;border-radius:20px;padding:clamp(1.05rem,3.8vw,2.8rem);min-width:0}
+.request-layout h2,.request-layout h3{margin:.25rem 0 .65rem;overflow-wrap:break-word}
+.request-panel>p{margin:0 0 1.4rem;max-width:48ch}
+.request-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem 1rem;margin:0 0 1.35rem}
+.request-fields .field{display:grid;align-content:start;gap:.45rem;min-width:0;margin:0}
+.request-fields .wide{grid-column:1/-1}
+.request-fields label,.request-preview label{font-size:.875rem;line-height:1.25;font-weight:650;color:#313829}
+.request-fields :is(input, select, textarea),.request-preview textarea{width:100%;min-width:0;min-height:48px;box-sizing:border-box;display:block;padding:.68rem .78rem;font:inherit;line-height:1.45;color:#252c23;background:#fffdf9;border:1px solid #a8ad99;border-radius:9px;resize:vertical}
+.request-fields input[type=date]{-webkit-appearance:none;appearance:none}
+.request-fields textarea{min-height:105px}
+.request-fields .hint,.request-copy-status{font-size:.83rem;color:#59614f;line-height:1.42;margin:0}
+.request-fields :is(select,input,textarea):focus-visible,.request-preview textarea:focus-visible{outline:2px solid #486049;outline-offset:2px}
+.request-footer,.request-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem .95rem}
+.request-footer{align-items:flex-start}
+.request-footer p{margin:0;flex:1 1 11rem;max-width:33ch;font-size:.81rem;line-height:1.45;color:#525c4c}
+.request-summary{display:grid;gap:1rem}
+.request-contact{padding:clamp(1.05rem,3vw,2.1rem);background:#26372a;border:1px solid #26372a;color:#fffaf0;border-radius:20px}
+.request-contact .eyebrow{color:#dbe4c8}
+.request-contact h2,.request-contact p{color:#fffaf0}
+.request-contact p{margin:0 0 1.15rem}
+.request-contact a.request-call{display:inline-flex;font-weight:650;line-height:1.1;font-size:clamp(1.15rem,2.5vw,1.75rem);letter-spacing:-.02em;color:#e9efcc;text-underline-offset:.18em}
+.request-contact a.request-call:focus-visible{outline:2px solid #e9efcc;outline-offset:4px}
+.request-contact .request-address{display:block;color:#fffaf0;margin-top:.85rem;font-size:.9rem;text-underline-offset:.18em}
+.request-preview{background:#eef1e6;border-color:#dbe0cf}
+.request-preview h2{scroll-margin:100px}
+.request-preview textarea{margin:.45rem 0 .85rem;min-height:155px;background:#fcfcf6}
+.request-copy-status{min-height:2em;margin-top:.65rem}
+@media (max-width:780px){.request-layout{grid-template-columns:minmax(0,1fr)}.request-summary{gap:.9rem}}
+@media (max-width:440px){.request-fields{grid-template-columns:minmax(0,1fr)}.request-fields .wide{grid-column:auto}.request-footer button,.request-actions .button{width:100%;justify-content:center}}
+</style>
+<section class="section wrap request-layout" aria-label="Параметры события и связь с площадкой">
+  <div class="request-panel">
+    <p class="eyebrow">Перед звонком</p>
+    <h2>Соберите детали мероприятия</h2>
+    <p>Менеджеру будет проще предложить зал и проверить дату, если известны формат, число гостей и нужное оборудование.</p>
+    <form id="event-brief" autocomplete="off">
+      <div class="request-fields">
+        <div class="field">
+          <label for="brief-event">Формат</label>
+          <select id="brief-event" required>
+            <option value="">Выберите формат</option>
+            <option value="corporate">Корпоратив</option>
+            <option value="conference">Конференция</option>
+            <option value="wedding">Свадьба</option>
+            <option value="birthday">День рождения</option>
+            <option value="banquet">Банкет</option>
+            <option value="graduation">Выпускной</option>
+            <option value="other">Другое мероприятие</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="brief-guests">Количество гостей</label>
+          <input id="brief-guests" type="number" min="1" step="1" inputmode="numeric" placeholder="Например, 80" required>
+        </div>
+        <div class="field">
+          <label for="brief-date">Желаемая дата</label>
+          <input id="brief-date" type="date" aria-describedby="brief-date-hint">
+          <p class="hint" id="brief-date-hint">Оставьте пустым, если дата обсуждается.</p>
+        </div>
+        <div class="field">
+          <label for="brief-hall">Предпочтительный зал</label>
+          <select id="brief-hall">
+            <option value="">Нужна помощь с выбором</option>
+            <option value="white">Большой белый зал</option>
+            <option value="restaurant">Ресторан «Элемент»</option>
+            <option value="vip">VIP-зал</option>
+            <option value="lounge">Панорамный лаундж</option>
+            <option value="karaoke">Караоке-холл</option>
+            <option value="training">Зал для обучения</option>
+            <option value="billiard">Бильярдный зал</option>
+          </select>
+        </div>
+        <div class="field wide">
+          <label for="brief-notes">Что важно для вашего события</label>
+          <textarea id="brief-notes" rows="3" enterkeyhint="done" maxlength="700" placeholder="Например, нужна театральная рассадка, звук и фуршет"></textarea>
+        </div>
+      </div>
+      <div class="request-footer">
+        <button class="button" type="submit">Собрать бриф</button>
+        <p>Бриф появится на этой странице. Свободную дату и стоимость можно уточнить по телефону.</p>
+      </div>
+    </form>
+    <noscript><p>Для подготовки брифа включите JavaScript. Сообщить параметры события можно по телефону <a href="tel:+79200323131">+7 (920) 032-31-31</a>.</p></noscript>
+  </div>
+  <div class="request-summary">
+    <aside class="request-contact" aria-labelledby="request-contact-title">
+      <p class="eyebrow">Ивент-холл «Элемент»</p>
+      <h2 id="request-contact-title">Обсудить дату и посмотреть залы</h2>
+      <p>Позвоните, чтобы уточнить наличие свободного зала, стоимость и время для просмотра площадки.</p>
+      <a class="request-call" href="tel:+79200323131">+7 (920) 032-31-31</a>
+      <a class="request-address" href="../contacts/">Нижний Новгород, Мещерский бульвар, 10Б</a>
+    </aside>
+    <div class="request-panel request-preview" id="brief-preview" hidden>
+      <h2 id="brief-title" tabindex="-1">Бриф для менеджера</h2>
+      <p>Скопируйте текст или держите его перед собой во время звонка.</p>
+      <label for="brief-ready">Параметры события</label>
+      <textarea id="brief-ready" readonly rows="6"></textarea>
+      <div class="request-actions">
+        <button class="button button--outline" id="brief-copy" type="button">Скопировать бриф</button>
+        <a class="button" href="tel:+79200323131">Позвонить</a>
+      </div>
+      <p class="request-copy-status" id="brief-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const form = document.getElementById('event-brief');
+  const event = document.getElementById('brief-event');
+  const guests = document.getElementById('brief-guests');
+  const date = document.getElementById('brief-date');
+  const hall = document.getElementById('brief-hall');
+  const notes = document.getElementById('brief-notes');
+  const preview = document.getElementById('brief-preview');
+  const heading = document.getElementById('brief-title');
+  const ready = document.getElementById('brief-ready');
+  const feedback = document.getElementById('brief-feedback');
+  const params = new URLSearchParams(location.search);
+  const now = new Date();
+  date.min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+
+  function selectIfKnown(select, value) {
+    if (value && Array.from(select.options).some(option => option.value === value)) select.value = value;
+  }
+
+  selectIfKnown(event, params.get('event') || params.get('format'));
+  selectIfKnown(hall, params.get('hall'));
+  const guestCount = params.get('guests');
+  if (guestCount && /^\d{1,5}$/.test(guestCount) && Number(guestCount) > 0) guests.value = guestCount;
+
+  form.addEventListener('submit', formEvent => {
+    formEvent.preventDefault();
+    const dateLabel = date.value
+      ? new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long', timeZone: 'UTC' }).format(date.valueAsDate)
+      : 'обсуждается';
+    const lines = [
+      'Ивент-холл «Элемент»',
+      'Формат: ' + event.selectedOptions[0].textContent,
+      'Гостей: ' + guests.value,
+      'Дата: ' + dateLabel,
+      'Зал: ' + hall.selectedOptions[0].textContent
+    ];
+    if (notes.value.trim()) lines.push('Пожелания: ' + notes.value.trim());
+    ready.value = lines.join('\n');
+    feedback.textContent = '';
+    preview.hidden = false;
+    heading.focus();
+  });
+
+  document.getElementById('brief-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(ready.value);
+      feedback.textContent = 'Бриф скопирован.';
+    } catch {
+      ready.focus();
+      ready.select();
+      feedback.textContent = 'Текст выделен. Скопируйте его с помощью клавиатуры или меню телефона.';
+    }
+  });
+})();
+</script>
+</main><footer class="site-footer"><div class="wrap"><div class="foot-top"><div><a class="brand" href="../" aria-label="Ивент-холл «Элемент», главная"><img src="../assets/brandmark.webp" alt="" width="36" height="36"><span><strong>ЭЛЕМЕНТ</strong><small>Ивент-холл</small></span></a><p>Нижний Новгород, Мещерский бульвар, 10Б</p><a href="tel:+79200323131">+7 (920) 032-31-31</a></div>
+<nav aria-label="Форматы мероприятий"><h2>Мероприятия</h2><a href="../events/corporate/">Корпоративы</a><a href="../events/conference/">Конференции и форумы</a><a href="../events/wedding/">Свадьбы</a><a href="../events/birthday/">Дни рождения и юбилеи</a><a href="../events/banquet/">Банкеты и фуршеты</a><a href="../events/graduation/">Выпускные вечера</a></nav><nav aria-label="Разделы сайта"><h2>Площадка</h2><a href="../halls/">Залы</a><a href="../services/">Оснащение</a><a href="../gallery/">Фото</a><a href="../contacts/">Контакты</a><a href="../request/">Уточнить дату</a></nav></div><div class="foot-end">Ивент-холл «Элемент» · Нижний Новгород</div></div></footer></body></html>
