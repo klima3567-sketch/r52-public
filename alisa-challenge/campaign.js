@@ -113,78 +113,13 @@
     });
   });
 
-  const dialog = one('#promo-film');
-  const player = one('video',dialog);
-  const filmTitle = one('#film-title');
-  const filmDescription = one('#film-description');
-  const closeFilm = one('.film-close',dialog);
-  const fallback = one('.film-fallback',dialog);
-  const filmData = {
-    challenge: { title:'Пять рабочих дней с Алисой', poster:'assets/challenge-film-poster.webp',
-      description:'Яндекс и R52.RU предлагают поручить Алисе одну рабочую задачу и показать результат. Приз — наушники Яндекс Дропс с Алисой AI. Итоги 24 декабря.' },
-    product: { title:'Яндекс Дропс в движении', poster:'assets/drops-motion-poster.webp',
-      description:'Предметный ролик Яндекса. Наушники поворачиваются крупным планом, поднимаются над раскрытым зарядным кейсом, затем кейс закрывается.' }
-  };
-  let movieOpener = null;
-  if (typeof dialog.showModal === 'function') {
-    all('[data-film]').forEach(link => link.addEventListener('click',event => {
-      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button!==0) return;
-      event.preventDefault();
-      const key = link.dataset.film;
-      const data = filmData[key];
-      const src = key === 'product' && window.matchMedia('(max-width:720px)').matches ? 'assets/drops-motion-mobile.mp4' : link.getAttribute('href');
-      movieOpener = link;
-      filmTitle.textContent = data.title;
-      filmDescription.textContent = data.description;
-      player.setAttribute('aria-label',data.title);
-      player.poster = data.poster;
-      player.src = src;
-      one('a',fallback).href = src;
-      fallback.hidden = true;
-      showMenu(false);
-      if(!dialog.open) dialog.showModal();
-      document.documentElement.classList.add('film-open');
-      page.dispatchEvent(new Event('filmstate'));
-      closeFilm.focus({preventScroll:true});
-      const play = player.play();
-      if(play) play.catch(() => { if (dialog.open && player.error) fallback.hidden=false; });
-    }));
-    function stopMovie() {
-      if (!movieOpener) return;
-      const opener = movieOpener;
-      movieOpener = null;
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-      document.documentElement.classList.remove('film-open');
-      page.dispatchEvent(new Event('filmstate'));
-      opener.focus({preventScroll:true});
-    }
-    function dismissMovie() {
-      if (!dialog.open) return;
-      player.pause();
-      dialog.close();
-      stopMovie();
-    }
-    closeFilm.addEventListener('click', dismissMovie);
-    dialog.addEventListener('cancel', event => { event.preventDefault(); dismissMovie(); });
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const box = dialog.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dismissMovie();
-    });
-    dialog.addEventListener('close', () => { if (!dialog.open) stopMovie(); });
-    player.addEventListener('error',() => {if(dialog.open && player.getAttribute('src')) fallback.hidden=false;});
-  }
-
   const art = one('#sound-stage');
   const canvas = one('.signal', art);
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const motionButton = one('.motion-switch');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)');
-  let paused = false, inView = true, frame = 0, last = 0, phase = 0, width = 0, height = 0;
+  let inView = true, frame = 0, last = 0, phase = 0, width = 0, height = 0;
   let gradients = [];
   const palette = [
     ['rgba(96,61,163,0)','rgba(131,81,233,.8)','rgba(215,165,255,1)','rgba(147,114,253,.98)','rgba(207,122,244,.85)','rgba(133,77,215,0)'],
@@ -242,7 +177,9 @@
     });
     paint(phase);
   }
-  function active(){return inView && !document.hidden && !dialog.open && !reduce.matches && !paused;}
+  function active() {
+    return inView && !document.hidden && !reduce.matches;
+  }
   function tick(now){
     if(!active()){frame=0;last=0;return;}
     if(!last || now-last>=1000/25){
@@ -251,19 +188,19 @@
     }
     frame=requestAnimationFrame(tick);
   }
-  function updateMotion(){
-    page.classList.toggle('motion-off',paused || reduce.matches || !inView || document.hidden || dialog.open);
-    motionButton.hidden=reduce.matches;
-    motionButton.setAttribute('aria-pressed',String(paused));
-    const label=paused?'Включить анимацию':'Остановить анимацию';
-    motionButton.setAttribute('aria-label',label);motionButton.title=label;
-    if(active()){
-      if(!frame){last=0;frame=requestAnimationFrame(tick);}
-    }else if(frame){cancelAnimationFrame(frame);frame=0;last=0;}
+  function updateMotion() {
+    const running = active();
+    page.classList.toggle('motion-off', !running);
+    if (running && !frame) {
+      last = 0;
+      frame = requestAnimationFrame(tick);
+    } else if (!running && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      last = 0;
+    }
   }
-  motionButton.addEventListener('click',()=>{paused=!paused;updateMotion();});
-  reduce.addEventListener('change',updateMotion);
-  page.addEventListener('filmstate',updateMotion);
+  reduce.addEventListener('change', updateMotion);
   document.addEventListener('visibilitychange',updateMotion);
   if('IntersectionObserver' in window) new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;updateMotion();},{rootMargin:'60px'}).observe(art);
   if('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize,{passive:true});
