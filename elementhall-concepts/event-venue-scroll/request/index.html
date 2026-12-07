@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f8f6ee">
+<title>Подбор зала и запись на просмотр | Ивент-холл «Элемент»</title><meta name="description" content="Подготовка запроса на мероприятие и телефон менеджера ивент-холла «Элемент».">
+<link rel="preload" href="../assets/display.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="../site.css"><link rel="icon" href="../assets/brandmark.webp" type="image/webp"><script src="../site.js" defer></script></head>
+<body class="inside" data-root="../" data-path="request/"><a href="#main" class="skip button">К содержанию</a>
+<header class="site-header"><div class="wrap head-row"><a class="brand" href="../" aria-label="Ивент-холл «Элемент», главная"><img src="../assets/brandmark.webp" alt="" width="36" height="36"><span><strong>ЭЛЕМЕНТ</strong><small>Ивент-холл</small></span></a>
+<nav id="site-nav" class="head-nav" aria-label="Основное меню"><a href="../events/">Мероприятия</a><a href="../halls/">Залы</a><a href="../services/">Оснащение</a><a href="../gallery/">Фото</a><a href="../contacts/">Контакты</a><a class="mobile-date" href="../request/?visit=1">Записаться на просмотр</a></nav>
+<div class="head-right"><a class="top-phone" href="tel:+79200323131">+7 (920) 032-31-31</a><a class="button date-cta" href="../request/">Уточнить дату <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" style="transform:rotate(-45deg)"><path d="M3 12h18m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="menu-toggle" type="button" aria-controls="site-nav" aria-label="Меню" aria-expanded="false"><span></span><span></span></button></div></div></header><main id="main"><nav class="breadcrumbs wrap" aria-label="Хлебные крошки"><a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Подбор зала</span></nav><style>
+#planner{padding:clamp(24px,4vw,55px) 0 46px}
+#planner :is(form,fieldset,figure,dl){padding:0;margin:0;border:0;min-width:0}
+#planner h1{font-size:clamp(3rem,6.7vw,6.5rem);margin:12px 0 24px;outline:none}
+#planner h2{font-size:clamp(2.1rem,3vw,3.4rem);letter-spacing:-.035em}
+#planner legend,.pl-label{font-weight:700;font-size:.87rem;margin-bottom:8px;padding:0}
+#planner .pl-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 15px;margin:22px 0}
+#planner .field{min-width:0;align-content:start}
+#planner :is(select,input,textarea){min-width:0;width:100%;font-size:1rem;min-height:48px;appearance:auto;background:#fffdf7;border:1px solid #b4baa9;border-radius:12px;color:var(--ink)}
+#planner input[type=date]{appearance:none}
+#planner textarea{resize:vertical;line-height:1.5;padding:12px}
+.pl-columns{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,6vw,100px);align-items:start}
+.pl-progress{display:flex;align-items:center;gap:10px;font-size:.75rem;color:var(--muted);font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+.pl-progress i{width:clamp(26px,4vw,58px);height:2px;background:#d4d8c8}
+.pl-progress i.on{background:var(--green)}
+.pl-options{display:flex;gap:7px;flex-wrap:wrap}
+.pl-options label{cursor:pointer;position:relative}
+#planner .pl-options input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;left:10px;top:10px}
+.pl-options span{display:block;border:1px solid #afb8a5;padding:11px 16px;line-height:1.4;border-radius:50px;font-size:.88rem}
+.pl-options input:checked+span{color:var(--cream);background:var(--green);border-color:var(--green)}
+.pl-options input:focus-visible+span{outline:2px solid #937746;outline-offset:2px}
+#planner .pl-extras{display:grid;gap:17px;margin:20px 0}
+#planner .pl-small{font-size:.87rem;color:var(--muted);line-height:1.5}
+#planner .pl-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0 12px}
+#planner .button{min-height:50px;padding-inline:23px}
+#planner .pl-photo{position:relative;min-height:465px;height:100%;max-height:780px;background:var(--green-deep);border-radius:var(--radius);overflow:hidden;color:white;isolation:isolate}
+.pl-photo img,.pl-photo:after{position:absolute;inset:0;height:100%;width:100%;z-index:-2}
+.pl-photo:after{content:'';background:linear-gradient(0deg,#0c1811ef,#0c181133 57%,transparent);z-index:-1}
+.pl-photo figcaption{position:absolute;bottom:0;padding:clamp(21px,3vw,44px);width:100%}
+.pl-photo p{margin-top:10px;font-size:.95rem;max-width:40ch}
+.pl-photo .eyebrow{color:#ebeedc}
+.pl-photo a{display:inline-block;margin-top:16px;text-underline-offset:4px;font-weight:700}
+#planner .pl-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:22px}
+#planner .pl-room{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fffdf6;display:flex;flex-direction:column;min-width:0}
+#planner .pl-room.chosen{box-shadow:0 0 0 2px var(--green);background:#eef1e3}
+.pl-room img{width:100%;aspect-ratio:1.96}
+.pl-room h3{font-size:clamp(1.15rem,1.6vw,1.5rem);margin:17px 17px 6px}
+.pl-room p{margin:0 17px 14px}
+.pl-room a{color:inherit;text-decoration:none}
+.pl-room a:hover{text-decoration:underline}
+.pl-room .button{margin:auto 17px 17px;align-self:start}
+#planner .pl-link{font-weight:700;font-size:.9rem;min-height:44px;background:transparent;border:0;padding:0;text-decoration:underline;text-underline-offset:4px}
+#planner .pl-finish{padding:clamp(20px,3vw,45px);border-radius:var(--radius);color:var(--cream);background:var(--green-deep)}
+.pl-finish h2{margin-bottom:12px}
+.pl-finish a{margin-top:20px}
+.pl-finish .button--outline{color:var(--cream);border-color:#c7cebf;margin-left:5px}
+.pl-finish .button--outline:hover{color:var(--green)}
+#planner .pl-table div{display:grid;grid-template-columns:minmax(95px,32%) 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pl-table dt{color:var(--muted);font-size:.88rem}
+.pl-table dd{margin:0;overflow-wrap:anywhere;font-weight:700}
+#planner .pl-tools{margin-top:25px;display:grid;gap:13px}
+.pl-tools .pl-options{gap:10px}
+#planner .pl-tools output{display:block;font-weight:bold}
+#planner .pl-tools input{padding:8px}
+#planner .pl-tools textarea{max-height:260px}
+#planner .pl-chosen{margin-top:30px}
+@media(max-width:950px){.pl-columns{grid-template-columns:1.2fr 1fr;gap:24px}#planner .pl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pl-columns{grid-template-columns:minmax(0,1fr)}#planner .pl-photo{height:300px;min-height:0}#planner .pl-fields{gap:15px 9px;margin:17px 0}#planner .pl-fields .field:nth-child(2){grid-column:2}.pl-options span{font-size:.82rem;padding:11px 12px}#planner .pl-fields label{font-size:.81rem}#planner .pl-fields :is(input,select){padding:9px 7px}#planner .pl-bottom{margin-block:20px 9px}#planner .pl-finish a{margin:12px 2px 0 0}#planner .pl-room img{aspect-ratio:2.35}#planner h1{margin-bottom:18px}}
+@media(max-width:540px){#planner .pl-cards{grid-template-columns:minmax(0,1fr)}#planner .pl-room .button{min-height:44px;padding:10px 18px}#planner .pl-room h3{margin-top:12px}#planner .pl-finish .button{display:flex}.pl-tools .button{width:100%}#planner .pl-bottom .button:not(.button--outline){flex:1}#planner .pl-fields{grid-template-columns:minmax(0,1fr) minmax(0,.86fr)}#planner .pl-fields .field:is(:first-child,:nth-child(4)){grid-column:1/-1}#planner .pl-fields .field:nth-child(2){grid-column:2;grid-row:2}#planner .pl-fields .field:nth-child(3){grid-column:1;grid-row:2}}
+@media(max-width:365px){#planner .pl-fields{display:flex;flex-direction:column}.pl-options span{padding-inline:9px}}
+@media print{.site-header,.site-footer,.breadcrumbs,.pl-progress,.pl-tools,.pl-finish,.pl-bottom,.skip,body>:not(main),#planner .pl-link{display:none!important}#planner{width:100%;padding:0}#planner .pl-columns{display:block}#planner .pl-cards{grid-template-columns:repeat(3,1fr)}#planner .pl-room{break-inside:avoid}#planner h1{font-size:34pt}#planner .pl-room h3{font-size:13pt}#planner .pl-room img{height:32mm}body{padding:0!important;background:white}}
+#planner #visit-fields{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+#planner #visit-fields .field:first-child{grid-column:1}
+#planner #visit-fields input{appearance:none}
+@media(max-width:365px){#planner #visit-fields .field{width:100%}}
+</style>
+<section class="wrap" id="planner">
+  <div class="pl-progress"><span>Шаг 1 из 3</span><i class="on"></i><i></i><i></i></div>
+  <h1 tabindex="-1" id="pl-title">Подобрать зал</h1>
+  <noscript>Подбор залов и запись на просмотр по телефону <a href="tel:+79200323131">+7 (920) 032-31-31</a>.</noscript>
+  <div class="pl-columns" id="pl-first">
+    <form id="event-brief">
+      <fieldset><legend>Что вас интересует?</legend><div class="pl-options">
+        <label><input type="radio" name="intent" value="quote" checked><span>Дата и стоимость</span></label>
+        <label><input type="radio" name="intent" value="visit"><span>Просмотр залов</span></label>
+      </div></fieldset>
+      <div class="pl-fields" id="visit-fields" hidden>
+        <div class="field"><label for="visit-day">Желаемая дата просмотра</label><input id="visit-day" type="date"></div>
+        <div class="field"><label for="visit-hour">Удобное время</label><input id="visit-hour" type="time"></div>
+      </div>
+      <div class="pl-fields">
+        <div class="field"><label for="brief-event">Мероприятие</label><select id="brief-event" required>
+          <option value="">Выберите формат</option><option value="corporate">Корпоратив</option><option value="conference">Конференция</option><option value="wedding">Свадьба</option><option value="birthday">День рождения</option><option value="banquet">Банкет</option><option value="graduation">Выпускной</option><option value="other">Другое мероприятие</option>
+        </select></div>
+        <div class="field"><label for="brief-guests">Гостей</label><input id="brief-guests" type="number" min="1" max="9999" step="1" inputmode="numeric" placeholder="Например, 80" required></div>
+        <div class="field"><label for="brief-date">Дата события</label><input id="brief-date" type="date"></div>
+        <div class="field"><label for="pl-seat">Расстановка</label><select id="pl-seat"><option value="">Подскажите вариант</option><option value="theatre">Стулья рядами</option><option value="tables">Столы для банкета</option><option value="buffet">Фуршетные столы</option></select></div>
+      </div>
+      <p id="pl-hint" class="pl-small">Если дата пока неизвестна, оставьте поле пустым.</p>
+      <div id="pl-extras" class="pl-extras">
+        <fieldset><legend>Питание</legend><div class="pl-options"><label><input type="checkbox" value="coffee"><span>Кофе-брейк</span></label><label><input type="checkbox" value="buffet"><span>Фуршет</span></label><label><input type="checkbox" value="dinner"><span>Банкет</span></label></div></fieldset>
+        <fieldset><legend>Оборудование</legend><div class="pl-options"><label><input type="checkbox" value="stage"><span>Сцена</span></label><label><input type="checkbox" value="screen"><span>Экран</span></label><label><input type="checkbox" value="microphone"><span>Микрофоны</span></label><label><input type="checkbox" value="light"><span>Свет</span></label></div></fieldset>
+      </div>
+      <div class="pl-bottom"><button class="button" type="submit">Показать залы &nbsp; →</button></div>
+      <p class="pl-small">Или позвоните менеджеру &nbsp; <a href="tel:+79200323131">+7 (920) 032-31-31</a></p>
+    </form>
+    <figure class="pl-photo"><img src="../assets/restaurant.webp" alt="Ресторан «Элемент»"><figcaption>
+      <p class="eyebrow">Ивент-холл «Элемент»</p><h2>Семь залов на двух этажах</h2><p>Выберите один зал или несколько пространств для разных частей программы.</p>
+    </figcaption></figure>
+  </div>
+  <div id="pl-second" hidden>
+    <p id="pl-selection" class="lede"></p>
+    <p id="pl-guide">Выберите один или несколько залов. Менеджер подтвердит вместимость и доступность на вашу дату.</p>
+    <div class="pl-cards" id="pl-rooms"></div>
+    <button type="button" class="pl-link" id="pl-all">Все семь залов</button>
+    <div class="field" style="max-width:700px;margin-top:16px"><label for="brief-notes">Пожелания к программе и просмотру</label>
+    <textarea id="brief-notes" rows="3" maxlength="500" placeholder="Например, награждение на 80 человек и ужин для 50 гостей"></textarea></div>
+    <div class="pl-bottom"><button class="button button--outline" id="pl-edit">Назад</button><button class="button" id="pl-forward">Собрать запрос</button></div>
+    <p id="pl-count" class="pl-small" role="status"></p>
+  </div>
+  <div id="pl-third" hidden>
+    <div class="pl-columns">
+      <div><h2>Ивент-холл «Элемент»</h2><p class="pl-small">Нижний Новгород, Мещерский бульвар, 10Б · +7 (920) 032-31-31</p>
+      <dl class="pl-table" id="pl-info"></dl>
+      <div class="pl-bottom"><button class="pl-link" id="pl-change">Изменить залы</button><button class="pl-link" id="pl-again">Изменить параметры</button></div></div>
+      <div>
+        <div class="pl-finish"><h2>Связаться с площадкой</h2><p>Позвоните или отправьте подготовленное сообщение со своего телефона. Менеджер проверит дату и уточнит условия.</p>
+        <a class="button button--light" href="tel:+79200323131">Позвонить</a><a class="button button--outline" id="pl-sms">Открыть SMS</a></div>
+        <div class="pl-tools">
+          <div class="pl-options"><button class="button" id="brief-copy">Скопировать запрос</button><button class="button button--outline" id="pl-share">Скопировать ссылку</button><button class="pl-link" id="pl-print">Распечатать или сохранить PDF</button></div>
+          <p class="pl-small">По ссылке можно согласовать выбор с коллегами или близкими. Пожелания из текстового поля остаются только в вашем запросе.</p>
+          <output id="pl-status" aria-live="polite"></output><textarea id="pl-manual" hidden readonly aria-label="Для копирования" rows="4"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="pl-cards pl-chosen" id="pl-picked"></div>
+  </div>
+</section>
+<script>
+(()=> {
+ const $ = id => document.getElementById(id), param = new URLSearchParams(location.search);
+ const form=$('event-brief'), type=$('brief-event'), count=$('brief-guests'), date=$('brief-date'), seat=$('pl-seat'), notes=$('brief-notes');
+ const rooms={
+  white:['Большой белый зал','Сцена, LED-экран и свет. До 300 гостей при рассадке рядами.'],
+  restaurant:['Ресторан «Элемент»','Банкет или фуршет, сцена, бар и танцпол.'],
+  lounge:['Панорамный лаундж','Мягкие диваны у панорамных окон. Для дня рождения до 25 гостей.'],
+  vip:['VIP-зал','Отдельный зал ресторана для камерного ужина.'],
+  karaoke:['Караоке-холл','Караоке-система, микрофоны и концертный свет.'],
+  training:['Зал для обучения','Пространство для семинаров и работы в группах.'],
+  billiard:['Бильярдный зал','Русский бильярд и панорамный вид для отдыха после ужина.']
+ };
+ const keys=Object.keys(rooms), byType={corporate:['restaurant','white','karaoke'],conference:['white','training','lounge','restaurant'],wedding:['restaurant','white','lounge','vip'],birthday:['lounge','vip','karaoke','restaurant'],banquet:['restaurant','white','vip'],graduation:['white','restaurant']};
+ const selected=new Set([...(param.get('halls')||'').split(','),param.get('hall')].filter(k=>keys.includes(k)));
+ const visit=()=>form.elements.intent.value==='visit', options=[...document.querySelectorAll('#pl-extras input')];
+ const optionText=e=>e.selectedOptions[0]?.textContent||'';
+ const fmtDate=()=>date.value?date.value.split('-').reverse().join('.'):'По договорённости';
+ const label=()=>[type.value?optionText(type):'',count.value?count.value+' чел.':'',date.value?fmtDate():'',seat.value?optionText(seat):''].filter(Boolean).join(' · ');
+ const now=new Date();
+ date.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ if(/^\d{4}-\d\d-\d\d$/.test(param.get('date'))&&param.get('date')>=date.min) date.value=param.get('date');
+ const vd=$('visit-day'), vt=$('visit-hour');
+ vd.min=date.min;
+ if(param.get('viewdate')>=vd.min)vd.value=param.get('viewdate');
+ if(param.get('viewtime'))vt.value=param.get('viewtime');
+ const guests=param.get('guests');
+ if(/^[1-9]\d{0,3}$/.test(guests)) count.value=guests;
+ for(const [el,v] of [[type,param.get('event')||param.get('format')],[seat,param.get('seat')]]) if([...el.options].some(o=>o.value===v)) el.value=v;
+ if(param.get('visit')==='1') form.elements.intent.value='visit';
+ options.forEach(i=>i.checked=(param.get('extras')||'').split(',').includes(i.value));
+ const requested=()=>options.filter(i=>i.checked);
+ function beyond(k){
+  return (k==='lounge'&&type.value==='birthday'&&Number(count.value)>25)||(k==='white'&&seat.value==='theatre'&&Number(count.value)>300);
+ }
+ function shortlist(){
+  let list=[...(byType[type.value]||keys)];
+  const wants=requested().map(i=>i.value);
+  function weight(k){
+   let n=0;
+   if(k==='white'&&(seat.value==='theatre'||wants.includes('screen')||wants.includes('stage'))) n+=4;
+   if(k==='restaurant'&&(seat.value==='tables'||seat.value==='buffet'||wants.includes('dinner')||wants.includes('buffet'))) n+=3;
+   if(k==='lounge'&&wants.includes('coffee')) n+=2;
+   if(k==='lounge'&&type.value==='birthday'&&+count.value<=25&&+count.value>0) n+=2;
+   return n;
+  }
+  if(wants.includes('screen')||seat.value==='theatre')list.push('white');
+  return [...new Set([...selected,...list.filter(k=>!beyond(k)).sort((a,b)=>weight(b)-weight(a))])];
+ }
+ function update(){
+  count.required=type.required=!visit();
+  $('visit-fields').hidden=vd.disabled=vt.disabled=!visit();
+  if(!$('pl-first').hidden)$('pl-title').textContent=visit()?'Записаться на просмотр':'Подобрать зал';
+  $('pl-hint').textContent=visit()?'Поля необязательны. Менеджер подтвердит время встречи после обращения.':'Если дата пока неизвестна, оставьте поле пустым.';
+  const k=shortlist()[0]||'restaurant', picture=document.querySelector('.pl-photo');
+  picture.querySelector('img').src='../assets/'+k+'.webp';
+  picture.querySelector('img').alt=rooms[k][0];
+  const show=type.value||selected.size||seat.value||requested().length;
+  picture.querySelector('h2').textContent=show?rooms[k][0]:'Семь залов на двух этажах';
+  picture.querySelector('p:last-child').textContent=show?rooms[k][1]:'Выберите один зал или несколько пространств для разных частей программы.';
+ }
+ function step(n,focus=true){
+  ['pl-first','pl-second','pl-third'].forEach((id,i)=>$(id).hidden=n!==i+1);
+  $('pl-title').textContent=[visit()?'Записаться на просмотр':'Подобрать зал','Залы для вашего события',visit()?'План просмотра':'Ваше мероприятие'][n-1];
+  document.querySelector('.pl-progress span').textContent='Шаг '+n+' из 3';
+  document.querySelectorAll('.pl-progress i').forEach((el,i)=>el.classList.toggle('on',i<n));
+  if(focus){$('pl-title').focus({preventScroll:true});$('planner').scrollIntoView({behavior:'instant',block:'start'});}
+ }
+ function notify(){
+  $('pl-count').textContent=selected.size?'Выбрано залов — '+selected.size+'. '+([...selected].some(beyond)?'Для части гостей может понадобиться дополнительный зал.':''):'Можно оставить выбор зала менеджеру.';
+ }
+ function card(k,editable){
+  const item=document.createElement('article');
+  item.className='pl-room';
+  item.innerHTML='<img src="../assets/'+k+'.webp" alt="'+rooms[k][0]+'"><h3>'+rooms[k][0]+'</h3><p class="pl-small">'+rooms[k][1]+(beyond(k)?' Для части гостей.':'')+'</p>';
+  if(editable){
+   const btn=document.createElement('button');
+   function mark(){
+    const active=selected.has(k);
+    item.classList.toggle('chosen',active);
+    btn.className=active?'button':'button button--outline';
+    btn.textContent=active?'Выбран  ✓':'Добавить зал  +';
+    btn.setAttribute('aria-pressed',String(active));
+    btn.setAttribute('aria-label',(active?'Убрать из запроса — ':'Добавить зал — ')+rooms[k][0]);
+   }
+   btn.onclick=()=>{if(selected.has(k))selected.delete(k);else selected.add(k);mark();notify()};
+   mark();item.append(btn);
+  }else{
+   const link=document.createElement('a');
+   link.className='button button--outline';link.href='../halls/'+k+'/?'+new URLSearchParams({event:type.value,guests:count.value,date:date.value,seat:seat.value,extras:requested().map(i=>i.value).join(',')});link.textContent='О зале ↗';link.target='_blank';link.rel='noopener';item.append(link);
+  }
+  return item;
+ }
+ let expanded=false;
+ function showRooms(){
+  $('pl-selection').textContent=label();
+  const set=shortlist();
+  const visible=expanded?[...new Set([...set,...keys])]:set;
+  $('pl-rooms').replaceChildren(...visible.map(k=>card(k,true)));
+  $('pl-all').hidden=visible.length===keys.length;
+  $('pl-guide').textContent=(+count.value>300?'Для такой группы уточните, как распределить гостей между залами. ':'')+'Можно выбрать несколько пространств. Вместимость и свободную дату подтвердит менеджер.';
+  notify();
+ }
+ function toRooms(){expanded=false;showRooms();step(2)}
+ form.addEventListener('input',update);
+ form.onsubmit=e=>{e.preventDefault();toRooms()};
+ $('pl-all').onclick=()=>{expanded=true;showRooms();$('pl-rooms').querySelectorAll('button')[shortlist().length]?.focus()};
+ $('pl-edit').onclick=$('pl-again').onclick=()=>{update();step(1)};
+ $('pl-change').onclick=toRooms;
+ async function copy(value,ok){
+  $('pl-manual').hidden=true;
+  try{await navigator.clipboard.writeText(value);$('pl-status').textContent=ok}
+  catch{const txt=$('pl-manual');txt.hidden=false;txt.value=value;txt.focus();txt.select();$('pl-status').textContent='Скопируйте выделенный текст.'}
+ }
+ function finish(focus=true){
+  const extras=requested();
+  const rows=[['Цель',visit()?'Просмотр залов':'Уточнить дату и стоимость'],['Мероприятие',type.value?optionText(type):'Обсуждается'],['Гостей',count.value||'Уточним позже'],['Дата события',fmtDate()],['Расстановка',optionText(seat)],['Залы',Array.from(selected,k=>rooms[k][0]).join(', ')||'Нужна помощь с выбором']];
+  if(visit())rows.splice(1,0,['Просмотр',[(vd.value?vd.value.split('-').reverse().join('.'):'День по договорённости'),vt.value].filter(Boolean).join(' · ')]);
+  if(extras.length)rows.push(['Пожелания',extras.map(i=>i.nextElementSibling.textContent).join(', ')]);
+  if(notes.value.trim())rows.push(['Комментарий',notes.value.trim()]);
+  const msg=(visit()?'Здравствуйте! Хочу договориться о просмотре залов в «Элементе».':'Здравствуйте! Подскажите, пожалуйста, доступные залы и стоимость в «Элементе».')+'\n'+rows.slice(1).map(([k,v])=>k+': '+v).join('\n');
+  $('pl-info').replaceChildren(...rows.map(([k,v])=>{const wrap=document.createElement('div'),term=document.createElement('dt'),desc=document.createElement('dd');term.textContent=k;desc.textContent=v;wrap.append(term,desc);return wrap}));
+  $('pl-picked').replaceChildren(...[...selected].map(k=>card(k,false)));
+  $('pl-status').textContent='';$('pl-manual').hidden=true;
+  $('pl-sms').href='sms:+79200323131'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(msg);
+  const clean=new URL(location.pathname,location.origin);
+  for(const [key,v] of Object.entries({event:type.value,guests:count.value,date:date.value,seat:seat.value,halls:[...selected].join(','),extras:extras.map(i=>i.value).join(','),visit:visit()?'1':'',viewdate:visit()?vd.value:'',viewtime:visit()?vt.value:'',plan:'1'})) if(v)clean.searchParams.set(key,v);
+  $('brief-copy').onclick=()=>copy(msg,'Текст запроса скопирован.');
+  $('pl-share').onclick=()=>copy(clean.href,'Ссылка для согласования скопирована.');
+  $('pl-print').onclick=()=>window.print();
+  step(3,focus);
+ }
+ $('pl-forward').onclick=()=>finish();
+ update();
+ if(param.get('plan')==='1'&&form.checkValidity())finish(false);
+})();
+</script>
+</main><footer class="site-footer"><div class="wrap"><div class="foot-top"><div><a class="brand" href="../" aria-label="Ивент-холл «Элемент», главная"><img src="../assets/brandmark.webp" alt="" width="36" height="36"><span><strong>ЭЛЕМЕНТ</strong><small>Ивент-холл</small></span></a><p>Нижний Новгород, Мещерский бульвар, 10Б</p><a href="tel:+79200323131">+7 (920) 032-31-31</a></div>
+<nav aria-label="Форматы мероприятий"><h2>Мероприятия</h2><a href="../events/corporate/">Корпоративы</a><a href="../events/conference/">Конференции и форумы</a><a href="../events/wedding/">Свадьбы</a><a href="../events/birthday/">Дни рождения и юбилеи</a><a href="../events/banquet/">Банкеты и фуршеты</a><a href="../events/graduation/">Выпускные вечера</a></nav><nav aria-label="Разделы сайта"><h2>Площадка</h2><a href="../halls/">Залы</a><a href="../services/">Оснащение</a><a href="../gallery/">Фото</a><a href="../contacts/">Контакты</a><a href="../request/">Уточнить дату</a></nav></div><div class="foot-end">Ивент-холл «Элемент» · Нижний Новгород</div></div></footer></body></html>
