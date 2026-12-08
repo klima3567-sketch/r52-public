@@ -16,7 +16,7 @@
         <div class="services-disclosure" ref="{{ servicesRef }}" onMouseEnter="{{ enterServices }}" onMouseLeave="{{ leaveServices }}">
           <button type="button" class="top-link services-toggle" ref="{{ triggerRef }}" onClick="{{ toggleServices }}" aria-expanded="{{ dropStr }}" aria-controls="atelier-directions" data-section-active="{{ inServices }}">Направления<span class="nav-chevron" aria-hidden="true"></span></button>
           <div id="atelier-directions" class="services-menu" hidden="{{ hideServices }}">
-            <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+            <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
               <a class="service-choice" href="{{ s.href }}" aria-current="{{ s.current }}"><span class="nav-number" aria-hidden="true">{{ s.n }}</span><span>{{ s.name }}</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
             </sc-for>
             <a class="services-overview" href="index.html#services">Все направления<span aria-hidden="true">→</span></a>
@@ -40,7 +40,7 @@
       <a class="mobile-page" href="index.html" aria-current="{{ homeCurrent }}">Главная</a>
       <button type="button" class="mobile-page services-toggle" onClick="{{ toggleServices }}" ref="{{ triggerRef }}" aria-expanded="{{ dropStr }}" aria-controls="mobile-directions" data-section-active="{{ inServices }}">Направления<span class="nav-chevron" aria-hidden="true"></span></button>
       <div class="mobile-services" id="mobile-directions" hidden="{{ hideServices }}">
-        <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
           <a class="service-choice" href="{{ s.href }}" aria-current="{{ s.current }}"><span class="nav-number" aria-hidden="true">{{ s.n }}</span><span>{{ s.name }}</span><span class="nav-arrow" aria-hidden="true">↗</span></a>
         </sc-for>
         <a class="services-overview" href="index.html#services">Все направления<span aria-hidden="true">→</span></a>
@@ -63,7 +63,7 @@
         <label>Ваше имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться" required="{{ true }}"></label>
         <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required="{{ true }}"></label>
       </div>
-      <label>Направление<span class="booking-select"><select name="direction"><option value="">Пока не определился</option><sc-for list="{{ services }}" as="s" hint-placeholder-count="5"><option value="{{ s.slug }}">{{ s.name }}</option></sc-for></select></span></label>
+      <label>Направление<span class="booking-select"><select name="direction"><option value="">Пока не определился</option><sc-for list="{{ services }}" as="s" hint-placeholder-count="6"><option value="{{ s.slug }}">{{ s.name }}</option></sc-for></select></span></label>
       <label>Что хотите сшить?<textarea name="request" rows="2" placeholder="Изделие, повод, желаемая дата…"></textarea></label>
       <div class="booking-consent"><input id="atelier-booking-consent" name="consent" type="checkbox" required="{{ true }}"><div><label for="atelier-booking-consent">Согласен на обработку имени, телефона и текста обращения для обратной связи.</label> <a href="{{ bookingPolicy }}" target="_blank" rel="noopener">Политика конфиденциальности</a></div></div>
       <p class="booking-note">Демонстрационная форма. Для записи позвоните в ателье по номеру <a href="tel:+79103955546">+7 (910) 395-55-46</a>.</p>

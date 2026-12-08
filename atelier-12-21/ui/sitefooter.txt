@@ -27,6 +27,7 @@
       <nav style="display:flex;flex-direction:column;gap:8px">
         <span style="font-family:'Noto Sans Display',sans-serif;font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#C9D0C2">Разделы</span>
         <a href="index.html#services" style="color:#F3F0EA;text-decoration:none" style-hover="color:#C9D0C2">Направления</a>
+        <a href="directions.html?d=aksessuary" style="color:#F3F0EA;text-decoration:none" style-hover="color:#C9D0C2">Аксессуары</a>
         <a href="portfolio.html" style="color:#F3F0EA;text-decoration:none" style-hover="color:#C9D0C2">Работы</a>
         <a href="about.html" style="color:#F3F0EA;text-decoration:none" style-hover="color:#C9D0C2">Об ателье</a>
         <a href="journal.html" style="color:#F3F0EA;text-decoration:none" style-hover="color:#C9D0C2">Журнал</a>

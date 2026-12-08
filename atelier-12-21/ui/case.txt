@@ -21,7 +21,7 @@
 
   <section style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px);align-items:flex-start;padding:clamp(28px,3.6vw,48px) 0 clamp(64px,8vw,112px)">
     <figure style="flex:1 1 380px;min-width:0;max-width:640px;margin:0">
-      <sc-if value="{{ hasSinglePhoto }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:{{ ratio }};overflow:hidden;background:#fff"><img id="work-photo" data-product-photo="true" src="{{ photo.img }}" alt="{{ photo.alt }}" style="width:100%;height:100%;object-fit:contain;background:#fff;object-position:center center"></div></sc-if>
+      <sc-if value="{{ hasSinglePhoto }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:{{ ratio }};overflow:hidden;background:#fff"><img id="work-photo" data-product-photo="true" src="{{ photo.img }}" alt="{{ photo.alt }}" style="filter:{{ productFilter }};padding:{{ productPad }};transform:{{ photoScale }};transform-origin:50% 90%;width:100%;height:100%;object-fit:contain;background:#fff;object-position:center center"></div></sc-if>
       <sc-if value="{{ hasAdditionalViews }}">
         <div role="group" aria-label="Выбрать ракурс" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
           <sc-for list="{{ views }}" as="v">
@@ -72,7 +72,7 @@
     <div class="aligned-grid work-grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));column-gap:20px">
       <sc-for list="{{ more }}" as="m" hint-placeholder-count="4">
         <a href="{{ m.href }}" style="text-decoration:none" style-hover="color:#171512">
-          <span style="display:block;aspect-ratio:4 / 5;overflow:hidden;background:#fff"><img data-product-photo="true" src="{{ m.img }}" alt="{{ m.title }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#fff;object-position:center center;transition:transform .8s ease" style-hover="transform:scale(1.03)"></span>
+          <span style="display:block;aspect-ratio:4 / 5;overflow:hidden;background:#fff"><img data-product-photo="true" src="{{ m.img }}" alt="{{ m.title }}" loading="lazy" style="padding:{{ m.catalogPad }};filter:{{ m.catalogFilter }};width:100%;height:100%;object-fit:contain;background:#fff;object-position:center center;transition:transform .8s ease" style-hover="transform:scale(1.03)"></span>
           <span class="work-title" style="font-size:17px;font-weight:600;line-height:1.35">{{ m.title }}</span>
           <sc-if value="{{ m.hasKind }}" hint-placeholder-val="{{ false }}"><span class="work-kind" style="font-size:13px;color:#57524A">{{ m.kind }}</span></sc-if>
           <p data-work-description="" style="margin:0;font-size:15px;line-height:1.5;color:#3A3631">{{ m.description }}</p>
@@ -137,6 +137,8 @@ class Component extends DCLogic {
       dirHref: 'directions.html?d=' + main.slug,
       dirName: main.name,
       fields, plates, caseNote: w.photoNote || caseNote,
+      productFilter: w.catalogFilter || 'none', productPad: w.catalogPad || '0',
+      photoScale: w.id === 'blush-embroidered-overskirt' && current === 1 ? 'scale(1.4)' : 'none',
       photo: photos[current] || cover, views, hasAdditionalViews: photos.length > 1,
       portfolioHref: w.photoNote ? 'portfolio.html?f=' + main.slug : 'portfolio.html',
       hasKind: !!w.kind, hasPlates: !!plates.length, hasSinglePhoto: !plates.length,

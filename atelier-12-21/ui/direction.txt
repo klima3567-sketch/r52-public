@@ -18,8 +18,8 @@
     <a href="index.html#services" style="color:#57524A;text-decoration:none">Направления</a><span>/</span>
     <span style="color:#171512">{{ svc.crumb }}</span>
   </nav>
-  <div style="display:flex;gap:clamp(18px,2.4vw,36px);overflow-x:auto;border-bottom:1px solid #D9D4CC;scrollbar-width:none">
-    <sc-for list="{{ dirTabs }}" as="t" hint-placeholder-count="5">
+  <div style="display:flex;flex-wrap:wrap;gap:0 clamp(16px,2vw,28px);border-bottom:1px solid #D9D4CC;scrollbar-width:none">
+    <sc-for list="{{ dirTabs }}" as="t" hint-placeholder-count="6">
       <a href="{{ t.href }}" style="flex:none;display:flex;gap:8px;align-items:baseline;padding:12px 0;margin-bottom:-1px;white-space:nowrap;text-decoration:none;font-size:15px;color:{{ t.color }};border-bottom:2px solid {{ t.border }}"><span style="font-family:'Noto Sans Display',sans-serif;font-stretch:75%;font-weight:700;font-size:13px;color:{{ t.numColor }}">{{ t.n }}</span>{{ t.name }}</a>
     </sc-for>
   </div>
@@ -37,7 +37,7 @@
     </div>
   </div>
   <div style="flex:1 1 360px;min-width:0;max-width:600px;aspect-ratio:4 / 5;overflow:hidden;background:#fff">
-    <img data-product-photo="true" src="{{ svc.img }}" alt="{{ svc.alt }}" style="width:100%;height:100%;object-fit:contain;object-position:center center;background:#fff">
+    <img data-product-photo="true" src="{{ svc.img }}" alt="{{ svc.alt }}" style="filter:{{ heroFilter }};padding:{{ heroPad }};width:100%;height:100%;object-fit:contain;object-position:center center;background:#fff">
   </div>
 </section>
 
@@ -140,7 +140,7 @@
         <div class="aligned-grid work-grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));column-gap:20px">
           <sc-for list="{{ s.workList }}" as="w" hint-placeholder-count="3">
             <a href="{{ w.href }}" style="text-decoration:none" style-hover="color:#171512">
-              <sc-if value="{{ w.hasSinglePhoto }}" hint-placeholder-val="{{ true }}"><span style="display:block;aspect-ratio:4 / 5;overflow:hidden;background:#fff"><img data-product-photo="true" src="{{ w.img }}" alt="{{ w.title }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;object-position:center center;background:#fff;transition:transform .8s ease" style-hover="transform:scale(1.03)"></span></sc-if>
+              <sc-if value="{{ w.hasSinglePhoto }}" hint-placeholder-val="{{ true }}"><span style="display:block;aspect-ratio:4 / 5;overflow:hidden;background:#fff"><img data-product-photo="true" src="{{ w.img }}" alt="{{ w.title }}" loading="lazy" style="padding:{{ w.catalogPad }};filter:{{ w.catalogFilter }};width:100%;height:100%;object-fit:contain;object-position:center center;background:#fff;transition:transform .8s ease" style-hover="transform:scale(1.03)"></span></sc-if>
         <sc-if value="{{ w.hasPlates }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-content:center;aspect-ratio:4 / 5;background:#fff;"><sc-for list="{{ w.plates }}" as="piece" hint-placeholder-count="3"><img data-product-photo="true" src="{{ piece.img }}" alt="{{ piece.alt }}" loading="lazy" style="display:block;width:100%;object-fit:contain;background:#fff;aspect-ratio:3 / 5"></sc-for></div></sc-if>
               <span class="work-title" style="font-size:18px;font-weight:600;line-height:1.35">{{ w.title }}</span>
               <sc-if value="{{ w.hasKind }}" hint-placeholder-val="{{ false }}"><span class="work-kind" style="font-size:13px;color:#57524A">{{ w.kind }}</span></sc-if>
@@ -150,7 +150,7 @@
             </a>
           </sc-for>
         </div>
-        <a href="{{ allWorksHref }}" style="display:inline-block;margin-top:32px;font-size:15px;font-weight:500;text-underline-offset:6px;text-decoration-color:#A1120A">Все работы →</a>
+        <sc-if value="{{ s.lastShelf }}"><a href="{{ allWorksHref }}" style="display:inline-block;margin-top:32px;font-size:15px;font-weight:500;text-underline-offset:6px;text-decoration-color:#A1120A">Все работы →</a></sc-if>
       </sc-if>
 
       <sc-if value="{{ s.isProcess }}" hint-placeholder-val="{{ false }}">
@@ -213,7 +213,7 @@
   <div style="max-width:1440px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,4.4vw,56px)">
     <h2 style="margin:0 0 24px;font-family:'Noto Sans Display',sans-serif;font-stretch:75%;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#57524A">Другие направления</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:1px solid #171512">
-      <sc-for list="{{ others }}" as="o" hint-placeholder-count="4">
+      <sc-for list="{{ others }}" as="o" hint-placeholder-count="5">
         <a href="{{ o.href }}" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 24px 20px 0;border-bottom:1px solid #CFC9BF;text-decoration:none;font-family:'Noto Serif Display',Georgia,serif;font-size:22px;line-height:1.2"><span>{{ o.name }}</span><span style="font-family:Inter,sans-serif;font-size:18px;color:#A1120A">↗</span></a>
       </sc-for>
     </div>
@@ -224,7 +224,7 @@
 <dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;slug&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;muzhskie-kostyumy&quot;,&quot;zhenskie-kostyumy-i-palto&quot;,&quot;svadebnyj-i-sobytijnyj-poshiv&quot;,&quot;kapsulnyj-garderob&quot;,&quot;avtorskij-poshiv&quot;],&quot;default&quot;:&quot;muzhskie-kostyumy&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;slug&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;muzhskie-kostyumy&quot;,&quot;zhenskie-kostyumy-i-palto&quot;,&quot;svadebnyj-i-sobytijnyj-poshiv&quot;,&quot;kapsulnyj-garderob&quot;,&quot;avtorskij-poshiv&quot;,&quot;aksessuary&quot;],&quot;default&quot;:&quot;muzhskie-kostyumy&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = { slug: null, ready: !!window.SITE };
   componentDidMount() {
@@ -265,6 +265,7 @@ class Component extends DCLogic {
         eyeColor: s.tone === 'sage' ? '#6F1512' : '#A1120A',
         stdHead: ['items', 'trio', 'works', 'process', 'wide'].includes(t),
         isItems: t === 'items', isTrio: t === 'trio', isSplit: t === 'split', isQuote: t === 'quote', isWide: t === 'wide',
+        lastShelf: !s.moreShelves,
         isWorks: t === 'works', isProcess: t === 'process', isPrep: t === 'prep', isFaq: t === 'faq',
         hasLead: !!s.lead, hasNote: !!s.note, hasLink: !!s.link, hasStat: !!s.statNum, hasSub: !!s.subTitle,
         hasCaption: !!s.caption, hasMeta: !!s.meta, hasText2: !!s.text2, hasCtaNote: !!s.ctaNote,
@@ -295,12 +296,13 @@ class Component extends DCLogic {
       ready: true,
       svc,
       hasSub: !!svc.sub,
+      heroFilter: slug === 'aksessuary' ? 'brightness(1.02)' : 'none', heroPad: slug === 'aksessuary' ? '5%' : '0',
       heroPos: svc.imgPos || 'center top',
       sections,
       allWorksHref: 'portfolio.html?f=' + slug,
       dirTabs: S.services.map(x => {
         const on = x.slug === slug;
-        return { n: x.n, name: x.name, href: 'directions.html?d=' + x.slug, go: (e) => this.go(x.slug, e), color: on ? '#171512' : '#57524A', numColor: on ? '#A1120A' : '#8A857C', border: on ? '#A1120A' : 'transparent' };
+        return { n: x.n, name: ({ 'muzhskie-kostyumy': 'Мужское', 'zhenskie-kostyumy-i-palto': 'Женское', 'svadebnyj-i-sobytijnyj-poshiv': 'Свадьба и события', 'kapsulnyj-garderob': 'Капсулы' })[x.slug] || x.name, href: 'directions.html?d=' + x.slug, go: (e) => this.go(x.slug, e), color: on ? '#171512' : '#57524A', numColor: on ? '#A1120A' : '#8A857C', border: on ? '#A1120A' : 'transparent' };
       }),
       others: S.services.filter(x => x.slug !== slug).map(x => ({ name: x.name, href: 'directions.html?d=' + x.slug, go: (e) => this.go(x.slug, e) }))
     };
