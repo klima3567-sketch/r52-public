@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import vm from 'node:vm';
 const template=readFileSync('src/template.html','utf8');
-const js=['clinic-base.js','clinic-suite.js','clinic-assistant.js','clinic-workflow.js','clinic-cjm.js','clinic-platform.js'].map(name=>readFileSync('src/'+name,'utf8')).join('\n');
+const js=['clinic-base.js','clinic-suite.js','clinic-assistant.js','clinic-workflow.js','clinic-cjm.js','clinic-sources.js','clinic-platform.js'].map(name=>readFileSync('src/'+name,'utf8')).join('\n');
 new vm.Script(js,{filename:'NNOV_Clinic_Prototype.html'});
 const css=['suite.css','assistant.css','workflow.css','cjm.css','platform.css'].map(name=>readFileSync('src/'+name,'utf8')).join('\n');
 const html=template.replace('/* SUITE_STYLE */',css).replace('<!-- APP_SCRIPT -->','<script>\n'+js+'\n</script>').replaceAll('—','-');

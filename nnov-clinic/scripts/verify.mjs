@@ -208,3 +208,34 @@ for(const id of ['ads','mis','payments','crm']){
  marketing.run(`setSourceState('${id}','fresh')`);
 }
 console.log('Marketing verified across clinics and periods, including costs, funnels, sites and offline sources.');
+
+const sources=runtime();
+for(const key of ['implant','endo'])for(const period of ['month','week','today']){
+ sources.run(`clinic='${key}';platformPeriod='${period}';view='marketing';mkSelect('all')`);
+ const report=sources.run(`(()=>{
+  const cs=marketingRows(),sites=mkBreakdown(cs),ids=new Set();
+  const totals=(a,b)=>['spend','leads','booked','visits','paid','revenue','cost'].every(k=>a[k]===b[k]);
+  if(sites.length!==13||!totals(mkTotal(cs),mkTotal(sites)))return 'sites';
+  for(const s of sites){
+   const parts=[0,1].map(n=>mkScope(cs.find(c=>c.id===s.id),s.site,n));
+   if(!totals(s,mkTotal(parts)))return 'campaign sums';
+   for(const p of parts){
+    const contacts=mkContactList(p);
+    if(contacts.length!==p.leads||contacts.filter(x=>x.status==='visit').length!==p.visits||contacts.filter(x=>x.status!=='lost').length!==p.booked)return 'contacts';
+    for(const x of contacts){if(ids.has(x.id)||!mkDates().includes(x.day))return 'id/date';ids.add(x.id);}
+    if(p.rows.some(x=>x.site!==s.placement||x.part!==p.part))return 'ledger slice';
+   }
+  }
+  return 'ok';
+ })()`);
+ assert.equal(report,'ok');
+ sources.run("mkSelect('ads',0,1);mkContactsFilter('lost')");
+ assert.ok(!/NaN|undefined|Infinity/.test(sources.el('main').innerHTML));
+ assert.equal(sources.run('platformPeriod'),period);
+}
+sources.run("platformPeriod='month';mkSelect('smm',0);mkContact(mkContactList(mkFocusScope())[0].id)");
+assert.match(sources.el('modalRoot').innerHTML,/ВКонтакте/);
+sources.run("setSourceState('crm','offline')");
+assert.equal(sources.run('mkContactsReady()'),false);
+assert.ok(!sources.el('main').innerHTML.includes('class="ms-row"'));
+console.log('Verified 13 marketing sources, 26 breakdowns, contact statuses, period filters and exact reconciliation.');

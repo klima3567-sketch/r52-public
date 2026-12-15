@@ -138,6 +138,94 @@
 }
 body:has(.mk-chart) .assistant-teaser{display:none}
 
+/* Source explorer */
+.ms-trail,.ms-choices,.ms-order,.ms-filters,.ms-causes,.ms-pages,.ms-switch,.ms-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ms-trail{margin:-7px 0 12px;color:#5a7266}
+.ms-trail button,.ms-link,.ms-alert button{padding:0;border:0;background:transparent;color:#19604e;font-weight:600;text-align:left;font-size:12px}
+.ms-link span{color:#588572}
+.ms-trail button:hover,.ms-link:hover,.ms-alert button:hover{text-decoration:underline}
+.ms-choices{margin-bottom:16px}
+.ms-choices>span,.ms-choices small,.ms-order,.ms-pages{color:#536b60;font-size:11px}
+.ms-choices small{margin-left:auto}
+.ms-choices button,.ms-switch button,.ms-filters button,.ms-causes button,.ms-path span{border:1px solid #dfe6dc;color:#315b4e;background:white;border-radius:8px;padding:8px 11px;font-size:12px}
+.ms-choices button.current,.ms-switch button[aria-pressed=true],.ms-filters button[aria-pressed=true],.ms-path span.active{background:#1c5042;color:#fff;border-color:#1c5042}
+.ms-link.current span{color:white}
+.ms-switch{margin:18px 0 10px}
+.ms-switch button{font-weight:600}
+.ms-compare .mk-head{padding:17px 19px 10px;justify-content:flex-start;flex-wrap:wrap}
+.ms-compare .mk-head .btn{margin-left:auto}
+.ms-compare h2 small{color:#588572;font-size:13px}
+.ms-order{padding:0 19px 15px}
+.ms-order select{padding:5px 8px;max-width:180px}
+.ms-order span:last-child{margin-left:auto}
+.ms-compare .data-table :is(td,th){font-size:12px;text-align:right;padding:13px 10px;letter-spacing:0;text-transform:none}
+.ms-compare .data-table :is(td,th):first-child{text-align:left;padding-left:19px}
+.ms-compare .data-table :is(td,th):last-child{padding-right:19px}
+.ms-compare .data-table th,.ms-compare .data-table td small,.ms-row small{color:#63776a;font-size:11px}
+.ms-detail{margin-top:15px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);align-items:start;gap:14px}
+.ms-alert{display:flex;align-items:baseline;gap:5px 12px;flex-wrap:wrap;padding:13px 14px;background:#fcf4e8;color:#815023;border-radius:10px;margin-top:15px}
+.ms-alert b{font-size:13px}
+.ms-alert span{flex-basis:100%}
+.ms-filters,.ms-causes{margin:14px 0;gap:5px}
+.ms-filters button,.ms-causes button{font-size:11px;padding:6px 9px}
+.ms-causes button{border-radius:20px;background:#f6f7f3}
+.ms-causes button[aria-pressed=true]{color:#763f20;border-color:#d19a61;background:#fff2e1}
+.ms-action{padding:0 0 10px;color:#72502b}
+.ms-row{width:100%;display:grid;grid-template-columns:1fr 1.15fr 1fr 14px;text-align:left;align-items:center;gap:10px;padding:12px 0;border:none;border-top:1px solid var(--line);background:white;font-size:12px;color:var(--ink)}
+.ms-row small{display:block;margin-top:3px}
+.ms-row:hover,.ms-services summary:hover{background:#f6faf3}
+.ms-lost,.ms-missed,.ms-visit{padding:4px 7px;border-radius:7px;justify-self:start;font-size:11px}
+.ms-lost{color:#85431d;background:#fff2df}
+.ms-missed{color:#963d35;background:#fbece7}
+.ms-visit{color:#285d45;background:#eff7e7}
+.ms-pages{justify-content:space-between;margin-top:14px}
+.ms-pages button:disabled{opacity:.5;cursor:default}
+.ms-services summary,.ms-record>div,.ms-services details>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.ms-services summary{cursor:pointer}
+.ms-services summary span:before{content:'+ ';font-weight:bold;color:#28705b}
+.ms-services details[open] summary span:before{content:'− '}
+.ms-services b{white-space:nowrap;margin-left:auto}
+.ms-services details>div,.ms-detail p{font-size:11px;line-height:1.55;color:#576d61}
+.ms-record{margin-top:20px;font-size:12px}
+.ms-record b{text-align:right}
+.ms-path{color:#768779}
+.ms-path span{padding:7px 8px;color:#617466}
+@media(max-width:1210px){
+ .ms-detail{grid-template-columns:minmax(0,1fr)}
+ .ms-compare .data-table,.ms-compare tbody{display:block;white-space:normal}
+ .ms-compare thead{display:none}
+ .ms-compare tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding:14px 18px}
+ .ms-compare .data-table tr td:nth-child(n){display:block;text-align:left;border:0;padding:0}
+ .ms-compare td:before{display:block;content:attr(data-label);font-size:10px;color:#576f63}
+ .ms-compare td:first-child{grid-column:span 2}
+ .ms-compare td:first-child button{white-space:normal}
+ .ms-order span:last-child{margin-left:0}
+}
+@media(max-width:720px){
+ .ms-compare tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ms-compare .mk-head .btn{margin:0}
+ .ms-compare .mk-head h2{flex-basis:100%}
+ .ms-row{grid-template-columns:1fr 1fr;gap:8px}
+ .ms-row>b{text-align:right}
+ .ms-choices small{margin:0}
+ .ms-record>div{flex-wrap:wrap}
+ .ms-record b{text-align:left}
+ .ms-path span{font-size:10px;padding:5px}
+}
+.page-heading:has(.ms-picker) .actions{flex-shrink:0;max-width:55%}
+.role-select.ms-picker{max-width:210px}
+@media(max-width:1050px){
+ .page-heading:has(.ms-picker){flex-wrap:wrap}
+ .page-heading:has(.ms-picker) .actions{max-width:100%}
+ .role-select.ms-picker{flex:1;min-width:130px}
+}
+.ms-shortcuts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+.ms-shortcuts span{margin-right:auto}
+#msCompare,#msRegister{scroll-margin-top:60px}
+.ms-row span,.ms-order span,.ms-link{overflow-wrap:anywhere;min-width:0}
+@media(max-width:720px){.mk-context:has(.btn){flex-wrap:wrap}.ms-shortcuts span{flex-basis:100%}}
+@media(max-width:720px){.mk-hit button:nth-child(26) span{visibility:hidden}}
+
 </style>
 </head>
 <body>
@@ -670,6 +758,228 @@ const cjmOpenManagerBase=openManagerTask;openManagerTask=function(id){const t=da
 const cjmSaveManagerBase=saveManagerTask;saveManagerTask=function(id){const t=data().managerTasks.find(x=>x.id===id);if(t?.kind==='cjm'){if(!document.getElementById('managerOwner').value.trim()){toast('Укажите ответственного.');return;}if(document.getElementById('managerState').value==='done'&&!document.getElementById('managerNote').value.trim()){toast('Зафиксируйте результат поручения.');return;}}return cjmSaveManagerBase(id);};
 render();
 
+// Display taxonomy for anonymous, deterministic demo data. Keys are stable across clinics.
+const MK_SOURCES={
+ ads:[
+  ['yandex','cpc','Кампании','Брендовые запросы','Поиск по услугам'],
+  ['yandex','display','Кампании','Новая аудитория','Ретаргетинг']],
+ smm:[
+  ['vk','lead_form','Объявления','Видео с врачом','Карусель услуг'],
+  ['telegram','paid_post','Размещения','Городской канал','Районное сообщество']],
+ aggregators:[
+  ['prodoctorov','referral','Карточки','Профили врачей','Страница клиники'],
+  ['napopravku','referral','Карточки','Профили врачей','Каталог услуг']],
+ seo:[
+  ['yandex','organic','Страницы входа','Страницы услуг','Статьи и ответы'],
+  ['google','organic','Страницы входа','Страницы услуг','Профили врачей']],
+ maps:[
+  ['yandex_maps','local','Точки входа','Поиск по названию','Поиск по категории'],
+  ['2gis','local','Точки входа','Поиск по названию','Поиск по категории']],
+ referral:[['recommendation','offline','Рекомендации','Семья','Друзья и коллеги']],
+ direct:[
+  ['direct','direct','Точки входа','Номер клиники','Прямой заход на сайт'],
+  ['retention','crm','Повторные контакты','Напоминание о визите','Самостоятельная запись']]
+};
+const MK_REASONS={
+ lost:[['Не дозвонились','Проверить время и число попыток обратного звонка.'],['Не подошло время','Проверить доступные окна и предлагались ли альтернативы.'],['Уточняли цену','Сверить цену в объявлении и в ответе администратора.']],
+ missed:[['Отмена записи','Проверить, предложили ли другую дату.'],['Неявка','Проверить подтверждение записи и доставку напоминания.']],
+ visit:[['Визит состоялся','Визит учтён в воронке. Финансовые строки доступны отдельно.']]
+};
+let mkSite=-1,mkCampaign=-1,mkDimension='sources',mkMetric='flow',mkStatus='all',mkOffset=0,mkSort='leads',mkReason='';
+function mkSelect(id,site=-1,campaign=-1,goTop=false){
+ const channel=PLATFORM_CHANNELS.find(c=>c.id===id);
+ mkFilter=channel?.id||'all';
+ mkSite=channel?.sites[site]&&Number.isInteger(site)?site:-1;
+ mkCampaign=mkSite>=0&&[0,1].includes(campaign)?campaign:-1;
+ mkStatus='all';mkReason='';mkOffset=0;mkDimension='sources';
+ if(window.location?.protocol?.startsWith('http')&&window.history){
+  const route=mkFilter==='all'?'':'/'+mkFilter+(mkSite<0?'':'/'+mkSite+(mkCampaign<0?'':'/'+mkCampaign));
+  window.history.replaceState(null,'','#marketing'+route);
+ }
+ render();
+ if(goTop)window.scrollTo(0,0);
+}
+function mkStart(){
+ const m=(window.location?.hash||'').match(/^#marketing(?:\/([a-z]+)(?:\/([01])(?:\/([01]))?)?)?$/);
+ if(!m)return;
+ role='owner';view='marketing';mkSelect(m[1],Number(m[2]),Number(m[3]),true);
+}
+function mkScope(c,site=-1,part=-1){
+ const placement=c.sites[site],meta=MK_SOURCES[c.id][site];
+ const traffic=c.traffic.filter(d=>site<0||d.site===placement).flatMap(d=>{
+  const idx=c.sites.indexOf(d.site);
+  const seed=mkHash(c.id+'/'+idx+'/'+d.day+'/split');
+  const rate=42+seed%26;
+  const cut=Math.round(d.spend*rate/100);
+  const pieces=[0,1].map(n=>({...d,idx,part:n,spend:n?d.spend-cut:cut,leads:0,booked:0,visits:0,contacts:[]}));
+  for(let i=0;i<d.leads;i++){
+   const id=[clinic==='implant'?'D':'K',c.id.toUpperCase(),idx+1,String(d.day).padStart(2,'0'),i+1].join('-');
+   const group=mkHash(id+'/campaign')%100<rate?0:1;
+   const dest=pieces[group],status=i<d.visits?'visit':i<d.booked?'missed':'lost';
+   const [reason,next]=MK_REASONS[status][mkHash(id+'/reason')%MK_REASONS[status].length];
+   const types=c.id==='smm'?(idx?['Сообщение','Заявка на сайте']:['Лид-форма','Сообщение']):['Звонок','Онлайн-заявка'];
+   const type=types[mkHash(id+'/type')%types.length];
+   dest.leads++;dest.booked+=Number(i<d.booked);dest.visits+=Number(i<d.visits);
+   dest.contacts.push({id,day:d.day,site:d.site,idx,part:group,type,status,reason,next});
+  }
+  return pieces.filter(x=>part<0||x.part===part);
+ });
+ // Ledger and contacts have independent attribution. Never manufacture a patient-to-payment join.
+ const rows=c.rows.filter(x=>site<0||x.site===placement).map(x=>({...x,part:mkHash('group/'+x.id)%2})).filter(x=>part<0||x.part===part);
+ const name=site<0?c.name:part<0?placement:meta[3+part];
+ return {id:c.id,name,site,part,meta,channel:c.name,placement,budget:c.budget,...mkStats(rows,traffic)};
+}
+function mkDrillButton(r,label,extra=''){
+ return `<button class="ms-link ${extra}" onclick="closeModal();mkSelect('${r.id}',${r.site},${r.part},true)">${label} <span aria-hidden="true">→</span></button>`;
+}
+function mkTrail(c,scope){
+ if(!c)return '';
+ const back=(label,i=-1)=>`<button onclick="mkSelect('${c.id}',${i},-1,true)">${label}</button>`;
+ const levels=['<button onclick="mkSelect(\'all\',-1,-1,true)">Все каналы</button>'];
+ if(mkSite>=0)levels.push(back(c.name));
+ if(mkCampaign>=0)levels.push(back(scope.placement,mkSite));
+ levels.push('<strong>'+scope.name+'</strong>');
+ const buttons=mkSite<0?c.sites.map((name,i)=>mkDrillButton({id:c.id,site:i,part:-1},name)):
+  scope.meta.slice(3).map((name,i)=>mkDrillButton({id:c.id,site:mkSite,part:i},name,i===mkCampaign?'current':''));
+ return `<nav aria-label="Уровни маркетинговой аналитики" class="ms-trail">${levels.join('<span>›</span>')}</nav>
+ <div class="ms-choices"><span>${mkSite<0?'Источники':scope.meta[2]}</span>${buttons.join('')}${mkSite>=0?'<small>'+scope.meta[0]+' / '+scope.meta[1]+'</small>':''}</div>`;
+}
+function mkBreakdown(channels){
+ const selected=channels.find(c=>c.id===mkFilter);
+ const list=selected?[selected]:channels;
+ if(mkSite>=0&&selected)return [0,1].map(n=>mkScope(selected,mkSite,n));
+ return list.flatMap(c=>c.sites.map((s,i)=>mkScope(c,i)));
+}
+const MK_COLUMNS={
+ flow:[['spend','Бюджет'],['leads','Обращения'],['booked','Записи'],['visits','Визиты'],['conversion','В визит'],['cpl','Цена обращения'],['cpv','Цена визита']],
+ money:[['spend','Бюджет'],['revenue','Услуги'],['paid','Оплаты'],['cost','Прямые затраты'],['roas','ROAS'],['roi','ROI']],
+ losses:[['leads','Обращения'],['lost','Без записи'],['toBook','В запись'],['booked','Записи'],['missed','Без визита'],['toVisit','Явка'],['visits','Визиты']]
+};
+function mkCell(r,k){
+ const l=mkVal(r,'leads'),b=mkVal(r,'booked'),v=mkVal(r,'visits'),s=mkVal(r,'spend');
+ const ratio=(n,d)=>[n===null||!d?null:n/d,mkRate(n,d)];
+ if(k==='conversion')return ratio(v,l);
+ if(k==='toBook')return ratio(b,l);
+ if(k==='toVisit')return ratio(v,b);
+ if(k==='lost'||k==='missed'){
+  const [a,z]=k==='lost'?[l,b]:[b,v];
+  return a===null||z===null?[null,'Нет данных']:[a-z,String(a-z)];
+ }
+ if(k==='cpl'||k==='cpv'){
+  const divisor=k==='cpl'?l:v;
+  return [s&&divisor?s/divisor:null,mkPrice(r,k==='cpl'?'leads':'visits')];
+ }
+ return [mkVal(r,k),(k==='cost'&&r.missing.length&&mkVal(r,k)!==null?'≈ ':'')+mkText(r,k)];
+}
+function mkOrdered(channels){
+ return mkBreakdown(channels).sort((a,b)=>(mkCell(b,mkSort)[0]??-Infinity)-(mkCell(a,mkSort)[0]??-Infinity));
+}
+function mkComparison(channels,focus){
+ const list=mkOrdered(channels),cols=MK_COLUMNS[mkMetric],title=mkSite<0?'По источникам':MK_SOURCES[focus.id][mkSite][2];
+ const tab=(v,name)=>`<button aria-pressed="${v===mkMetric}" onclick="mkMetric='${v}';mkSort='${v==='flow'?'leads':v==='money'?'revenue':'lost'}';render()">${name}</button>`;
+ const best=list.find(x=>mkCell(x,mkSort)[0]!==null);
+ const caption=cols.find(x=>x[0]===mkSort)?.[1];
+ return `<section class="panel ms-compare"><div class="mk-head"><h2>${title} <small>· ${list.length}</small></h2>
+ <div class="mk-tabs">${tab('flow','Воронка')}${tab('money','Деньги')}${tab('losses','Потери')}</div>
+ <button class="btn sm" onclick="mkExportSources()">Скачать CSV</button></div>
+ <div class="ms-order"><span>По убыванию</span> <select class="role-select" aria-label="Сортировка источников" onchange="mkSort=this.value;render()">${cols.map(([k,label])=>`<option value="${k}" ${k===mkSort?'selected':''}>${label}</option>`).join('')}</select>
+ ${best&&mkCell(best,mkSort)[0]>0?`<span>Максимум по показателю «${caption}» · <b>${best.name}</b> · ${mkCell(best,mkSort)[1]}</span>`:''}</div>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>${mkSite<0?'Источник':'Разрез'}</th>${cols.map(([k,name])=>`<th>${name}</th>`).join('')}</tr></thead><tbody>
+ ${list.map(x=>`<tr class="${x.part>=0&&x.part===mkCampaign?'mk-selected':''}"><td>${mkDrillButton(x,x.name)}<small>${x.part<0?x.channel:x.placement}</small></td>
+ ${cols.map(([k,name])=>`<td data-label="${name}" class="${k==='roi'&&x.roi<0?'mk-negative':''}">${mkCell(x,k)[1]}</td>`).join('')}</tr>`).join('')}
+ </tbody></table></div></section>`;
+}
+function mkExportSources(){
+ const columns=Array.from(new Map(Object.values(MK_COLUMNS).flat()));
+ const head=['Клиника','Период','Канал','Источник','Разрез','source','medium',...columns.map(([k,name])=>name+(['conversion','toBook','toVisit','roi'].includes(k)?' %':'')),'Оценка материалов'];
+ const rows=mkOrdered(marketingRows()).map(x=>[cfg().name,platformPeriodLabel(),x.channel,x.placement,x.part<0?'':x.name,x.meta[0],x.meta[1],...columns.map(([k])=>{
+  const n=mkCell(x,k)[0];
+  return n===null?'':String(Math.round(n*(['conversion','toBook','toVisit'].includes(k)?100:1)*100)/100).replace('.',',');
+ }),mkVal(x,'cost')===null?'Нет данных':x.missing.length?'Да':'Нет']);
+ const csv=[head,...rows].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');
+ downloadText('NNOV-'+clinic+'-'+mkFilter+'-'+platformPeriod+'.csv',csv,'text/csv;charset=utf-8');
+}
+function mkContactList(r){return r.traffic.flatMap(x=>x.contacts).sort((a,b)=>b.day-a.day||a.id.localeCompare(b.id));}
+function mkContactsReady(){return sourceReady('crm')&&sourceReady('mis');}
+function mkFocusScope(){
+ const c=marketingRows().find(x=>x.id===mkFilter);
+ return c?mkScope(c,mkSite,mkCampaign):null;
+}
+function mkContact(id){
+ const r=mkFocusScope();
+ if(!r||!mkContactsReady())return;
+ const item=mkContactList(r).find(x=>x.id===id);
+ if(!item)return;
+ const meta=MK_SOURCES[r.id][item.idx];
+ const track=['Обращение','Запись','Визит'].map((t,i)=>`<span class="${i===0||i===1&&item.status!=='lost'||item.status==='visit'?'active':''}">${t}</span>`).join(' → ');
+ showModal('Обращение '+esc(id),`<div class="ms-path">${track}</div><div class="ms-record">${[
+  ['Дата',item.day+' октября 2026'],['Канал',r.channel],['Источник',item.site],['Источник / тип трафика',meta[0]+' / '+meta[1]],['Разрез',meta[3+item.part]],['Способ обращения',item.type],['Результат',item.reason]
+ ].map(([label,v])=>`<div><span>${label}</span><b>${esc(v)}</b></div>`).join('')}</div><p>${item.next}</p>`,`<button class="btn" onclick="closeModal()">К списку</button><button class="btn primary" onclick="closeModal();mkSelect('${r.id}',${item.idx},${item.part},true)">Открыть разрез</button>`);
+}
+function mkContactsFilter(state,reason='',offset=0){
+ mkStatus=state;mkReason=reason;mkOffset=offset;
+ const el=document.getElementById('msContacts');
+ if(el)el.innerHTML=mkContactsBody(mkFocusScope());
+}
+function mkContactsBody(r){
+ if(!r||!mkContactsReady())return '<p>Для списка обращений нужны данные CRM и МИС.</p>';
+ const items=mkContactList(r),groups=[['all','Все'],['lost','Без записи'],['missed','Без визита'],['visit','С визитом']];
+ const counts=groups.map(([k,label])=>`<button aria-pressed="${mkStatus===k}" onclick="mkContactsFilter('${k}')">${label} <b>${k==='all'?items.length:items.filter(i=>i.status===k).length}</b></button>`).join('');
+ const scoped=items.filter(i=>mkStatus==='all'||i.status===mkStatus);
+ const reasons=Object.values(MK_REASONS).flat().filter(([reason])=>scoped.some(i=>i.reason===reason)&&reason!=='Визит состоялся');
+ const causes=reasons.map(([reason])=>`<button aria-pressed="${reason===mkReason}" onclick="mkContactsFilter('${mkStatus}','${mkReason===reason?'':reason}')">${reason} · ${scoped.filter(i=>i.reason===reason).length}</button>`).join('');
+ if(mkReason&&!scoped.some(i=>i.reason===mkReason))mkReason='';
+ const rows=scoped.filter(i=>!mkReason||i.reason===mkReason);
+ const offset=mkOffset<rows.length?mkOffset:0;
+ const page=rows.slice(offset,offset+8);
+ const next=rows[0]&&mkReason?rows[0].next:'';
+ return `<div class="ms-filters">${counts}</div>${causes?`<div class="ms-causes">${causes}</div>`:''}${next?`<p class="ms-action">${next}</p>`:''}
+ ${page.map(x=>`<button class="ms-row" onclick="mkContact('${x.id}')"><span><b>${x.id}</b><small>${x.day} октября · ${x.type}</small></span><span>${x.site}<small>${MK_SOURCES[r.id][x.idx][3+x.part]}</small></span><span class="ms-${x.status}">${x.reason}</span><b>→</b></button>`).join('')||'<p>За выбранный период таких обращений нет.</p>'}
+ ${rows.length?`<div class="ms-pages"><button class="btn sm" ${offset===0?'disabled':''} onclick="mkContactsFilter(mkStatus,mkReason,${offset-8})">Назад</button><span>${offset+1}-${offset+page.length} из ${rows.length}</span><button class="btn sm" ${offset+page.length>=rows.length?'disabled':''} onclick="mkContactsFilter(mkStatus,mkReason,${offset+8})">Далее</button></div>`:''}`;
+}
+function mkServices(r){
+ if(!sourceReady('mis'))return '<p>Нет данных МИС об услугах.</p>';
+ const groups=[...new Set(r.rows.map(x=>x.service))].map(id=>{
+  const rows=r.rows.filter(x=>x.service===id);
+  return {name:svc(id).name,qty:sum(rows,x=>x.qty),...mkStats(rows,[])};
+ }).sort((a,b)=>b.revenue-a.revenue);
+ return `<div class="ms-services">${groups.map(g=>`<details><summary><span>${esc(g.name)} · ${g.qty} шт.</span><b>${money(g.revenue)}</b></summary>
+ <p>Поступления · ${mkText(g,'paid')} / Прямые затраты · ${mkCell(g,'cost')[1]}</p>
+ ${g.rows.map(x=>`<div><span>${esc(x.id)} · ${x.day} октября · ${x.qty} шт.</span><b>${money(x.amount)}</b></div>`).join('')}</details>`).join('')||'<p>Нет строк услуг за период.</p>'}</div>`;
+}
+function mkRegisters(r){
+ const lost=r.leads-r.booked,missed=r.booked-r.visits;
+ const bucket=lost>=missed?'lost':'missed';
+ const reasons=MK_REASONS[bucket].map(([reason,action])=>({reason,action,n:mkContactList(r).filter(x=>x.reason===reason).length})).sort((a,b)=>b.n-a.n);
+ const top=reasons[0];
+ return `<div class="ms-detail" id="msRegister"><section class="panel panel-pad"><h2>Обращения · ${r.name}</h2>
+ ${mkContactsReady()&&top.n?`<div class="ms-alert"><b>${bucket==='lost'?'Без записи':'Записей без визита'} · ${Math.max(lost,missed)}</b><span>Чаще всего · ${top.reason.toLowerCase()} (${top.n}). ${top.action}</span><button onclick="mkContactsFilter('${bucket}','${top.reason}')">Показать обращения →</button></div>`:''}
+ <div id="msContacts">${mkContactsBody(r)}</div></section>
+ <section class="panel panel-pad"><h2>Какие услуги оказаны</h2><p>Услуги на сумму ${mkText(r,'revenue')}. Раскройте строку для сверки.</p>${mkServices(r)}
+ <p>В демо обращения и услуги распределены отдельно. Суммы относятся к источнику в целом. Связи с конкретным обращением нет.</p></section></div>`;
+}
+function mkPickSource(value){
+ const [id,idx]=value.split('/');
+ mkSelect(id||mkFilter,Number(idx));
+}
+function mkJumpTo(section){
+ document.getElementById(section)?.scrollIntoView?.({block:'start'});
+}
+function mkInsight(r,channels,c){
+ const jump=(id,t)=>`<button class="ms-link" onclick="mkJumpTo('${id}')">${t} ↓</button>`;
+ if(!r)return `<div class="ms-shortcuts">${jump('msCompare','Сравнить 13 источников')}</div>`;
+ const parent=mkCampaign>=0?mkScope(c,mkSite):mkSite>=0?c:mkTotal(channels);
+ let result='';
+ if(mkContactsReady()&&r.leads&&parent.leads){
+  const diff=(100*r.visits/r.leads-100*parent.visits/parent.leads);
+  const title=mkCampaign>=0?'по источнику':mkSite>=0?'по каналу':'по клинике';
+  const delta=Math.abs(diff)<0.05?'как в среднем '+title:'на '+Math.abs(diff).toFixed(1).replace('.',',')+' п. п. '+(diff>0?'выше':'ниже')+' среднего '+title;
+  result=`<span>До визита дошли <b>${r.visits} из ${r.leads}</b> (${mkRate(r.visits,r.leads)}), ${delta}.</span>`;
+ }
+ return `<div class="ms-shortcuts">${result}${jump('msCompare','Сравнить')}${jump('msRegister','К обращениям')}</div>`;
+}
+window.addEventListener?.('hashchange',mkStart);
+
 // Broad product demo: source reconciliation, channel analytics and loyalty.
 const PLATFORM_SOURCES=[{id:'mis',name:'МИС',content:'Визиты, планы, оказанные услуги',time:'27 октября, 15:00'},{id:'crm',name:'CRM',content:'Обращения, договорённости, поручения',time:'27 октября, 15:00'},{id:'phone',name:'Телефония',content:'Звонки и результаты контактов',time:'27 октября, 14:55'},{id:'loyalty',name:'Лояльность',content:'Бонусы, программа, сегменты базы',time:'27 октября, 15:00'},{id:'ads',name:'Маркетинг',content:'Каналы и рекламный бюджет',time:'27 октября, 15:00'},{id:'payments',name:'Оплаты',content:'Поступления отдельно от оказанных услуг',time:'27 октября, 14:20'}];
 let platformPeriod='month',loyaltySegment='all';
@@ -678,7 +988,7 @@ function sourceReady(id){return data().platform.sources[id]?.state!=='offline';}
 function platformRows(){return allLedger().filter(x=>platformPeriod==='today'?x.day===27:platformPeriod==='week'?x.day>=21:true);}
 function platformTotals(){const rows=platformRows();return {revenue:sourceReady('mis')?sum(rows,x=>x.amount):null,paid:sourceReady('payments')?sum(rows,x=>x.paid):null,services:sourceReady('mis')?sum(rows,x=>x.qty):null,rows};}
 function platformPeriodLabel(){return platformPeriod==='today'?'27 октября 2026':platformPeriod==='week'?'21-27 октября 2026':'1-27 октября 2026';}
-function setPlatformPeriod(v){if(!['month','week','today'].includes(v))return;platformPeriod=v;render();}
+function setPlatformPeriod(v){if(!['month','week','today'].includes(v))return;platformPeriod=v;mkReason='';mkStatus='all';mkOffset=0;render();}
 function platformPeriodControl(){return `<label class="sr-only" for="platformPeriod">Период финансовых показателей</label><select id="platformPeriod" class="role-select" onchange="setPlatformPeriod(this.value)">${[['month','1-27 октября'],['week','21-27 октября'],['today','27 октября']].map(([k,v])=>`<option value="${k}" ${platformPeriod===k?'selected':''}>${v}</option>`).join('')}</select>`;}
 function sourceState(s){return s.state==='offline'?'Нет доступа':s.state==='delayed'?'Есть задержка':'Модель обновлена';}
 function platformSourceStrip(){return `<div class="platform-sources">${PLATFORM_SOURCES.map(s=>{const r=data().platform.sources[s.id];return `<button class="platform-source ${r.state}" onclick="openPlatformSource('${s.id}')"><strong>${s.name}</strong><span>${sourceState(r)}</span><small>${esc(r.time)}</small></button>`;}).join('')}</div>`;}
@@ -766,7 +1076,7 @@ function mkText(r,k){
 }
 function mkRate(n,d){return n===null||!d?'нет данных':(100*n/d).toFixed(1).replace('.',',')+' %';}
 function mkPrice(r,k){return !sourceReady('ads')||mkVal(r,k)===null?'Нет данных':!r.spend||!r[k]?'Нет расчёта':money(r.spend/r[k]);}
-function mkSelect(id){mkFilter=id;render();}
+
 function mkSeries(mode){mkMode=mode;render();}
 function mkHint(r){
  if(!sourceReady('mis')||!sourceReady('ads'))return 'Для расчёта нужны данные МИС и маркетинга.';
@@ -827,33 +1137,38 @@ function mkTable(channels){
 }
 function marketingPage(){
  const channels=marketingRows(),focus=channels.find(c=>c.id===mkFilter);
- const selected=focus?[focus]:channels,all=mkTotal(selected),invest=mkTotal(selected.filter(c=>c.budget));
+ const scope=focus?mkScope(focus,mkSite,mkCampaign):null;
+ const selected=scope?[scope]:channels,all=mkTotal(selected),invest=mkTotal(selected.filter(c=>c.budget));
  const select=`<select class="role-select mk-select" aria-label="Маркетинговый канал" onchange="mkSelect(this.value)"><option value="all">Все каналы</option>${channels.map(c=>`<option value="${c.id}" ${c.id===mkFilter?'selected':''}>${c.name}</option>`).join('')}</select>`;
+ const sources=channels;
+ const sourceSelect=`<select class="role-select ms-picker" aria-label="Источник обращений" onchange="mkPickSource(this.value)"><option value="">Все источники</option>${sources.map(c=>`<optgroup label="${c.name}">${c.sites.map((name,i)=>`<option value="${c.id}/${i}" ${focus?.id===c.id&&mkSite===i?'selected':''}>${name}</option>`).join('')}</optgroup>`).join('')}</select>`;
  const card=(label,r,k,hint)=>`<div class="panel mk-card"><span>${label}</span><strong>${mkText(r,k)}</strong><small>${hint}</small></div>`;
  const issues=PLATFORM_SOURCES.filter(s=>['ads','crm','mis','payments'].includes(s.id)&&data().platform.sources[s.id].state!=='fresh').map(s=>s.name+' · '+sourceState(data().platform.sources[s.id]));
- return heading('Маркетинг и каналы','Сколько стоит привлечение и что остаётся после расходов на услуги и продвижение.',select+platformPeriodControl())+`
- <div class="mk"><section class="mk-cards">
+ return heading(scope?scope.name:'Маркетинг и каналы',scope?'Показатели выбранного разреза за период. Для возврата выберите уровень выше.':'Выберите источник, чтобы сравнить кампании и открыть обращения.',select+sourceSelect+platformPeriodControl())+`
+ <div class="mk">${mkTrail(focus,scope)}<section class="mk-cards">
  ${card('Рекламный бюджет',all,'spend',platformPeriodLabel())}
  ${card('Оказано услуг',all,'revenue',focus?focus.name:'Все 7 каналов')}
  ${card('Получено оплат',all,'paid',data().platform.sources.payments.state==='delayed'?'Данные с задержкой':'По оказанным услугам')}
  ${card('ROAS',invest,'roas','Выручка на 1 ₽ рекламы')}
  ${card('ROI',invest,'roi',invest.roi!==null&&invest.missing.length?'С оценкой материалов':'С учётом прямых затрат')}</section>
- <div class="mk-context"><span>${!focus&&sourceReady('mis')&&sourceReady('ads')?'По каналам с рекламным бюджетом оказано услуг на '+money(invest.revenue)+'. ':''}${mkHint(invest)}</span>${focus?`<button class="btn sm" onclick="openMarketingChannel('${focus.id}')">Разобрать канал →</button>`:''}</div>
+ ${mkInsight(scope,channels,focus)}<div class="mk-context"><span>${!focus&&sourceReady('mis')&&sourceReady('ads')?'По каналам с рекламным бюджетом оказано услуг на '+money(invest.revenue)+'. ':''}${mkHint(invest)}</span>${focus?`<button class="btn sm" onclick="openMarketingChannel('${focus.id}')">Сводка канала →</button>`:''}</div>
  <div class="mk-grid"><section class="panel mk-chart">${mkPlot(all)}</section><section class="panel mk-flow">${mkFunnel(all)}</section></div>
  ${mkAssumption(mkTotal(channels.filter(c=>c.budget)))}${mkFormula(invest)}
  ${issues.length?`<div class="mk-status">${issues.join(' / ')} <button onclick="navigate('quality')">Проверить источники →</button></div>`:''}
- ${mkTable(channels)}
- <p class="method">Откройте название канала, чтобы увидеть площадки и исходные строки. В демо каждая услуга закреплена за одним каналом по ID. Воронка смоделирована отдельно. Один визит может включать несколько услуг.</p></div>`;
+ <div class="ms-switch" id="msCompare"><button aria-pressed="${mkDimension==='sources'}" onclick="mkDimension='sources';render()">${mkSite<0?'Источники':'Детализация источника'}</button><button aria-pressed="${mkDimension==='channels'}" onclick="mkDimension='channels';render()">Все каналы</button></div>
+ ${mkDimension==='channels'?mkTable(channels):mkComparison(channels,focus)}
+ ${scope?mkRegisters(scope):''}
+ <p class="method">Каждая строка услуг учитывается один раз. Воронка и причины потерь смоделированы отдельно. Один визит может включать несколько услуг.</p></div>`;
 }
 function openMarketingChannel(id){
  const r=marketingRows().find(x=>x.id===id);if(!r)return;
  const sites=r.sites.map(site=>{
   const s=mkStats(r.rows.filter(x=>x.site===site),r.traffic.filter(x=>x.site===site));
   const missed=sourceReady('crm')&&sourceReady('mis')?`Без записи осталось ${s.leads-s.booked} из ${s.leads} обращений. Записей без визита - ${s.booked-s.visits}. ${s.leads-s.booked>s.booked-s.visits?'Проверьте ответы на обращения и доступные окна.':s.booked>s.visits?'Проверьте подтверждения визитов.':'Все обращения дошли до визита.'}`:'Для разбора воронки нужны CRM и МИС.';
-  return `<article class="mk-site"><h3>${site}</h3><div class="mk-pairs">${[['spend','Рекламный бюджет'],['leads','Обращения'],['booked','Записи'],['visits','Визиты'],['revenue','Оказано услуг'],['paid','Получено оплат'],['roas','ROAS'],['roi','ROI']].map(([k,label])=>`<span>${label}<b>${mkText(s,k)}</b></span>`).join('')}<span>Цена обращения<b>${mkPrice(s,'leads')}</b></span><span>Цена визита<b>${mkPrice(s,'visits')}</b></span></div><p>${missed}</p></article>`;
+  return `<article class="mk-site"><h3>${mkDrillButton({id:r.id,site:r.sites.indexOf(site),part:-1},site)}</h3><div class="mk-pairs">${[['spend','Рекламный бюджет'],['leads','Обращения'],['booked','Записи'],['visits','Визиты'],['revenue','Оказано услуг'],['paid','Получено оплат'],['roas','ROAS'],['roi','ROI']].map(([k,label])=>`<span>${label}<b>${mkText(s,k)}</b></span>`).join('')}<span>Цена обращения<b>${mkPrice(s,'leads')}</b></span><span>Цена визита<b>${mkPrice(s,'visits')}</b></span></div><p>${missed}</p></article>`;
  }).join('');
  const rows=sourceReady('mis')?`<details class="mk-info"><summary>Исходные строки услуг (${r.rows.length})</summary><div class="table-scroll"><table class="data-table"><thead><tr><th>Октябрь</th><th>Услуга и площадка</th><th>Услуги</th><th>Оплачено</th></tr></thead><tbody>${r.rows.sort((a,b)=>a.day-b.day).map(x=>`<tr><td>${x.day}<small>${esc(x.id)}</small></td><td>${esc(svc(x.service).name)} × ${x.qty}<small>${x.site}</small></td><td>${money(x.amount)}</td><td>${sourceReady('payments')?money(x.paid):'Нет данных'}</td></tr>`).join('')}</tbody></table></div></details>`:'<p>Строки услуг недоступны.</p>';
- showModal(r.name,`<div class="mk-modal"><b>${platformPeriodLabel()}</b><p>${mkHint(r)} ${r.roi!==null&&r.missing.length?'Знак ≈ означает оценку затрат на материалы.':''}</p>${sites}${mkFormula(r)}${rows}</div>`,`<button class="btn" onclick="closeModal()">Закрыть</button><button class="btn primary" onclick="closeModal();mkSelect('${id}');window.scrollTo(0,0)">График канала</button>`);
+ showModal(r.name,`<div class="mk-modal"><b>${platformPeriodLabel()}</b><p>${mkHint(r)} ${r.roi!==null&&r.missing.length?'Знак ≈ означает оценку затрат на материалы.':''}</p>${sites}${mkFormula(r)}${rows}</div>`,`<button class="btn" onclick="closeModal()">Закрыть</button><button class="btn primary" onclick="closeModal();mkSelect('${id}',-1,-1,true)">График канала</button>`);
 }
 
 function loyaltyAccounts(){return data().plans.map((p,i)=>({plan:p,case:workflowCase(p),points:500+(i*700)%6500,segment:workflowCase(p).group}));}
@@ -876,7 +1191,7 @@ function downloadOwnerBrief(){const f=platformTotals(),lines=['NNOV Клиник
 const platformPilotBase=pilotPage;pilotPage=function(){return heading('NNOV Клиника: возможности продукта','Широкое демо единой среды для собственника и команды. Рабочий релиз после проверки потребностей будет уже.')+`<section class="panel brief"><div class="eyebrow">Данные, пациенты и исполнение</div><h2>Собственник видит картину. Команда получает конкретное действие.</h2><p>Источники и сверка, финансовые показатели, CJM и чек-листы, координация, каналы, лояльность, качество общения и обучение связаны одной демонстрационной моделью.</p><div class="actions"><button class="btn lime" onclick="navigate('overview')">Сводный экран</button><button class="btn" onclick="downloadOwnerBrief()">Сводка к планёрке TXT</button></div></section><div class="module-grid space-top">${NAV.filter(x=>x[0]!=='pilot').map(([id,icon,label])=>`<article class="module">${ic(icon)}<h3>${label}</h3><p>Работающий раздел демонстрационной модели с переходами и связанными событиями.</p><button class="btn text" onclick="navigate('${id}')">Открыть раздел</button></article>`).join('')}</div><section class="panel panel-pad space-top"><h2>Следующий этап рабочего продукта</h2><p class="method">Реальные подключения, единая идентификация событий, серверное хранение, права и обновление источников. Их состав определяем по данным клиники. Работающий демо-интерфейс не подтверждает готовность интеграций, уникальность на рынке или экономический эффект.</p></section><details class="workflow-details"><summary>Протокол первого ограниченного пилота</summary>${platformPilotBase()}</details>`;};
 render();
 
-if(window.location?.hash==='#marketing'){role='owner';navigate('marketing');}
+mkStart();
 
 </script>
 </body>

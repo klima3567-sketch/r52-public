@@ -6,7 +6,7 @@ function sourceReady(id){return data().platform.sources[id]?.state!=='offline';}
 function platformRows(){return allLedger().filter(x=>platformPeriod==='today'?x.day===27:platformPeriod==='week'?x.day>=21:true);}
 function platformTotals(){const rows=platformRows();return {revenue:sourceReady('mis')?sum(rows,x=>x.amount):null,paid:sourceReady('payments')?sum(rows,x=>x.paid):null,services:sourceReady('mis')?sum(rows,x=>x.qty):null,rows};}
 function platformPeriodLabel(){return platformPeriod==='today'?'27 октября 2026':platformPeriod==='week'?'21-27 октября 2026':'1-27 октября 2026';}
-function setPlatformPeriod(v){if(!['month','week','today'].includes(v))return;platformPeriod=v;render();}
+function setPlatformPeriod(v){if(!['month','week','today'].includes(v))return;platformPeriod=v;mkReason='';mkStatus='all';mkOffset=0;render();}
 function platformPeriodControl(){return `<label class="sr-only" for="platformPeriod">Период финансовых показателей</label><select id="platformPeriod" class="role-select" onchange="setPlatformPeriod(this.value)">${[['month','1-27 октября'],['week','21-27 октября'],['today','27 октября']].map(([k,v])=>`<option value="${k}" ${platformPeriod===k?'selected':''}>${v}</option>`).join('')}</select>`;}
 function sourceState(s){return s.state==='offline'?'Нет доступа':s.state==='delayed'?'Есть задержка':'Модель обновлена';}
 function platformSourceStrip(){return `<div class="platform-sources">${PLATFORM_SOURCES.map(s=>{const r=data().platform.sources[s.id];return `<button class="platform-source ${r.state}" onclick="openPlatformSource('${s.id}')"><strong>${s.name}</strong><span>${sourceState(r)}</span><small>${esc(r.time)}</small></button>`;}).join('')}</div>`;}
@@ -94,7 +94,7 @@ function mkText(r,k){
 }
 function mkRate(n,d){return n===null||!d?'нет данных':(100*n/d).toFixed(1).replace('.',',')+' %';}
 function mkPrice(r,k){return !sourceReady('ads')||mkVal(r,k)===null?'Нет данных':!r.spend||!r[k]?'Нет расчёта':money(r.spend/r[k]);}
-function mkSelect(id){mkFilter=id;render();}
+
 function mkSeries(mode){mkMode=mode;render();}
 function mkHint(r){
  if(!sourceReady('mis')||!sourceReady('ads'))return 'Для расчёта нужны данные МИС и маркетинга.';
@@ -155,33 +155,38 @@ function mkTable(channels){
 }
 function marketingPage(){
  const channels=marketingRows(),focus=channels.find(c=>c.id===mkFilter);
- const selected=focus?[focus]:channels,all=mkTotal(selected),invest=mkTotal(selected.filter(c=>c.budget));
+ const scope=focus?mkScope(focus,mkSite,mkCampaign):null;
+ const selected=scope?[scope]:channels,all=mkTotal(selected),invest=mkTotal(selected.filter(c=>c.budget));
  const select=`<select class="role-select mk-select" aria-label="Маркетинговый канал" onchange="mkSelect(this.value)"><option value="all">Все каналы</option>${channels.map(c=>`<option value="${c.id}" ${c.id===mkFilter?'selected':''}>${c.name}</option>`).join('')}</select>`;
+ const sources=channels;
+ const sourceSelect=`<select class="role-select ms-picker" aria-label="Источник обращений" onchange="mkPickSource(this.value)"><option value="">Все источники</option>${sources.map(c=>`<optgroup label="${c.name}">${c.sites.map((name,i)=>`<option value="${c.id}/${i}" ${focus?.id===c.id&&mkSite===i?'selected':''}>${name}</option>`).join('')}</optgroup>`).join('')}</select>`;
  const card=(label,r,k,hint)=>`<div class="panel mk-card"><span>${label}</span><strong>${mkText(r,k)}</strong><small>${hint}</small></div>`;
  const issues=PLATFORM_SOURCES.filter(s=>['ads','crm','mis','payments'].includes(s.id)&&data().platform.sources[s.id].state!=='fresh').map(s=>s.name+' · '+sourceState(data().platform.sources[s.id]));
- return heading('Маркетинг и каналы','Сколько стоит привлечение и что остаётся после расходов на услуги и продвижение.',select+platformPeriodControl())+`
- <div class="mk"><section class="mk-cards">
+ return heading(scope?scope.name:'Маркетинг и каналы',scope?'Показатели выбранного разреза за период. Для возврата выберите уровень выше.':'Выберите источник, чтобы сравнить кампании и открыть обращения.',select+sourceSelect+platformPeriodControl())+`
+ <div class="mk">${mkTrail(focus,scope)}<section class="mk-cards">
  ${card('Рекламный бюджет',all,'spend',platformPeriodLabel())}
  ${card('Оказано услуг',all,'revenue',focus?focus.name:'Все 7 каналов')}
  ${card('Получено оплат',all,'paid',data().platform.sources.payments.state==='delayed'?'Данные с задержкой':'По оказанным услугам')}
  ${card('ROAS',invest,'roas','Выручка на 1 ₽ рекламы')}
  ${card('ROI',invest,'roi',invest.roi!==null&&invest.missing.length?'С оценкой материалов':'С учётом прямых затрат')}</section>
- <div class="mk-context"><span>${!focus&&sourceReady('mis')&&sourceReady('ads')?'По каналам с рекламным бюджетом оказано услуг на '+money(invest.revenue)+'. ':''}${mkHint(invest)}</span>${focus?`<button class="btn sm" onclick="openMarketingChannel('${focus.id}')">Разобрать канал →</button>`:''}</div>
+ ${mkInsight(scope,channels,focus)}<div class="mk-context"><span>${!focus&&sourceReady('mis')&&sourceReady('ads')?'По каналам с рекламным бюджетом оказано услуг на '+money(invest.revenue)+'. ':''}${mkHint(invest)}</span>${focus?`<button class="btn sm" onclick="openMarketingChannel('${focus.id}')">Сводка канала →</button>`:''}</div>
  <div class="mk-grid"><section class="panel mk-chart">${mkPlot(all)}</section><section class="panel mk-flow">${mkFunnel(all)}</section></div>
  ${mkAssumption(mkTotal(channels.filter(c=>c.budget)))}${mkFormula(invest)}
  ${issues.length?`<div class="mk-status">${issues.join(' / ')} <button onclick="navigate('quality')">Проверить источники →</button></div>`:''}
- ${mkTable(channels)}
- <p class="method">Откройте название канала, чтобы увидеть площадки и исходные строки. В демо каждая услуга закреплена за одним каналом по ID. Воронка смоделирована отдельно. Один визит может включать несколько услуг.</p></div>`;
+ <div class="ms-switch" id="msCompare"><button aria-pressed="${mkDimension==='sources'}" onclick="mkDimension='sources';render()">${mkSite<0?'Источники':'Детализация источника'}</button><button aria-pressed="${mkDimension==='channels'}" onclick="mkDimension='channels';render()">Все каналы</button></div>
+ ${mkDimension==='channels'?mkTable(channels):mkComparison(channels,focus)}
+ ${scope?mkRegisters(scope):''}
+ <p class="method">Каждая строка услуг учитывается один раз. Воронка и причины потерь смоделированы отдельно. Один визит может включать несколько услуг.</p></div>`;
 }
 function openMarketingChannel(id){
  const r=marketingRows().find(x=>x.id===id);if(!r)return;
  const sites=r.sites.map(site=>{
   const s=mkStats(r.rows.filter(x=>x.site===site),r.traffic.filter(x=>x.site===site));
   const missed=sourceReady('crm')&&sourceReady('mis')?`Без записи осталось ${s.leads-s.booked} из ${s.leads} обращений. Записей без визита - ${s.booked-s.visits}. ${s.leads-s.booked>s.booked-s.visits?'Проверьте ответы на обращения и доступные окна.':s.booked>s.visits?'Проверьте подтверждения визитов.':'Все обращения дошли до визита.'}`:'Для разбора воронки нужны CRM и МИС.';
-  return `<article class="mk-site"><h3>${site}</h3><div class="mk-pairs">${[['spend','Рекламный бюджет'],['leads','Обращения'],['booked','Записи'],['visits','Визиты'],['revenue','Оказано услуг'],['paid','Получено оплат'],['roas','ROAS'],['roi','ROI']].map(([k,label])=>`<span>${label}<b>${mkText(s,k)}</b></span>`).join('')}<span>Цена обращения<b>${mkPrice(s,'leads')}</b></span><span>Цена визита<b>${mkPrice(s,'visits')}</b></span></div><p>${missed}</p></article>`;
+  return `<article class="mk-site"><h3>${mkDrillButton({id:r.id,site:r.sites.indexOf(site),part:-1},site)}</h3><div class="mk-pairs">${[['spend','Рекламный бюджет'],['leads','Обращения'],['booked','Записи'],['visits','Визиты'],['revenue','Оказано услуг'],['paid','Получено оплат'],['roas','ROAS'],['roi','ROI']].map(([k,label])=>`<span>${label}<b>${mkText(s,k)}</b></span>`).join('')}<span>Цена обращения<b>${mkPrice(s,'leads')}</b></span><span>Цена визита<b>${mkPrice(s,'visits')}</b></span></div><p>${missed}</p></article>`;
  }).join('');
  const rows=sourceReady('mis')?`<details class="mk-info"><summary>Исходные строки услуг (${r.rows.length})</summary><div class="table-scroll"><table class="data-table"><thead><tr><th>Октябрь</th><th>Услуга и площадка</th><th>Услуги</th><th>Оплачено</th></tr></thead><tbody>${r.rows.sort((a,b)=>a.day-b.day).map(x=>`<tr><td>${x.day}<small>${esc(x.id)}</small></td><td>${esc(svc(x.service).name)} × ${x.qty}<small>${x.site}</small></td><td>${money(x.amount)}</td><td>${sourceReady('payments')?money(x.paid):'Нет данных'}</td></tr>`).join('')}</tbody></table></div></details>`:'<p>Строки услуг недоступны.</p>';
- showModal(r.name,`<div class="mk-modal"><b>${platformPeriodLabel()}</b><p>${mkHint(r)} ${r.roi!==null&&r.missing.length?'Знак ≈ означает оценку затрат на материалы.':''}</p>${sites}${mkFormula(r)}${rows}</div>`,`<button class="btn" onclick="closeModal()">Закрыть</button><button class="btn primary" onclick="closeModal();mkSelect('${id}');window.scrollTo(0,0)">График канала</button>`);
+ showModal(r.name,`<div class="mk-modal"><b>${platformPeriodLabel()}</b><p>${mkHint(r)} ${r.roi!==null&&r.missing.length?'Знак ≈ означает оценку затрат на материалы.':''}</p>${sites}${mkFormula(r)}${rows}</div>`,`<button class="btn" onclick="closeModal()">Закрыть</button><button class="btn primary" onclick="closeModal();mkSelect('${id}',-1,-1,true)">График канала</button>`);
 }
 
 function loyaltyAccounts(){return data().plans.map((p,i)=>({plan:p,case:workflowCase(p),points:500+(i*700)%6500,segment:workflowCase(p).group}));}
@@ -204,4 +209,4 @@ function downloadOwnerBrief(){const f=platformTotals(),lines=['NNOV Клиник
 const platformPilotBase=pilotPage;pilotPage=function(){return heading('NNOV Клиника: возможности продукта','Широкое демо единой среды для собственника и команды. Рабочий релиз после проверки потребностей будет уже.')+`<section class="panel brief"><div class="eyebrow">Данные, пациенты и исполнение</div><h2>Собственник видит картину. Команда получает конкретное действие.</h2><p>Источники и сверка, финансовые показатели, CJM и чек-листы, координация, каналы, лояльность, качество общения и обучение связаны одной демонстрационной моделью.</p><div class="actions"><button class="btn lime" onclick="navigate('overview')">Сводный экран</button><button class="btn" onclick="downloadOwnerBrief()">Сводка к планёрке TXT</button></div></section><div class="module-grid space-top">${NAV.filter(x=>x[0]!=='pilot').map(([id,icon,label])=>`<article class="module">${ic(icon)}<h3>${label}</h3><p>Работающий раздел демонстрационной модели с переходами и связанными событиями.</p><button class="btn text" onclick="navigate('${id}')">Открыть раздел</button></article>`).join('')}</div><section class="panel panel-pad space-top"><h2>Следующий этап рабочего продукта</h2><p class="method">Реальные подключения, единая идентификация событий, серверное хранение, права и обновление источников. Их состав определяем по данным клиники. Работающий демо-интерфейс не подтверждает готовность интеграций, уникальность на рынке или экономический эффект.</p></section><details class="workflow-details"><summary>Протокол первого ограниченного пилота</summary>${platformPilotBase()}</details>`;};
 render();
 
-if(window.location?.hash==='#marketing'){role='owner';navigate('marketing');}
+mkStart();
