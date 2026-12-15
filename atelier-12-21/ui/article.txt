@@ -25,11 +25,12 @@
       <h1 style="margin:0;font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:min(clamp(36px,5.6vw,84px),17.4cqi);line-height:1;letter-spacing:-0.02em;text-wrap:balance">{{ a.title }}</h1>
       <p style="margin:0;max-width:28em;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#3A3631">{{ a.lead }}</p>
     </div>
-    <figure class="article-cover" data-journal-cover="true" data-cover-topic="{{ a.word }}">
+    <sc-if value="{{ legacyCover }}"><figure class="article-cover" data-journal-cover="true" data-cover-topic="{{ a.word }}">
         <img src="{{ a.cover }}" alt="{{ a.coverAlt }}" decoding="async">
         <span class="cover-masthead" aria-hidden="true"><span class="cover-brand">12<i></i>21</span><span class="cover-issue">Журнал · № {{ a.edition }}</span></span>
         <span class="cover-word" aria-hidden="true">{{ a.word }}</span>
-      </figure>
+      </figure></sc-if>
+    <sc-if value="{{ a.authorCover }}"><figure class="article-cover journal-original-cover"><img src="{{ a.cover }}" alt="{{ a.coverAlt }}" decoding="async"></figure></sc-if>
   </header>
 
   <div style="display:flex;flex-wrap:wrap;gap:40px clamp(40px,6vw,96px);align-items:flex-start;padding-top:32px;border-top:1px solid #171512">
@@ -44,12 +45,19 @@
         <section id="{{ t.id }}" style="display:flex;flex-direction:column;gap:14px">
           <span style="font-family:'Noto Sans Display',sans-serif;font-stretch:75%;font-weight:800;font-size:22px;line-height:1;color:#A1120A">{{ t.n }}</span>
           <h2 style="margin:0;font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-0.01em">{{ t.h }}</h2>
-          <p style="margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.7;color:#2B2925">{{ t.p }}</p>
+          <sc-if value="{{ t.p }}"><p style="margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.7;color:#2B2925">{{ t.p }}</p></sc-if>
+          <sc-for list="{{ t.blocks }}" as="b">
+            <sc-if value="{{ b.text }}"><p style="margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.7;color:#2B2925">{{ b.text }}</p></sc-if>
+            <sc-if value="{{ b.isTable }}"><div class="journal-table"><div role="table" aria-label="{{ t.h }}"><div role="row"><sc-for list="{{ b.headers }}" as="head"><span role="columnheader">{{ head }}</span></sc-for></div><sc-for list="{{ b.rows }}" as="row"><div role="row"><sc-for list="{{ row.cells }}" as="cell"><span role="cell">{{ cell }}</span></sc-for></div></sc-for></div></div></sc-if>
+            <sc-if value="{{ b.isGallery }}"><div class="journal-photo-pair"><sc-for list="{{ b.photos }}" as="photo"><figure><img src="{{ photo.img }}" alt="{{ photo.alt }}" loading="lazy" decoding="async"><figcaption>{{ photo.caption }}</figcaption></figure></sc-for></div></sc-if>
+            <sc-if value="{{ b.isFigure }}"><figure class="journal-rich-figure"><img src="{{ b.img }}" alt="{{ b.alt }}" loading="lazy" decoding="async"><figcaption>{{ b.caption }}<small>{{ b.note }} <a href="{{ b.workHref }}">Открыть карточку модели</a></small></figcaption></figure></sc-if>
+          </sc-for>
         </section>
       </sc-for>
       <div style="display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:24px;border-top:1px solid #D9D4CC">
         <a href="{{ dirHref }}" style="font-size:15px;font-weight:500;text-underline-offset:6px;text-decoration-color:#A1120A">Направление: {{ dirName }} ↗</a>
       </div>
+      <sc-if value="{{ hasSources }}"><details class="journal-sources"><summary>Источники по теме</summary><sc-for list="{{ a.sources }}" as="source"><a href="{{ source.url }}">{{ source.title }}</a></sc-for></details></sc-if>
     </article>
   </div>
 
@@ -57,13 +65,13 @@
     <h2 style="margin:0 0 32px;font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.05">Читать дальше</h2>
     <div class="aligned-grid related-reading" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:24px">
       <sc-for list="{{ more }}" as="m" hint-placeholder-count="2">
-        <a href="{{ m.href }}" aria-label="{{ m.title }}" style="text-decoration:none" style-hover="color:#171512">
-          <span data-journal-cover="true" data-cover-topic="{{ m.word }}">
+        <a class="{{ m.className }}" href="{{ m.href }}" aria-label="{{ m.title }}" style="text-decoration:none" style-hover="color:#171512">
+          <sc-if value="{{ m.legacyCover }}"><span data-journal-cover="true" data-cover-topic="{{ m.word }}">
         <img src="{{ m.cover }}" alt="{{ m.coverAlt }}" loading="lazy" decoding="async">
         <span class="cover-masthead" aria-hidden="true"><span class="cover-brand">12<i></i>21</span><span class="cover-issue">Журнал · № {{ m.edition }}</span></span>
         <span class="cover-word" aria-hidden="true">{{ m.word }}</span>
-      </span>
-          <span class="reading-copy"><strong style="font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.15">{{ m.title }}</strong><span style="font-size:15px;color:#57524A">{{ m.lead }}</span><span style="font-size:15px;font-weight:500;color:#A1120A">Читать статью →</span></span>
+      </span></sc-if><sc-if value="{{ m.authorCover }}"><span class="journal-original-cover"><img src="{{ m.cover }}" alt="{{ m.coverAlt }}" loading="lazy" decoding="async"></span></sc-if>
+          <span class="reading-copy"><strong style="font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.15">{{ m.title }}</strong><span style="font-size:15px;color:#57524A">{{ m.excerpt }}</span><span style="font-size:15px;font-weight:500;color:#A1120A">Читать статью →</span></span>
         </a>
       </sc-for>
     </div>
@@ -103,10 +111,10 @@ class Component extends DCLogic {
     const a = S.articles.find(x => x.slug === (q || this.props.article)) || S.articles[0];
     const dir = S.services.find(s => s.slug === a.dir);
     return {
-      ready: true, a, asidePos: this.state.wide ? 'sticky' : 'static',
-      toc: a.sections.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), id: 's' + (i + 1), href: '#s' + (i + 1) })),
+      ready: true, a, legacyCover: !a.newIssue, hasSources: !!a.sources?.length, asidePos: this.state.wide ? 'sticky' : 'static',
+      toc: a.sections.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), id: 's' + (i + 1), href: location.pathname + location.search + '#s' + (i + 1) })),
       dirHref: 'directions.html?d=' + dir.slug, dirName: dir.name,
-      more: S.articles.filter(x => x.slug !== a.slug).map(x => ({ ...x, href: 'article.html?a=' + x.slug }))
+      more: (a.related ? a.related.map(slug => S.articles.find(x => x.slug === slug)).filter(Boolean) : S.articles.filter(x => !x.newIssue && x.slug !== a.slug)).map(x => ({ ...x, href: x.newIssue ? 'journal/' + x.slug + '.html' : 'article.html?a=' + x.slug, excerpt: x.summary || x.lead, legacyCover: !x.newIssue, className: x.newIssue && !x.authorCover ? 'journal-text-card' : '' }))
     };
   }
 }

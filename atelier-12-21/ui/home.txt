@@ -252,38 +252,9 @@
     </div>
     <a href="journal.html" style="font-size:15px;font-weight:500;white-space:nowrap;text-underline-offset:6px;text-decoration-color:#A1120A">Все статьи →</a>
   </div>
-  <div class="aligned-grid journal-grid home-journal" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:24px">
-    <a href="article.html?a=kak-vybrat-tkan" aria-label="Как выбрать ткань" style="text-decoration:none" style-hover="color:#171512">
-      <span data-journal-cover="true" data-cover-topic="Ткани">
-        <img src="media/journal-fabric-photo.webp?v=3368a4cab572" alt="Срезы шерстяных тканей в клетку, в ёлочку и с мелким переплетением" loading="lazy" decoding="async">
-        <span class="cover-masthead" aria-hidden="true"><span class="cover-brand">12<i></i>21</span><span class="cover-issue">Журнал · № 01</span></span>
-        <span class="cover-word" aria-hidden="true">Ткани</span>
-      </span>
-      <strong style="font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:26px;line-height:1.15">Как выбрать ткань</strong>
-      <span style="font-size:16px;color:#57524A">Сезон, образ жизни, уход и бюджет: что обсудить до пошива.</span>
-      <span style="font-size:15px;font-weight:500;color:#A1120A">Читать статью →</span>
-    </a>
-    <a href="article.html?a=chto-proverit-na-primerke" aria-label="Что проверить на примерке" style="text-decoration:none" style-hover="color:#171512">
-      <span data-journal-cover="true" data-cover-topic="Посадка">
-        <img src="media/journal-fitting-photo.webp?v=21fb4c70a95b" alt="Портная проверяет, как сидит рукав пиджака на плече клиента" loading="lazy" decoding="async">
-        <span class="cover-masthead" aria-hidden="true"><span class="cover-brand">12<i></i>21</span><span class="cover-issue">Журнал · № 02</span></span>
-        <span class="cover-word" aria-hidden="true">Посадка</span>
-      </span>
-      <strong style="font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:26px;line-height:1.15">Что проверить на примерке</strong>
-      <span style="font-size:16px;color:#57524A">Длина, движение и привычные ощущения: как оценить изделие вместе с мастером.</span>
-      <span style="font-size:15px;font-weight:500;color:#A1120A">Читать статью →</span>
-    </a>
-    <a href="article.html?a=s-chego-nachat-kapsulu" aria-label="С чего начать капсулу" style="text-decoration:none" style-hover="color:#171512">
-      <span data-journal-cover="true" data-cover-topic="Гардероб">
-        <img src="media/journal-wardrobe-photo.webp?v=5ab8a754a715" alt="Пальто с поясом, бордовый костюм с юбкой и тёмно-синий двубортный жакет на вешалках" loading="lazy" decoding="async">
-        <span class="cover-masthead" aria-hidden="true"><span class="cover-brand">12<i></i>21</span><span class="cover-issue">Журнал · № 03</span></span>
-        <span class="cover-word" aria-hidden="true">Гардероб</span>
-      </span>
-      <strong style="font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:26px;line-height:1.15">С чего начать капсулу</strong>
-      <span style="font-size:16px;color:#57524A">Как определить нужные сочетания и очередность пошива.</span>
-      <span style="font-size:15px;font-weight:500;color:#A1120A">Читать статью →</span>
-    </a>
-  </div>
+  <div class="journal-new-grid"><a href="journal/klassicheskij-kostyum-ili-casual.html" class="journal-new-card"><span class="journal-original-cover" style="--cover-position:50% 50%"><img src="media/journal-klassicheskij-kostyum-ili-casual.webp?v=b21794d954ea" alt="Один мужчина в двух комплектах: деловой костюм с галстуком и пиджак с водолазкой." loading="lazy" decoding="async"></span><span class="journal-topic">Мужской гардероб</span><strong>Классический костюм или casual? Выбираем пиджак под рабочую неделю</strong><span class="journal-summary">Как выбрать между костюмом и отдельным пиджаком для переговоров, офиса и поездок. Разбираем крой, фактуру и сочетания с вещами из вашего шкафа.</span></a>
+<a href="journal/zhenskij-zhaket-v-kletku.html" class="journal-new-card"><span class="journal-original-cover" style="--cover-position:50% 42%"><img src="media/journal-zhenskij-zhaket-v-kletku.webp?v=9c4605768237" alt="Женский брючный костюм в крупную клетку песочного оттенка." loading="lazy" decoding="async"></span><span class="journal-topic">Женский гардероб</span><strong>Женский жакет в клетку. Как выбрать рисунок и оценить его на примерке</strong><span class="journal-summary">Как масштаб и контраст клетки меняют вид жакета, где смотреть совмещение линий и почему рисунок по-разному ведёт себя на кармане, груди и лацкане.</span></a>
+<a href="journal/black-tie-white-tie-chto-nadet.html" class="journal-new-card"><span class="journal-original-cover" style="--cover-position:50% 50%"><img src="media/journal-black-tie-white-tie-chto-nadet.webp?v=d840ec1e0321" alt="Пара на вечернем приёме: чёрный смокинг с бабочкой и зелёное бархатное платье." loading="lazy" decoding="async"></span><span class="journal-topic">События</span><strong>Black Tie, White Tie и Black Tie Optional. Что надеть по приглашению</strong><span class="journal-summary">Смокинг, фрак, тёмный костюм или вечернее платье. Разбираем три формулировки в приглашении на свадьбу, бал или приём и собираем образ целиком.</span></a></div>
 </section>
 
 <section id="contact" style="padding:clamp(72px,8vw,112px) clamp(20px,4.4vw,56px);border-top:1px solid #171512">
