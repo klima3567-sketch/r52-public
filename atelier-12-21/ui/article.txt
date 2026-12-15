@@ -70,7 +70,7 @@
         <img src="{{ m.cover }}" alt="{{ m.coverAlt }}" loading="lazy" decoding="async">
         <span class="cover-masthead" aria-hidden="true"><span class="cover-brand">12<i></i>21</span><span class="cover-issue">Журнал · № {{ m.edition }}</span></span>
         <span class="cover-word" aria-hidden="true">{{ m.word }}</span>
-      </span></sc-if><sc-if value="{{ m.authorCover }}"><span class="journal-original-cover"><img src="{{ m.cover }}" alt="{{ m.coverAlt }}" loading="lazy" decoding="async"></span></sc-if>
+      </span></sc-if><sc-if value="{{ m.authorCover }}"><span class="journal-original-cover" data-article="{{ m.slug }}"><img src="{{ m.cover }}" alt="{{ m.coverAlt }}" loading="lazy" decoding="async"></span></sc-if>
           <span class="reading-copy"><strong style="font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.15">{{ m.title }}</strong><span style="font-size:15px;color:#57524A">{{ m.excerpt }}</span><span style="font-size:15px;font-weight:500;color:#A1120A">Читать статью →</span></span>
         </a>
       </sc-for>

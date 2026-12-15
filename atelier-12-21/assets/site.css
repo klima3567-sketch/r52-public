@@ -406,14 +406,14 @@ html,body{margin:0;background:#F3F0EA}*{box-sizing:border-box}a{color:inherit}a:
   letter-spacing: -.045em;
 }
 [data-cover-topic="Посадка"] .cover-word { font-style: italic; }
-[data-cover-topic="Посадка"] img { object-position: 60% 13%; }
+[data-cover-topic="Посадка"] img { object-position: 100% 0%; transform-origin: 100% 0%; }
 [data-cover-topic="Гардероб"] img { object-position: 48% 53%; }
 @container journal-cover (max-width: 180px) {
   .cover-masthead { display: none; }
   .cover-word { bottom: 8%; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  a:hover [data-journal-cover] img { transform: scale(1.035); }
+  a:hover [data-journal-cover]:not([data-cover-topic="Посадка"]) img { transform: scale(1.035); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-journal-cover] img { transition: none; }
@@ -649,12 +649,30 @@ html,body,#dc-root,#dc-root>.sc-host { height: auto !important; min-height: 100%
 .journal-new-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,62px) 24px}
 .journal-original-cover {display:grid;place-items:center;margin:0;overflow:hidden;background:#e9e5dd;min-width:0}
 .journal-original-cover img {display:block;width:100%;height:auto;object-fit:contain}
-.journal-new-card .journal-original-cover {aspect-ratio:3/2}
-.journal-new-card .journal-original-cover img {height:100%;object-fit:cover;object-position:var(--cover-position,50% 50%)}
+.journal-new-card .journal-original-cover,
+.related-reading .journal-original-cover {
+  display: block;
+  position: relative;
+  align-self: start;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+}
+.journal-new-card .journal-original-cover img,
+.related-reading .journal-original-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cover-position, 50% 50%);
+}
+.journal-original-cover[data-article="rubashka-oksford-pinpoint-royal"] { --cover-position: 50% 30%; }
+.journal-original-cover[data-article="zhenskij-zhaket-v-kletku"] { --cover-position: 50% 33%; }
+.journal-original-cover[data-article="kak-vybrat-palto-pod-pidzhak"] { --cover-position: 50% 1%; }
+.journal-original-cover[data-article="tvidovyj-pidzhak-ili-zhaket"] { --cover-position: 50% 0%; }
 .article-cover.journal-original-cover {display:block;aspect-ratio:auto;align-self:center;background:transparent}
 .article-cover.journal-original-cover img {width:auto;max-width:100%;max-height:min(65vh,560px);margin-inline:auto}
-.related-reading .journal-original-cover {grid-column:1;grid-row:1/-1;align-self:start;aspect-ratio:3/2}
-.related-reading .journal-original-cover img {height:100%;object-fit:cover}
+.related-reading .journal-original-cover {grid-column:1;grid-row:1/-1;flex:0 0 clamp(90px,12vw,160px)}
 .journal-photo-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:12px}
 .journal-photo-pair figure {margin:0}.journal-photo-pair figcaption {margin-top:5px;font-weight:600}
 .journal-photo-pair img {width:100%;height:auto;display:block}
