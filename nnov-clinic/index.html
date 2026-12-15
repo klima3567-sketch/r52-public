@@ -30,6 +30,114 @@
 
 .sidebar .nav{min-height:0;overflow-y:auto;flex:1;scrollbar-width:thin}.sidebar-bottom{margin-top:18px;padding-top:0}.sidebar .pilot-note{padding:11px;margin-bottom:14px}.platform-sources{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:0 0 20px}.platform-source{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:left;min-width:0}.platform-source strong{font-size:12px;display:block}.platform-source span{font-size:10px;display:block;color:#568161;margin:5px 0}.platform-source small{font-size:9px;display:block;color:var(--muted)}.platform-source.delayed{background:#fff8eb;border-color:#ecd9b7}.platform-source.delayed span{color:#9a713c}.platform-source.offline{background:#fbefea;border-color:#e1c1b4}.platform-source.offline span{color:#a45d4d}.platform-metric{text-align:left;width:100%}.platform-metric small{font-size:9px;color:var(--muted);display:block;margin-top:13px}.platform-metric .value{font-size:28px;min-height:34px}.platform-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:20px;align-items:start}.platform-grid>.panel{min-width:0}.platform-grid .focus-list{padding:0}.platform-grid .focus-item{padding:14px 0}.platform-metrics .metric{padding:18px}.platform-metrics .label{font-size:11px}.platform-metrics .hint{min-height:26px}@media(max-width:1100px){.platform-sources{grid-template-columns:repeat(3,minmax(0,1fr))}.platform-grid{grid-template-columns:1fr}.platform-metric .value{font-size:25px}}@media(max-width:720px){.sidebar .nav{flex:none;overflow-y:hidden;overflow-x:auto}.sidebar-bottom{display:none}.platform-sources{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-grid{gap:16px}.platform-metric .value{font-size:23px}.platform-metrics .metric{padding:15px}.platform-source{padding:10px}.platform-source small{font-size:9px}}@media print{.platform-sources{grid-template-columns:repeat(3,1fr)}.platform-grid{grid-template-columns:1.5fr 1fr}.platform-metric{break-inside:avoid}}
 
+/* Marketing */
+.mk,.mk-modal{font-variant-numeric:tabular-nums;color:#213932;font-size:12px}
+.mk-select.role-select{max-width:230px}
+.mk-cards,.mk-grid,.mk-pairs{display:grid;gap:12px}
+.mk-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mk-card{display:flex;flex-direction:column;padding:17px 16px;gap:7px}
+.mk-card span,.mk-head>span,.mk-stage small,.mk-card small,.mk-pairs span,.mk-info p{font-size:11px;color:#596e62}
+.mk-card strong{font-size:clamp(18px,1.65vw,29px);line-height:1.28;letter-spacing:-.7px;font-weight:600;overflow-wrap:anywhere}
+.mk-card:last-child{background:#193f36;border-color:#193f36;color:#def2a9}
+.mk-card:last-child span,.mk-card:last-child small{color:#e0eae4}
+.mk-context,.mk-head,.mk-visit,.mk-stage>div,.mk-estimate,.mk-status,.mk-pairs span{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mk-context{padding:14px 2px;color:#335f50}
+.mk-context .btn{flex-shrink:0}
+.mk-grid{grid-template-columns:minmax(0,2.25fr) minmax(245px,1fr)}
+.mk-flow,.mk-chart,.mk-table .mk-head{padding:20px}
+.mk-chart{display:flex;flex-direction:column}
+.mk-tabs{display:flex;background:#f0f3ed;border-radius:9px;padding:3px}
+.mk-tabs button{font-size:11px;color:#51695c;border:none;background:transparent;padding:6px 12px;border-radius:7px}
+.mk-tabs button[aria-pressed=true]{color:white;background:#235845}
+.mk-key,.mk-read{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:11px}
+.mk-key{margin:13px 0;color:#415c51}
+.mk-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.mk-plot{position:relative;margin:0 0 28px 48px;height:185px}
+.mk-plot svg,.mk-hit{position:absolute;inset:0;width:100%;height:100%}
+.mk-axis span,.mk-hit span{position:absolute;color:#627567;font-size:10px;transform:translateY(-50%);white-space:nowrap;right:calc(100% + 8px)}
+.mk-hit{display:flex}
+.mk-hit button{min-width:0;flex:1;background:none;position:relative;border:none;padding:0}
+.mk-hit button[aria-pressed=true]{background:#2661440d}
+.mk-hit button[aria-pressed=true]:before{position:absolute;content:"";left:50%;border-left:1px dashed #285c4980;top:8px;bottom:5px}
+.mk-hit span{top:100%;transform:translateX(-50%);left:50%;right:auto}
+.mk-hit button[aria-pressed=true] span{font-weight:bold;color:#174e3f}
+.mk-read,.mk-visit{background:#f3f6ee;padding:10px;border-radius:9px;margin-top:auto}
+.mk-day{margin:22px 0 8px}
+.mk-day b{float:right}
+.mk-day div,.mk-track{background:#edf1eb;border-radius:6px;height:8px;margin:8px 0;overflow:hidden}
+.mk-day i,.mk-track i{display:block;height:100%;background:#286d58;border-radius:6px}
+.mk-stage:nth-of-type(2) i{background:#4277c2}
+.mk-stage:nth-of-type(3) i{background:#d58839}
+.mk-stage{margin:13px 0}
+.mk-stage b,.mk-visit b{font-size:17px}
+.mk-flow{display:flex;flex-direction:column}
+.mk-estimate,.mk-status{justify-content:flex-start;flex-wrap:wrap;font-size:11px;color:#52675a;gap:4px 12px;margin:15px 0 0}
+.mk-estimate label{cursor:pointer;font-weight:600;color:#285641}
+.mk-estimate input{vertical-align:middle;accent-color:#245a47;margin:0 4px 1px 0}
+.mk-info{font-size:12px;margin:12px 0;line-height:1.65}
+.mk-info summary{font-weight:550;cursor:pointer;color:#285641}
+.mk-math{font-weight:550;margin:5px 0}
+.mk-status{color:#855b2f}
+.mk-table{margin-top:16px}
+.mk-table .data-table :is(td,th){padding:13px 11px;text-align:right;letter-spacing:0;font-size:12px}
+.mk-table .data-table th{color:#5d7164;text-transform:none;font-size:11px}
+.mk-table .data-table :is(td,th):first-child{text-align:left;padding-left:20px}
+.mk-table .data-table :is(td,th):last-child{padding-right:20px}
+.mk-table .data-table td small{font-size:10px;color:#617567}
+.mk-table button,.mk-status button{background:none;border:none;text-align:left;color:#1b604d;font-weight:600;font-size:12px;padding:0}
+.mk-table button:hover,.mk-status button:hover{text-decoration:underline}
+.mk-selected{background:#edf6e6}
+.mk-negative{color:#a63d30}
+.mk-site{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0}
+.mk-site h3{margin:0 0 10px;font-size:14px}
+.mk-pairs{grid-template-columns:1fr 1fr;gap:8px 20px}
+.mk-pairs b{color:#153b32;white-space:nowrap}
+.mk-site p{margin:10px 0 0;line-height:1.55}
+.mk-modal .data-table :is(th,td){padding:9px}
+@media(min-width:721px) and (max-width:1200px){
+ .mk-card{padding:13px 10px}
+ .mk-card strong{font-size:16px}
+ .mk-chart,.mk-flow{padding:15px}
+ .mk-grid{grid-template-columns:minmax(0,2fr) minmax(218px,1fr)}
+}
+@media(max-width:1020px){
+ .mk-grid{grid-template-columns:minmax(0,1fr)}
+ .mk-cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+ .mk-card{grid-column:span 2}
+ .mk-card:nth-last-child(-n+2){grid-column:span 3}
+}
+@media(max-width:1150px){
+ .mk-table .data-table,.mk-table tbody{display:block;white-space:normal}
+ .mk-table thead{display:none}
+ .mk-table .data-table tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding:14px 18px}
+ .mk-table .data-table tr td:nth-child(n){display:block;text-align:left;border:0;padding:0}
+ .mk-table .data-table tr td:first-child{grid-column:span 2}
+ .mk-table td:before{display:block;content:attr(data-label);font-size:10px;color:#576f63}
+}
+@media(max-width:720px){
+ .mk-cards{grid-template-columns:1fr 1fr}
+ .mk-card:nth-child(n){grid-column:auto;padding:13px;gap:3px}
+ .mk-card:first-child{grid-column:span 2;display:grid;grid-template-columns:1fr auto;align-items:center}
+ .mk-card:first-child strong{grid-row:span 2}
+ .mk-table .data-table tr{grid-template-columns:1fr 1fr}
+ .mk-context,.mk-head{flex-wrap:wrap}
+ .mk-chart,.mk-flow,.mk-table .mk-head{padding:15px}
+ .mk-hit .mk-skip{visibility:hidden}
+ .mk-plot{margin-left:43px}
+ .mk-tabs button{padding:5px 8px}
+ .mk-key{gap:4px 9px;font-size:10px}
+ .mk-pairs{grid-template-columns:1fr}
+ .mk-read{min-height:84px}
+ .mk-select.role-select{max-width:100%;flex:1;min-width:135px}
+}
+@media(min-width:721px) and (max-width:825px){
+ .topbar{flex-wrap:wrap;gap:8px;height:auto;padding:12px 22px}
+ .topbar .clinic-picker{width:100%}
+ .topbar .clinic-picker select{max-width:220px}
+ .topbar .header-right{width:100%;justify-content:space-between}
+}
+body:has(.mk-chart) .assistant-teaser{display:none}
+
 </style>
 </head>
 <body>
@@ -563,8 +671,7 @@ const cjmSaveManagerBase=saveManagerTask;saveManagerTask=function(id){const t=da
 render();
 
 // Broad product demo: source reconciliation, channel analytics and loyalty.
-const PLATFORM_SOURCES=[{id:'mis',name:'МИС',content:'Визиты, планы, оказанные услуги',time:'27 октября, 15:00'},{id:'crm',name:'CRM',content:'Обращения, договорённости, поручения',time:'27 октября, 15:00'},{id:'phone',name:'Телефония',content:'Звонки и результаты контактов',time:'27 октября, 14:55'},{id:'loyalty',name:'Лояльность',content:'Бонусы, программа, сегменты базы',time:'27 октября, 15:00'},{id:'ads',name:'Маркетинг',content:'Каналы и рекламные затраты модели',time:'27 октября, 15:00'},{id:'payments',name:'Оплаты',content:'Поступления отдельно от оказанных услуг',time:'27 октября, 14:20'}];
-const PLATFORM_CHANNELS=[{id:'ads',name:'Контекстная реклама',budget:180000},{id:'seo',name:'Органический поиск',budget:55000},{id:'maps',name:'Геосервисы',budget:25000},{id:'referral',name:'Рекомендации',budget:0},{id:'direct',name:'Прямые и повторные',budget:0}];
+const PLATFORM_SOURCES=[{id:'mis',name:'МИС',content:'Визиты, планы, оказанные услуги',time:'27 октября, 15:00'},{id:'crm',name:'CRM',content:'Обращения, договорённости, поручения',time:'27 октября, 15:00'},{id:'phone',name:'Телефония',content:'Звонки и результаты контактов',time:'27 октября, 14:55'},{id:'loyalty',name:'Лояльность',content:'Бонусы, программа, сегменты базы',time:'27 октября, 15:00'},{id:'ads',name:'Маркетинг',content:'Каналы и рекламный бюджет',time:'27 октября, 15:00'},{id:'payments',name:'Оплаты',content:'Поступления отдельно от оказанных услуг',time:'27 октября, 14:20'}];
 let platformPeriod='month',loyaltySegment='all';
 function ensurePlatform(d){if(!d.platform||d.platform.schema!==1)d.platform={schema:1,sources:{},program:{rate:5,limit:20}};for(const s of PLATFORM_SOURCES)if(!d.platform.sources[s.id])d.platform.sources[s.id]={state:s.id==='payments'&&!d.quality.sync?'delayed':'fresh',time:s.time};if(!d.platform.program)d.platform.program={rate:5,limit:20};}
 function sourceReady(id){return data().platform.sources[id]?.state!=='offline';}
@@ -576,7 +683,7 @@ function platformPeriodControl(){return `<label class="sr-only" for="platformPer
 function sourceState(s){return s.state==='offline'?'Нет доступа':s.state==='delayed'?'Есть задержка':'Модель обновлена';}
 function platformSourceStrip(){return `<div class="platform-sources">${PLATFORM_SOURCES.map(s=>{const r=data().platform.sources[s.id];return `<button class="platform-source ${r.state}" onclick="openPlatformSource('${s.id}')"><strong>${s.name}</strong><span>${sourceState(r)}</span><small>${esc(r.time)}</small></button>`;}).join('')}</div>`;}
 function platformCard(label,value,source,hint,action){return `<button class="metric platform-metric" onclick="${action}"><span class="label">${label}${ic('arrow')}</span><div class="value">${value===null?'Нет данных':typeof value==='number'?money(value):value}</div><div class="hint">${hint}</div><small>${source}</small></button>`;}
-function platformOverview(){const f=platformTotals(),q=workflowRows().filter(x=>x.actionable),audit=cjmStats(CJM_TEMPLATE.items),active=data().managerTasks.filter(t=>t.state!=='done').length;return heading('Одна картина работы клиники','Данные, расхождения и действия команды. Все источники и события в этой версии смоделированы.',platformPeriodControl()+`<button class="btn" onclick="downloadOwnerBrief()">Сводка TXT</button><button class="btn" onclick="navigate('quality')">${ic('shield')}Источники и сверка</button>`)+platformSourceStrip()+`<section class="metrics wide-metrics platform-metrics">${platformCard('Оказано услуг',f.revenue,'МИС · '+platformPeriodLabel(),'Сумма по факту оказания',"navigate('economics')")}${platformCard('Получено оплат',f.paid,'Оплаты · '+platformPeriodLabel(),data().platform.sources.payments.state==='delayed'?'Снимок источника с задержкой':'Поступления отдельно от услуг',"navigate('economics')")}${platformCard('Нет следующего шага',sourceReady('crm')?String(q.length):null,'CRM + планы · на 27 октября','Случаи, по которым допустимо действие',"navigate('plans')")}${platformCard('Стандарты пути пациента',audit.done+' / '+audit.total,'CJM · локальный аудит','Подтверждено по чек-листам',"navigate('journey')")}</section><div class="platform-grid"><section class="panel"><div class="panel-head"><div><h2>Что требует решения</h2><div class="sub">Факт, основание и следующий шаг</div></div></div>${!data().quality.visits?signalMarkup({icon:'shield',title:'По явкам две разные цифры',body:`МИС: ${utilization().done}. Сводка: ${utilization().done+2}. В демонстрационной сводке учтены две отмены.`,source:'Два определения одного показателя · 27 октября',button:'Разобрать расхождение',action:'openVisitReconciliation()',badge:'Сверка'}):signalMarkup({icon:'check',title:'Явки приведены к одному определению',body:'Отмены исключены. В сверке видны исходные строки и применённое правило.',source:'Модель сверки · 27 октября',button:'Показать основание',action:'openVisitReconciliation()',badge:'Сверено'})}${dashboardSignals().filter(s=>s.icon!=='shield').map(signalMarkup).join('')}${!financials().complete?signalMarkup({icon:'money',title:'Для прибыли не хватает расходов',body:`Прямые затраты известны для ${financials().coverage}% выручки. Полный результат пока не рассчитывается.`,source:'Экономика услуг',button:'Проверить затраты',action:"navigate('economics')",badge:'Пробел'}):''}</section><section class="panel panel-pad"><div class="eyebrow">Система в работе</div><h2>От цифры к проверяемому действию</h2><div class="focus-list"><div class="focus-item"><span class="focus-num">01</span><div class="focus-body"><strong>Открыть основание</strong>Источник, период и определение показателя</div></div><div class="focus-item"><span class="focus-num">02</span><div class="focus-body"><strong>Увидеть разрыв</strong>Расхождение, потерянный шаг или стандарт</div></div><div class="focus-item"><span class="focus-num">03</span><div class="focus-body"><strong>Назначить действие</strong>Ответственный, срок и связанная карточка</div></div><div class="focus-item"><span class="focus-num">04</span><div class="focus-body"><strong>Проверить исход</strong>Запись, явка, услуга и оплата отдельно</div></div></div><button class="btn primary" onclick="navigate('assistant')">Открыть помощника</button><p class="method">${active} активных управленческих поручений. Смена периода выше относится к финансовым карточкам. Операционные очереди показывают состояние демо-дня.</p></section></div><h2 class="section-title">Возможности для руководителя и команды</h2><div class="module-grid">${[['journey','layers','Путь пациента','16 этапов, 225 стандартов и проверка по каждому сценарию.'],['marketing','chart','Маркетинг и каналы','Как распределены услуги и оплаты; бюджет, период и атрибуция.'],['loyalty','users','Лояльность и база','Сегменты, допустимость контакта и симулятор бонусной программы.'],['plans','note','Следующий шаг','Договорённость пациента, поручение и подтверждённый исход.'],['team','phone','Качество команды','Разбор диалогов и упражнения с отдельной проверкой применения.'],['quality','shield','Доверие к цифрам','Статусы источников, расхождения и полнота данных.']].map(([id,icon,title,desc])=>`<article class="module">${ic(icon)}<h3>${title}</h3><p>${desc}</p><button class="btn text" onclick="navigate('${id}')">Открыть ${ic('arrow')}</button></article>`).join('')}</div>`;}
+function platformOverview(){const f=platformTotals(),q=workflowRows().filter(x=>x.actionable),audit=cjmStats(CJM_TEMPLATE.items),active=data().managerTasks.filter(t=>t.state!=='done').length;return heading('Одна картина работы клиники','Данные, расхождения и действия команды. Все источники и события в этой версии смоделированы.',platformPeriodControl()+`<button class="btn" onclick="downloadOwnerBrief()">Сводка TXT</button><button class="btn" onclick="navigate('quality')">${ic('shield')}Источники и сверка</button>`)+platformSourceStrip()+`<section class="metrics wide-metrics platform-metrics">${platformCard('Оказано услуг',f.revenue,'МИС · '+platformPeriodLabel(),'Сумма по факту оказания',"navigate('economics')")}${platformCard('Получено оплат',f.paid,'Оплаты · '+platformPeriodLabel(),data().platform.sources.payments.state==='delayed'?'Снимок источника с задержкой':'Поступления отдельно от услуг',"navigate('economics')")}${platformCard('Нет следующего шага',sourceReady('crm')?String(q.length):null,'CRM + планы · на 27 октября','Случаи, по которым допустимо действие',"navigate('plans')")}${platformCard('Стандарты пути пациента',audit.done+' / '+audit.total,'CJM · локальный аудит','Подтверждено по чек-листам',"navigate('journey')")}</section><div class="platform-grid"><section class="panel"><div class="panel-head"><div><h2>Что требует решения</h2><div class="sub">Факт, основание и следующий шаг</div></div></div>${!data().quality.visits?signalMarkup({icon:'shield',title:'По явкам две разные цифры',body:`МИС: ${utilization().done}. Сводка: ${utilization().done+2}. В демонстрационной сводке учтены две отмены.`,source:'Два определения одного показателя · 27 октября',button:'Разобрать расхождение',action:'openVisitReconciliation()',badge:'Сверка'}):signalMarkup({icon:'check',title:'Явки приведены к одному определению',body:'Отмены исключены. В сверке видны исходные строки и применённое правило.',source:'Модель сверки · 27 октября',button:'Показать основание',action:'openVisitReconciliation()',badge:'Сверено'})}${dashboardSignals().filter(s=>s.icon!=='shield').map(signalMarkup).join('')}${!financials().complete?signalMarkup({icon:'money',title:'Для прибыли не хватает расходов',body:`Прямые затраты известны для ${financials().coverage}% выручки. Полный результат пока не рассчитывается.`,source:'Экономика услуг',button:'Проверить затраты',action:"navigate('economics')",badge:'Пробел'}):''}</section><section class="panel panel-pad"><div class="eyebrow">Система в работе</div><h2>От цифры к проверяемому действию</h2><div class="focus-list"><div class="focus-item"><span class="focus-num">01</span><div class="focus-body"><strong>Открыть основание</strong>Источник, период и определение показателя</div></div><div class="focus-item"><span class="focus-num">02</span><div class="focus-body"><strong>Увидеть разрыв</strong>Расхождение, потерянный шаг или стандарт</div></div><div class="focus-item"><span class="focus-num">03</span><div class="focus-body"><strong>Назначить действие</strong>Ответственный, срок и связанная карточка</div></div><div class="focus-item"><span class="focus-num">04</span><div class="focus-body"><strong>Проверить исход</strong>Запись, явка, услуга и оплата отдельно</div></div></div><button class="btn primary" onclick="navigate('assistant')">Открыть помощника</button><p class="method">${active} активных управленческих поручений. Смена периода выше относится к финансовым карточкам. Операционные очереди показывают состояние демо-дня.</p></section></div><h2 class="section-title">Возможности для руководителя и команды</h2><div class="module-grid">${[['journey','layers','Путь пациента','16 этапов, 225 стандартов и проверка по каждому сценарию.'],['marketing','chart','Маркетинг и каналы','Рекламный бюджет, воронка, ROAS и ROI по площадкам.'],['loyalty','users','Лояльность и база','Сегменты, допустимость контакта и симулятор бонусной программы.'],['plans','note','Следующий шаг','Договорённость пациента, поручение и подтверждённый исход.'],['team','phone','Качество команды','Разбор диалогов и упражнения с отдельной проверкой применения.'],['quality','shield','Доверие к цифрам','Статусы источников, расхождения и полнота данных.']].map(([id,icon,title,desc])=>`<article class="module">${ic(icon)}<h3>${title}</h3><p>${desc}</p><button class="btn text" onclick="navigate('${id}')">Открыть ${ic('arrow')}</button></article>`).join('')}</div>`;}
 function openPlatformSource(id){const source=PLATFORM_SOURCES.find(s=>s.id===id);if(!source)return;const r=data().platform.sources[id];showModal(source.name+' / источник данных',`<p>${esc(source.content)}</p><div class="formula-box"><strong>${sourceState(r)}</strong><br>Снимок: ${esc(r.time)}.<br>Все события вымышлены. Реальное подключение этого источника отсутствует.</div><p>Недоступность источника скрывает связанные показатели на сводном экране, а не превращает неизвестные значения в ноль. Сохранённые события модели остаются в разделах.</p>`,`<button class="btn" onclick="setSourceState('${id}','offline')">Смоделировать недоступность</button><button class="btn primary" onclick="setSourceState('${id}','fresh')">Обновить модель источника</button>`);}
 function setSourceState(id,state){if(!PLATFORM_SOURCES.some(s=>s.id===id)||!['offline','fresh'].includes(state))return;if(id==='payments')data().quality.sync=state==='fresh';Object.assign(data().platform.sources[id],{state,time:state==='fresh'?'27 октября, 15:00':data().platform.sources[id].time});logEvent('Источник '+id+': '+(state==='fresh'?'демо-снимок обновлён':'недоступен в модели'),'shield');closeModal();render();}
 function visitSourceRows(){return [...Array.from({length:utilization().done},(_,i)=>({id:'V-'+(i+1),status:'Состоялся',included:true})),{id:'V-C1',status:'Отменён',included:false},{id:'V-C2',status:'Отменён',included:false}];}
@@ -584,10 +691,171 @@ function openVisitReconciliation(){const rows=visitSourceRows();showModal('По�
 function applyVisitRule(){data().quality.visits=true;for(const t of data().managerTasks.filter(t=>t.kind==='quality'&&t.target==='visits')){t.state='done';t.note='Правило состоявшихся визитов применено к вымышленным исходным строкам.';}logEvent('Правило явки: исключены отменённые визиты по ID и статусу','shield');closeModal();render();toast('Сводка приведена к определению состоявшегося визита');}
 function createReconciliationTask(){const t=createManagerTask('quality','visits','Проверить определение явки и исключение отмен','Анна');closeModal();openManagerTask(t.id);}
 function platformQuality(){return `<section class="panel panel-pad space-top"><h2>Центр источников данных</h2><p class="cjm-section-note">В рабочем продукте здесь будут реальные подключения. Сейчас можно проверить поведение на задержке, недоступности и разных определениях показателей.</p>${platformSourceStrip()}<button class="btn primary" onclick="openVisitReconciliation()">Сверить явки по исходным строкам</button></section>`;}
-function platformChannelFor(row){return PLATFORM_CHANNELS[[...row.id].reduce((n,c)=>n+c.charCodeAt(0),0)%PLATFORM_CHANNELS.length];}
-function marketingRows(){return PLATFORM_CHANNELS.map(c=>{const rows=platformRows().filter(r=>platformChannelFor(r).id===c.id);return {...c,rows,revenue:sum(rows,x=>x.amount),paid:sum(rows,x=>x.paid),spend:platformPeriod==='today'?Math.round(c.budget/27):platformPeriod==='week'?Math.round(c.budget*7/27):c.budget};});}
-function marketingPage(){const rows=marketingRows(),total=platformTotals(),spend=sum(rows,x=>x.spend);return heading('Какие каналы связаны с результатом','Вымышленная атрибуция событий единой финансовой модели. Каждая строка услуги относится ровно к одному каналу.',platformPeriodControl())+`<section class="metrics wide-metrics">${metric('Бюджет модели',sourceReady('ads')?money(spend):'Нет данных',platformPeriodLabel(),'money')}${metric('Оказано услуг',total.revenue===null?'Нет данных':money(total.revenue),'Та же финансовая модель, что на сводном экране','chart')}${metric('Получено оплат',total.paid===null?'Нет данных':money(total.paid),'Поступления учитываются отдельно','money')}${metric('ROAS по услугам',!sourceReady('ads')||total.revenue===null?'Нет данных':spend?(total.revenue/spend).toFixed(2):'Не применимо','Оказанные услуги / бюджет. Это не прибыль.','chart')}</section><section class="panel table-scroll"><table class="data-table"><thead><tr><th>Канал</th><th>Бюджет модели</th><th>Оказано услуг</th><th>Поступления</th><th>ROAS</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${r.name}</strong><small>${r.rows.length} строк источника</small></td><td>${sourceReady('ads')?money(r.spend):'Нет данных'}</td><td>${total.revenue===null?'Нет данных':money(r.revenue)}</td><td>${total.paid===null?'Нет данных':money(r.paid)}</td><td>${r.spend&&sourceReady('ads')&&sourceReady('mis')?(r.revenue/r.spend).toFixed(2):'Не применимо'}</td><td><button class="btn sm" onclick="openMarketingChannel('${r.id}')">Основание</button></td></tr>`).join('')}</tbody></table></section><p class="method">Атрибуция здесь задана воспроизводимым правилом распределения вымышленных ID. Это не установленная связь рекламы и реального пациента. Недельный и дневной бюджет - пропорциональная модель от месячного. Выручка по каналам суммируется в общий итог за выбранный период; расходы и прибыль не подменяются ROAS.</p>`;}
-function openMarketingChannel(id){const r=marketingRows().find(x=>x.id===id);if(!r)return;showModal(r.name+' / основание',`<p>Период: ${platformPeriodLabel()}. Вымышленные ID распределены по одному каналу. Показаны первые 12 строк, итог рассчитан по всем ${r.rows.length}.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>ID</th><th>День</th><th>Услуги</th><th>Оплачено</th></tr></thead><tbody>${r.rows.slice(0,12).map(x=>`<tr><td>${esc(x.id)}</td><td>${x.day} октября</td><td>${money(x.amount)}</td><td>${money(x.paid)}</td></tr>`).join('')}</tbody></table></div>`,`<button class="btn primary" onclick="closeModal()">Закрыть основание</button>`);}
+// Fixed demo split. Each ledger ID has exactly one channel and one placement.
+const PLATFORM_CHANNELS=[
+ {id:'ads',name:'Контекстная реклама',budget:180000,sites:['Яндекс Директ · поиск','Рекламная сеть Яндекса'],flow:[8,61,75]},
+ {id:'smm',name:'SMM и соцсети',budget:64000,sites:['ВКонтакте · лид-формы','Telegram · размещения'],flow:[6,47,69]},
+ {id:'aggregators',name:'Агрегаторы',budget:46000,sites:['ПроДокторов','НаПоправку'],flow:[4,78,87]},
+ {id:'seo',name:'Органический поиск',budget:55000,sites:['Яндекс · поиск','Google · поиск'],flow:[5,65,80]},
+ {id:'maps',name:'Геосервисы',budget:25000,sites:['Яндекс Карты','2ГИС'],flow:[3,76,84]},
+ {id:'referral',name:'Рекомендации',budget:0,sites:['По совету пациентов'],flow:[2,85,91]},
+ {id:'direct',name:'Прямые и повторные',budget:0,sites:['Прямые обращения','Повторные обращения'],flow:[7,82,91]}
+];
+let mkFilter='all',mkMode='money',mkEstimate=true;
+const mkMaterials={prosthetics:6000,complex:2400};
+function mkHash(id){
+ let h=2166136261;
+ for(const ch of id)h=Math.imul(h^ch.charCodeAt(0),16777619);
+ return h>>>0;
+}
+function platformChannelFor(row){return PLATFORM_CHANNELS[mkHash(row.id)%PLATFORM_CHANNELS.length];}
+function mkDates(){const start=platformPeriod==='today'?27:platformPeriod==='week'?21:1;return Array.from({length:28-start},(_,i)=>start+i);}
+function mkCost(x){
+ const s=svc(x.service),actual=unitCost(s);
+ if(actual!==null)return actual*x.qty;
+ if(!mkEstimate||mkMaterials[s.id]==null)return null;
+ return (s.payroll+s.external+mkMaterials[s.id])*x.qty;
+}
+// Count contacts separately from ledger lines. Daily splits also reconcile for shorter periods.
+function mkDaily(c,day){
+ const [volume,b,a]=c.flow,seed=mkHash(clinic+'/'+c.id+'/'+day);
+ const spend=Math.round(day*c.budget/27)-Math.round((day-1)*c.budget/27);
+ const leads=Math.max(1,volume+(seed%7)-3-(clinic==='endo'?1:0));
+ const booked=Math.round(leads*(b+((seed>>>6)%21)-10)/100);
+ const visits=Math.round(booked*(a+((seed>>>12)%19)-9)/100);
+ const cut=(v,n)=>Math.round(v*n/100);
+ const rate=c.sites.length===1?100:52+((seed>>>16)%21);
+ const first=[cut(spend,rate),cut(leads,rate),cut(booked,rate),cut(visits,rate)];
+ return c.sites.map((site,i)=>{
+  const values=i?[spend,leads,booked,visits].map((v,j)=>v-first[j]):first;
+  return {day,site,spend:values[0],leads:values[1],booked:values[2],visits:values[3]};
+ });
+}
+function mkStats(rows,traffic){
+ const field=k=>sum(traffic,x=>x[k]),spend=field('spend'),leads=field('leads'),booked=field('booked'),visits=field('visits');
+ const revenue=sum(rows,x=>x.amount),paid=sum(rows,x=>x.paid);
+ const costs=rows.map(mkCost),cost=costs.includes(null)?null:sum(costs,v=>v);
+ const missing=[...new Set(rows.filter(x=>unitCost(svc(x.service))===null).map(x=>x.service))];
+ const valid=sourceReady('ads')&&sourceReady('mis')&&spend>0;
+ return {rows,traffic,spend,revenue,paid,leads,booked,visits,cost,missing,
+  roas:valid?revenue/spend:null,roi:valid&&cost!==null?100*(revenue-cost-spend)/spend:null};
+}
+function marketingRows(){
+ const ledger=platformRows();
+ return PLATFORM_CHANNELS.map(c=>{
+  const rows=ledger.filter(x=>platformChannelFor(x).id===c.id).map(x=>({...x,site:c.sites[mkHash('site/'+x.id)%c.sites.length]}));
+  const traffic=mkDates().flatMap(day=>mkDaily(c,day));
+  return {...c,...mkStats(rows,traffic)};
+ });
+}
+function mkTotal(channels){return mkStats(channels.flatMap(c=>c.rows),channels.flatMap(c=>c.traffic));}
+function mkVal(r,key){
+ const source={spend:'ads',revenue:'mis',paid:'payments',leads:'crm',booked:'crm',visits:'mis',cost:'mis'}[key];
+ return source&&!sourceReady(source)?null:r[key];
+}
+function mkText(r,k){
+ const n=mkVal(r,k);
+ if(n===null){
+  if(['roi','roas'].includes(k)&&sourceReady('ads')&&!r.spend)return 'Без бюджета';
+  if(k==='roi'&&r.roas!==null&&r.cost===null)return 'Затраты неизвестны';
+  return 'Нет данных';
+ }
+ if(k==='roi')return (r.missing.length?'≈ ':'')+n.toLocaleString('ru-RU',{maximumFractionDigits:1})+' %';
+ if(k==='roas')return n.toFixed(2).replace('.',',')+'×';
+ return ['leads','booked','visits'].includes(k)?String(n):money(n);
+}
+function mkRate(n,d){return n===null||!d?'нет данных':(100*n/d).toFixed(1).replace('.',',')+' %';}
+function mkPrice(r,k){return !sourceReady('ads')||mkVal(r,k)===null?'Нет данных':!r.spend||!r[k]?'Нет расчёта':money(r.spend/r[k]);}
+function mkSelect(id){mkFilter=id;render();}
+function mkSeries(mode){mkMode=mode;render();}
+function mkHint(r){
+ if(!sourceReady('mis')||!sourceReady('ads'))return 'Для расчёта нужны данные МИС и маркетинга.';
+ if(!r.spend)return 'Расходов на продвижение нет, поэтому ROAS и ROI не рассчитываются.';
+ if(r.cost===null)return 'Не хватает прямых затрат. Заполните их в разделе «Экономика» или включите оценку.';
+ return 'После прямых затрат и рекламы '+(r.roi<0?'не хватает ':'остаётся ')+(r.missing.length?'около ':'')+money(Math.abs(r.revenue-r.cost-r.spend))+'.';
+}
+function mkAssumption(r){
+ if(!sourceReady('mis')||!sourceReady('ads')||!r.spend||!r.missing.length)return '';
+ const estimates=r.missing.map(id=>esc(svc(id).name)+' - '+money(mkMaterials[id])+' за услугу').join(', ');
+ return `<div class="mk-estimate"><label><input type="checkbox" ${mkEstimate?'checked':''} onchange="mkEstimate=this.checked;render()"> Оценивать недостающие затраты</label><span>${mkEstimate?'Знак ≈ указывает на расчёт с оценкой материалов.':'ROI скрыт там, где неизвестна стоимость материалов. Для оценки можно взять'} ${estimates}.</span></div>`;
+}
+function mkPlot(r){
+ const names={revenue:'Оказано услуг',paid:'Получено оплат',spend:'Рекламный бюджет',leads:'Обращения',booked:'Записи',visits:'Визиты'};
+ const keys=(mkMode==='money'?['revenue','paid','spend']:['leads','booked','visits']).filter(k=>mkVal(r,k)!==null);
+ const colors={revenue:'#176652',paid:'#4277c2',spend:'#d58839',leads:'#176652',booked:'#4277c2',visits:'#d58839'};
+ const dates=mkDates(),days=dates.map(d=>mkStats(r.rows.filter(x=>x.day===d),r.traffic.filter(x=>x.day===d)));
+ const tabs=`<div class="mk-tabs">${[['money','Деньги'],['flow','Воронка']].map(([mode,label])=>`<button aria-pressed="${mode===mkMode}" onclick="mkSeries('${mode}')">${label}</button>`).join('')}</div>`;
+ const head=`<div class="mk-head"><h2>${dates.length===1?'Показатели за день':'Динамика по дням'}</h2>${tabs}</div>`;
+ if(!keys.length)return head+'<p>Источники недоступны. Проверьте раздел «Качество данных».</p>';
+ const peak=Math.max(1,...days.flatMap(day=>keys.map(k=>day[k])));
+ if(days.length===1)return head+keys.map(k=>`<div class="mk-day"><span>${names[k]}</span><b>${mkText(r,k)}</b><div><i style="background:${colors[k]};width:${100*r[k]/peak}%"></i></div></div>`).join('');
+ const step=10**Math.floor(Math.log10(peak/4)),max=4*step*Math.ceil(peak/(step*4));
+ const X=i=>(i+.5)*1000/days.length,Y=v=>180-172*v/max;
+ const points=k=>days.map((d,i)=>X(i)+','+Y(d[k])).join(' ');
+ const legend=keys.map(k=>`<span><i style="background:${colors[k]}"></i>${names[k]}</span>`).join('');
+ const labels=Array.from({length:5},(_,i)=>{const v=max*(4-i)/4;return `<span style="top:${8+43*i}px">${v>=1000?v/1000+' тыс.':v}</span>`;}).join('');
+ const marks=keys.map((k,j)=>`<polyline vector-effect="non-scaling-stroke" fill="none" stroke="${colors[k]}" stroke-width="${j===0?3:2.4}" ${k==='paid'||k==='booked'?'stroke-dasharray="6 4"':''} points="${points(k)}" stroke-linejoin="round"/>`).join('');
+ const buttons=days.map((d,i)=>{
+  const label=dates[i]+' октября',out=keys.map(k=>names[k]+' '+mkText(d,k)).join(' · ');
+  return `<button type="button" aria-label="${label}, ${out}" onfocus="mkReadDay(this)" onpointerenter="mkReadDay(this)" onclick="mkReadDay(this)" data-day="${label}" data-values="${out}" aria-pressed="${i===days.length-1}"><span class="${i%5&&i!==days.length-1&&days.length>7?'mk-skip':''}">${dates[i]}</span></button>`;
+ }).join('');
+ return head+`<div class="mk-key">${legend}</div><div class="mk-plot"><div class="mk-axis">${labels}</div>
+ <svg aria-hidden="true" viewBox="0 0 1000 185" preserveAspectRatio="none">
+ <defs><linearGradient id="mkShade" x2="0" y2="1"><stop stop-color="${colors[keys[0]]}" stop-opacity=".16"/><stop offset="1" stop-color="${colors[keys[0]]}" stop-opacity="0"/></linearGradient></defs>
+ ${[8,51,94,137,180].map(y=>`<path d="M0 ${y} H1000" stroke="#e4eae6"/>`).join('')}
+ <polygon points="${X(0)},180 ${points(keys[0])} ${X(days.length-1)},180" fill="url(#mkShade)"/>${marks}</svg>
+ <div class="mk-hit">${buttons}</div></div><div class="mk-read"><b id="mkDate">27 октября</b><span id="mkValues">${keys.map(k=>names[k]+' '+mkText(days.at(-1),k)).join(' · ')}</span></div>`;
+}
+function mkReadDay(btn){
+ for(const el of btn.parentElement.children)el.setAttribute('aria-pressed',String(el===btn));
+ document.getElementById('mkDate').textContent=btn.dataset.day;
+ document.getElementById('mkValues').textContent=btn.dataset.values;
+}
+function mkFunnel(r){
+ const leads=mkVal(r,'leads'),booked=mkVal(r,'booked'),visits=mkVal(r,'visits');
+ const line=(k,title,desc)=>`<div class="mk-stage"><div>${title}<b>${mkText(r,k)}</b></div><div class="mk-track"><i style="width:${leads&&mkVal(r,k)!==null?100*r[k]/leads:0}%"></i></div><small>${desc}</small></div>`;
+ return `<h2>От обращения до визита</h2>${line('leads','Обращения','Цена обращения · '+mkPrice(r,'leads'))}${line('booked','Записи','Из обращений · '+mkRate(booked,leads))}${line('visits','Визиты','Из записей · '+mkRate(visits,booked))}<div class="mk-visit">Цена визита <b>${mkPrice(r,'visits')}</b></div>`;
+}
+function mkFormula(r){
+ const detail=r.roas===null?'':`<div class="mk-math">ROAS = ${money(r.revenue)} / ${money(r.spend)} = ${mkText(r,'roas')}</div>`+(r.roi===null?'':`<div class="mk-math">ROI = (${money(r.revenue)} − ${money(r.cost)} − ${money(r.spend)}) / ${money(r.spend)} × 100 % = ${mkText(r,'roi')}</div>`);
+ return `<details class="mk-info"><summary>Как считаются ROAS и ROI</summary><p><b>ROAS</b> показывает стоимость оказанных услуг на рубль рекламного бюджета. <b>ROI</b> показывает, сколько процентов вернулось сверх бюджета после вычета прямых затрат на услуги и самого бюджета. Прямые затраты включают оплату специалистов, материалы и внешние работы.</p>${detail}<p>Расчёт до постоянных расходов и налогов. Оплаты показаны по дню оказания услуги. В общий расчёт входят только каналы с рекламным бюджетом. Бюджет на 1-27 октября распределён по дням равномерно, с округлением до рубля.</p></details>`;
+}
+function mkTable(channels){
+ return `<section class="panel mk-table"><div class="mk-head"><h2>Сравнение каналов</h2><span>${platformPeriodLabel()}</span></div>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>Канал</th><th>Рекламный бюджет</th><th>Обращения</th><th>Визиты</th><th>Услуги, ₽</th><th>Оплаты, ₽</th><th>ROAS</th><th>ROI</th></tr></thead>
+ <tbody>${channels.map(r=>`<tr class="${mkFilter===r.id?'mk-selected':''}"><td><button onclick="openMarketingChannel('${r.id}')">${r.name} <span>→</span></button><small>${r.sites.map(s=>s.split(' · ')[0]).join(' / ')}</small></td>${['spend','leads','visits','revenue','paid','roas','roi'].map((k,i)=>`<td data-label="${['Рекламный бюджет','Обращения','Визиты','Оказано услуг','Оплаты','ROAS','ROI'][i]}" class="${k==='roi'&&r.roi<0?'mk-negative':''}">${mkText(r,k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+}
+function marketingPage(){
+ const channels=marketingRows(),focus=channels.find(c=>c.id===mkFilter);
+ const selected=focus?[focus]:channels,all=mkTotal(selected),invest=mkTotal(selected.filter(c=>c.budget));
+ const select=`<select class="role-select mk-select" aria-label="Маркетинговый канал" onchange="mkSelect(this.value)"><option value="all">Все каналы</option>${channels.map(c=>`<option value="${c.id}" ${c.id===mkFilter?'selected':''}>${c.name}</option>`).join('')}</select>`;
+ const card=(label,r,k,hint)=>`<div class="panel mk-card"><span>${label}</span><strong>${mkText(r,k)}</strong><small>${hint}</small></div>`;
+ const issues=PLATFORM_SOURCES.filter(s=>['ads','crm','mis','payments'].includes(s.id)&&data().platform.sources[s.id].state!=='fresh').map(s=>s.name+' · '+sourceState(data().platform.sources[s.id]));
+ return heading('Маркетинг и каналы','Сколько стоит привлечение и что остаётся после расходов на услуги и продвижение.',select+platformPeriodControl())+`
+ <div class="mk"><section class="mk-cards">
+ ${card('Рекламный бюджет',all,'spend',platformPeriodLabel())}
+ ${card('Оказано услуг',all,'revenue',focus?focus.name:'Все 7 каналов')}
+ ${card('Получено оплат',all,'paid',data().platform.sources.payments.state==='delayed'?'Данные с задержкой':'По оказанным услугам')}
+ ${card('ROAS',invest,'roas','Выручка на 1 ₽ рекламы')}
+ ${card('ROI',invest,'roi',invest.roi!==null&&invest.missing.length?'С оценкой материалов':'С учётом прямых затрат')}</section>
+ <div class="mk-context"><span>${!focus&&sourceReady('mis')&&sourceReady('ads')?'По каналам с рекламным бюджетом оказано услуг на '+money(invest.revenue)+'. ':''}${mkHint(invest)}</span>${focus?`<button class="btn sm" onclick="openMarketingChannel('${focus.id}')">Разобрать канал →</button>`:''}</div>
+ <div class="mk-grid"><section class="panel mk-chart">${mkPlot(all)}</section><section class="panel mk-flow">${mkFunnel(all)}</section></div>
+ ${mkAssumption(mkTotal(channels.filter(c=>c.budget)))}${mkFormula(invest)}
+ ${issues.length?`<div class="mk-status">${issues.join(' / ')} <button onclick="navigate('quality')">Проверить источники →</button></div>`:''}
+ ${mkTable(channels)}
+ <p class="method">Откройте название канала, чтобы увидеть площадки и исходные строки. В демо каждая услуга закреплена за одним каналом по ID. Воронка смоделирована отдельно. Один визит может включать несколько услуг.</p></div>`;
+}
+function openMarketingChannel(id){
+ const r=marketingRows().find(x=>x.id===id);if(!r)return;
+ const sites=r.sites.map(site=>{
+  const s=mkStats(r.rows.filter(x=>x.site===site),r.traffic.filter(x=>x.site===site));
+  const missed=sourceReady('crm')&&sourceReady('mis')?`Без записи осталось ${s.leads-s.booked} из ${s.leads} обращений. Записей без визита - ${s.booked-s.visits}. ${s.leads-s.booked>s.booked-s.visits?'Проверьте ответы на обращения и доступные окна.':s.booked>s.visits?'Проверьте подтверждения визитов.':'Все обращения дошли до визита.'}`:'Для разбора воронки нужны CRM и МИС.';
+  return `<article class="mk-site"><h3>${site}</h3><div class="mk-pairs">${[['spend','Рекламный бюджет'],['leads','Обращения'],['booked','Записи'],['visits','Визиты'],['revenue','Оказано услуг'],['paid','Получено оплат'],['roas','ROAS'],['roi','ROI']].map(([k,label])=>`<span>${label}<b>${mkText(s,k)}</b></span>`).join('')}<span>Цена обращения<b>${mkPrice(s,'leads')}</b></span><span>Цена визита<b>${mkPrice(s,'visits')}</b></span></div><p>${missed}</p></article>`;
+ }).join('');
+ const rows=sourceReady('mis')?`<details class="mk-info"><summary>Исходные строки услуг (${r.rows.length})</summary><div class="table-scroll"><table class="data-table"><thead><tr><th>Октябрь</th><th>Услуга и площадка</th><th>Услуги</th><th>Оплачено</th></tr></thead><tbody>${r.rows.sort((a,b)=>a.day-b.day).map(x=>`<tr><td>${x.day}<small>${esc(x.id)}</small></td><td>${esc(svc(x.service).name)} × ${x.qty}<small>${x.site}</small></td><td>${money(x.amount)}</td><td>${sourceReady('payments')?money(x.paid):'Нет данных'}</td></tr>`).join('')}</tbody></table></div></details>`:'<p>Строки услуг недоступны.</p>';
+ showModal(r.name,`<div class="mk-modal"><b>${platformPeriodLabel()}</b><p>${mkHint(r)} ${r.roi!==null&&r.missing.length?'Знак ≈ означает оценку затрат на материалы.':''}</p>${sites}${mkFormula(r)}${rows}</div>`,`<button class="btn" onclick="closeModal()">Закрыть</button><button class="btn primary" onclick="closeModal();mkSelect('${id}');window.scrollTo(0,0)">График канала</button>`);
+}
+
 function loyaltyAccounts(){return data().plans.map((p,i)=>({plan:p,case:workflowCase(p),points:500+(i*700)%6500,segment:workflowCase(p).group}));}
 function setLoyaltySegment(v){loyaltySegment=v;render();}
 function loyaltySimulation(price,balance,rate,limit){if(![price,balance,rate,limit].every(Number.isFinite)||price<0||balance<0||rate<0||rate>30||limit<0||limit>50)return null;const redeemed=Math.min(balance,Math.floor(price*limit/100)),cash=price-redeemed;return {redeemed,cash,earned:Math.floor(cash*rate/100)};}
@@ -607,6 +875,8 @@ render();
 function downloadOwnerBrief(){const f=platformTotals(),lines=['NNOV Клиника / демонстрационная сводка','Финансовый период: '+platformPeriodLabel(),'Оказано услуг: '+(f.revenue===null?'источник недоступен':money(f.revenue)),'Получено оплат: '+(f.paid===null?'источник недоступен':money(f.paid)),'Операционные очереди: 27 октября 2026','Без следующего шага: '+workflowRows().filter(x=>x.actionable).length,'Расхождение по явке: '+(data().quality.visits?'правило применено':'требует проверки'),'CJM: '+cjmStats(CJM_TEMPLATE.items).done+' из 225 стандартов подтверждено','Источники:',...PLATFORM_SOURCES.map(s=>s.name+': '+sourceState(data().platform.sources[s.id])),'Следующие действия:',...data().managerTasks.filter(t=>t.state!=='done').map(t=>t.id+': '+t.title+' / '+t.admin+' / '+t.due),'Все данные вымышлены. Внешняя доставка и подключение к системам отсутствуют.'];downloadText('NNOV_Clinic_Owner_Brief.txt',lines.join('\n'),'text/plain;charset=utf-8');}
 const platformPilotBase=pilotPage;pilotPage=function(){return heading('NNOV Клиника: возможности продукта','Широкое демо единой среды для собственника и команды. Рабочий релиз после проверки потребностей будет уже.')+`<section class="panel brief"><div class="eyebrow">Данные, пациенты и исполнение</div><h2>Собственник видит картину. Команда получает конкретное действие.</h2><p>Источники и сверка, финансовые показатели, CJM и чек-листы, координация, каналы, лояльность, качество общения и обучение связаны одной демонстрационной моделью.</p><div class="actions"><button class="btn lime" onclick="navigate('overview')">Сводный экран</button><button class="btn" onclick="downloadOwnerBrief()">Сводка к планёрке TXT</button></div></section><div class="module-grid space-top">${NAV.filter(x=>x[0]!=='pilot').map(([id,icon,label])=>`<article class="module">${ic(icon)}<h3>${label}</h3><p>Работающий раздел демонстрационной модели с переходами и связанными событиями.</p><button class="btn text" onclick="navigate('${id}')">Открыть раздел</button></article>`).join('')}</div><section class="panel panel-pad space-top"><h2>Следующий этап рабочего продукта</h2><p class="method">Реальные подключения, единая идентификация событий, серверное хранение, права и обновление источников. Их состав определяем по данным клиники. Работающий демо-интерфейс не подтверждает готовность интеграций, уникальность на рынке или экономический эффект.</p></section><details class="workflow-details"><summary>Протокол первого ограниченного пилота</summary>${platformPilotBase()}</details>`;};
 render();
+
+if(window.location?.hash==='#marketing'){role='owner';navigate('marketing');}
 
 </script>
 </body>

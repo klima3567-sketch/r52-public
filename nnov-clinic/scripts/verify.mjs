@@ -175,3 +175,36 @@ assert.equal(pl.run('loyaltySimulation(10000,1500,5,20).cash'),8500);assert.equa
 assert.equal(pl.run('loyaltySimulation(-1,100,5,20)'),null);assert.equal(pl.run('loyaltySimulation(100,100,50,20)'),null);
 assert.equal(pl.run("loyaltyAccounts().find(x=>x.plan.id==='P-107').case.actionable"),false,'loyalty respects restricted contact');
 console.log('CJM/platform verified: 16 stages, 225 checks, five routes, isolated audit restore, evidence and task guards, financial conservation across periods, source availability, visit reconciliation and loyalty arithmetic.');
+
+const marketing=runtime();
+for(const key of ['implant','endo'])for(const period of ['month','week','today']){
+ const check=code=>marketing.run(code);
+ check(`clinic='${key}';platformPeriod='${period}';view='marketing';mkEstimate=true;render()`);
+ assert.equal(check('marketingRows().length'),7);
+ assert.equal(check('new Set(marketingRows().flatMap(c=>c.rows.map(x=>x.id))).size'),check('platformRows().length'));
+ assert.ok(check('marketingRows().every(c=>c.rows.every(x=>c.sites.includes(x.site))&&c.traffic.every(x=>x.visits<=x.booked&&x.booked<=x.leads&&x.visits>=0))'));
+ assert.ok(check('marketingRows().every(c=>c.spend===Math.round(c.budget*mkDates().length/27))'));
+ const paid=check('mkTotal(marketingRows().filter(c=>c.spend))');
+ assert.equal(paid.roas,paid.revenue/paid.spend);
+ assert.equal(paid.roi,100*(paid.revenue-paid.cost-paid.spend)/paid.spend);
+ assert.ok(check('marketingRows().every(c=>c.spend||(c.roas===null&&c.roi===null))'));
+ for(const id of ['smm','aggregators']){
+  check(`mkSelect('${id}');mkSeries('flow');openMarketingChannel('${id}')`);
+  assert.ok(!/NaN|undefined|Infinity/.test(marketing.el('main').innerHTML+marketing.el('modalRoot').innerHTML));
+  assert.equal(check(`marketingRows().find(x=>x.id==='${id}').sites.length`),2);
+ }
+ check("mkFilter='all';mkMode='money';mkEstimate=false");
+ assert.ok(check('marketingRows().every(c=>!c.missing.length||c.roi===null)'));
+}
+marketing.run("clinic='implant';platformPeriod='month';mkEstimate=true;render()");
+assert.ok(marketing.run('mkTotal(marketingRows()).missing.length>0&&financials().complete===false'));
+marketing.run("mkEstimate=false;data().costVerified.prosthetics=3000");
+assert.equal(marketing.run('mkTotal(marketingRows()).cost'),marketing.run('financials().cost'));
+for(const id of ['ads','mis','payments','crm']){
+ marketing.run(`setSourceState('${id}','offline')`);
+ if(id==='ads'||id==='mis')assert.ok(marketing.run('marketingRows().every(c=>c.roi===null&&c.roas===null)'));
+ const field={ads:'spend',mis:'revenue',payments:'paid',crm:'booked'}[id];
+ assert.equal(marketing.run(`mkVal(marketingRows()[0],'${field}')`),null);
+ marketing.run(`setSourceState('${id}','fresh')`);
+}
+console.log('Marketing verified across clinics and periods, including costs, funnels, sites and offline sources.');
