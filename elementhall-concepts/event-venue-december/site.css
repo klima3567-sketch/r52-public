@@ -220,3 +220,37 @@ section#planner h2 {font-size:clamp(27px,2.4vw,43px);line-height:1.12;}
 }
 .foot-contacts { display: grid; justify-items: start; gap: .45rem; }
 .foot-contacts a { max-width: 100%; }
+
+/* The venue shortcuts stay in the header when the full menu collapses. */
+.header-phones { display: grid; align-content: center; flex-shrink: 0; }
+.head-right .header-phones .top-phone { display: block; font-size: .82rem; line-height: 1.8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.header-phones a:hover, .quick-halls a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.quick-halls { display: none; }
+@media (min-width: 1360px) {
+  .head-nav { gap: clamp(10px,1.05vw,21px); flex-wrap: nowrap; }
+  .head-nav a { font-size: clamp(.78rem,.85vw,.88rem); white-space: nowrap; }
+  .head-row, .head-right { gap: clamp(12px,1.4vw,25px); }
+}
+@media (max-width: 1359px) {
+  .head-nav .priority-link { display: none; }
+  .quick-halls { display: flex; align-items: center; justify-content: center; gap: clamp(14px,4vw,52px); border-top: 1px solid #838b992e; }
+  .quick-halls a { display:flex; align-items:center; min-height:34px; font-size:.8rem; line-height:1.15; font-weight:550; white-space:nowrap; text-decoration:none; }
+  .home .site-header:not(.solid):not(:has([data-open=true])) .quick-halls { border-color:transparent; }
+  .home .site-header:has([data-open=true]) .quick-halls { display:none; }
+  html { scroll-padding-top: 116px; }
+  #billiard, #karaoke, #seating, #catalog { scroll-margin-top: 6px; }
+}
+@media (min-width:851px) and (max-width:1030px) {
+  .head-right .date-cta { display:none; }
+}
+@media (max-width:850px) {
+  .site-header:has(.head-nav[data-open=true]) .quick-halls { display:none; }
+  .head-nav[data-open=true] .priority-link { display:block; }
+  .head-nav { max-height:calc(100dvh - 73px); }
+  .head-right .header-phones .top-phone { line-height:1.95; font-size:clamp(.68rem,2.95vw,.8rem); }
+  .quick-halls a { min-height:34px; font-size:clamp(.69rem,2.85vw,.8rem); }
+  html { scroll-padding-top: 108px; }
+}
+@media (max-width:390px) {
+  .quick-halls { justify-content:space-between; gap:4px; }
+}

@@ -54,7 +54,7 @@ function contextual(){
   if(!req&&!dest.startsWith('halls/'))continue;
   if(!a.dataset.original)a.dataset.original=a.href;
   const q=url.searchParams;
-  if(ev&&/^(corporate|wedding|conference|banquet|graduation|birthday)$/.test(ev)&&!q.has('event'))q.set('event',ev);
+  if(ev&&/^(corporate|wedding|conference|business|banquet|graduation|birthday)$/.test(ev)&&!q.has('event'))q.set('event',ev);
   if(req&&hallId&&!q.has('hall')&&!q.has('halls'))q.set('hall',hallId);
   if(dest==='halls/'&&ev&&!q.has('type'))q.set('type',ev);
   for(const key of ['guests','date','seat','extras'])if(search.has(key)&&!q.has(key))q.set(key,search.get(key));
