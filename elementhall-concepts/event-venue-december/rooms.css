@@ -1,0 +1,26 @@
+.room-catalog,.room-plan{scroll-margin-top:6rem}
+.room-cover,.ed-room figure{position:relative}
+.room-photo-note{position:absolute;bottom:.85rem;left:.85rem;display:block;padding:.35rem .7rem;border-radius:.32rem;background:#fff;color:#252932;font:600 .72rem/1.35 var(--heading,sans-serif);max-width:calc(100% - 1.7rem)}
+.room-card h2{font:750 clamp(22px,2.1vw,32px)/1.08 var(--heading,sans-serif);letter-spacing:-.04em}
+.room-card h2 a{text-decoration:none}
+.room-card h2 a:hover{text-decoration:underline}
+.room-card .room-location{font-weight:620;font-size:.8rem;color:var(--muted);letter-spacing:.025em}
+.room-card .textlink{margin-top:.25rem}
+.room-plan{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-width:0;gap:clamp(24px,6vw,90px);align-items:center;margin-block:clamp(40px,6vw,90px)}
+.plan-copy h2,.room-combine h2{font-size:clamp(28px,3.8vw,60px);margin-bottom:1.15rem}
+.plan-copy p:not(.eyebrow),.room-combine p{color:var(--muted);line-height:1.65;max-width:55ch}
+.plan-copy .textlink{margin-top:1.2rem}
+.plan-sheet{height:clamp(260px,29vw,430px);width:100%;display:flex;align-items:center;justify-content:center;padding:clamp(15px,2.2vw,34px);background:white;border:1px solid var(--line);border-radius:var(--radius);cursor:zoom-in}
+.plan-sheet img{display:block;width:100%;height:100%;object-fit:contain}
+.room-combine{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:clamp(25px,3.6vw,60px);background:var(--ivory,#f3f5f8);border-radius:var(--radius)}
+.room-combine h2{font-size:clamp(23px,2.6vw,40px)}
+.room-combine .textlink{white-space:nowrap;flex-shrink:0}
+@media(max-width:750px){
+ .room-plan{grid-template-columns:1fr}
+ .plan-sheet{height:clamp(245px,58vw,370px)}
+ .room-combine{display:block}
+ .room-combine .textlink{margin-top:1rem}
+}
+.seat-photo{margin:1.55rem 0 0}
+.seat-photo img{width:100%;max-width:440px;aspect-ratio:2.05;object-fit:cover;border-radius:var(--radius)}
+.seat-photo figcaption{font-size:.84rem;margin-top:.45rem;color:var(--muted)}
