@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>R52.RU — текстовый прототип главной страницы</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { --line: #bcbcbc; --thin: #dedede; --blue: #087cb5; --side: clamp(24px, 4vw, 52px) }
+    body { margin: 0; background: white; color: #141414; font: 16px/1.38 Arial, Helvetica, sans-serif }
+    h1,h2,h3,p,figure,dl,dd,ul { margin: 0 }
+    h1,h2,h3 { text-wrap: balance; line-height: 1.14 }
+    h1 { font-size: clamp(30px, 3.4vw, 42px) }
+    h2 { font-size: clamp(25px, 2.4vw, 31px) }
+    h3 { font-size: 19px }
+    p { text-wrap: pretty }
+    a { color: inherit; text-decoration: none }
+    a:hover, a:focus-visible { text-decoration: underline }
+    a:focus-visible { outline: 2px solid #111; outline-offset: 3px }
+    .page { width: min(1120px, 100%); margin: 0 auto; border: 1px solid var(--line); border-top: 0 }
+    header,section,footer { padding: 38px var(--side); border-top: 1px solid var(--line) }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 15px; border-top: 0 }
+    nav { display: flex; flex-wrap: wrap; gap: 10px clamp(18px, 2.4vw, 34px); font-size: 15px }
+    .logo { display: grid; place-items: center; width: 142px; height: 50px; background: #f0f0f0; font-size: 13px }
+    .action { display: inline-block; padding: 11px 20px; border: 1px solid #086d9d; background: var(--blue); color: white; border-radius: 2px; font: 15px/1.18 Arial, Helvetica, sans-serif; text-align: center }
+    .action:disabled { opacity: 1; -webkit-text-fill-color: white }
+    .media { display: grid; place-items: center; margin: 0; border: 1px solid #aaa; text-align: center; font: 13px/1.35 Arial, Helvetica, sans-serif;
+      background: linear-gradient(to top right, transparent calc(50% - .55px), #b8b8b8 50%, transparent calc(50% + .55px)),
+                  linear-gradient(to top left, transparent calc(50% - .55px), #b8b8b8 50%, transparent calc(50% + .55px)), #f2f2f2 }
+    .media > span { display: inline-block; padding: 3px 6px; max-width: 95%; background: #f2f2f2; text-wrap: balance }
+    .media small { display: block; font-size: 12px; color: #505050; margin-top: 2px }
+    .hero,.approach,.contact { display: grid; align-items: center; gap: 7% }
+    .hero { grid-template-columns: 35% 58% }
+    .star { aspect-ratio: 751/719; width: 100% }
+    .hero p:first-child { margin-bottom: 12px }
+    .intro { font-size: 18px; margin: 17px 0 23px; max-width: 510px }
+    .three { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px }
+    .facts { margin-top: 36px; border-top: 1px solid var(--thin); padding-top: 24px; gap: 0; text-align: center }
+    .facts div+div { border-left: 1px solid var(--thin) }
+    .facts dt { font-weight: bold; font-size: 29px; line-height: 1.2; margin-bottom: 5px }
+    .approach { grid-template-columns: 58% 30%; gap: 12% }
+    .approach p { margin-top: 16px }
+    .heading { text-align: center; margin-bottom: 26px }
+    .heading p { max-width: 650px; margin: 10px auto 0 }
+    .service { display: grid; grid-template-columns: minmax(0,1fr) 154px; align-items: center; column-gap: 6%; padding: 22px 0 }
+    .service+.service { border-top: 1px solid var(--thin) }
+    .service:last-child { padding-bottom: 0 }
+    .service:first-of-type { padding-top: 0 }
+    .service h3 { font-size: 21px }
+    .service p { margin-top: 7px; max-width: 665px }
+    .service .media { width: 100%; min-width: 0; aspect-ratio: 753/616 }
+    .options { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; padding: 0 }
+    .options li,.sources span { border: 1px solid #bcbcbc; padding: 5px 10px; font-size: 14px; line-height: 1.2; background: #fff }
+    .options .chosen,.sources .chosen { background: #ececec; border-color: #777; font-weight: bold }
+    .work .media { aspect-ratio: 1213/667 }
+    .item h3 { margin-top: 14px }
+    .item p { margin-top: 6px; font-size: 15px }
+    .center { margin-top: 26px; text-align: center }
+    .industries { justify-content: center; max-width: 900px; margin: 0 auto 28px }
+    .clients { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px }
+    .clients .media { min-width: 0; min-height: 86px; aspect-ratio: 2/1; width: 100%; font-size: 12px }
+    .ratings { display: grid; grid-template-columns: 19% 34% 39%; gap: 4%; align-items: center }
+    .sources { display: grid; align-content: center; gap: 6px }
+    .sources span { padding: 9px 10px }
+    .ratings .media { aspect-ratio: 1.6 }
+    .places div { display: grid; grid-template-columns: 72px auto; font-size: 15px; margin-top: 12px }
+    .places dt { font-weight: bold }
+    .honors { margin-top: 30px; border-top: 1px solid var(--thin); padding-top: 21px; font-size: 15px }
+    .live { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px }
+    .live .media { aspect-ratio: 536/409 }
+    .live h3 { font-size: 17px; line-height: 1.2; text-wrap: pretty }
+    .contact { grid-template-columns: 40% 53%; align-items: start; padding-block: 48px }
+    .contact h2 { max-width: 340px; font-size: clamp(28px,3vw,36px) }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+    .field { font-size: 15px; padding: 11px; border: 1px solid #999; color: #444 }
+    .message { grid-column: 1/-1; min-height: 112px }
+    .consent { display: flex; align-items: center; gap: 16px; grid-column: 1/-1; justify-content: space-between }
+    .consent p { font-size: 12px; display: flex; gap: 9px; align-items: flex-start }
+    .consent p::before { content: ''; flex: 0 0 18px; height: 18px; border: 1px solid #999 }
+    .bottom { display: grid; grid-template-columns: 2.2fr 1fr 1fr; gap: 36px }
+    address { font-size: 15px; font-style: normal }
+    address strong { display: block; font-size: 22px; margin-bottom: 12px }
+    footer nav { flex-direction: column; gap: 7px }
+    .legal { margin: 24px 0; font-size: 13px; color: #444; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px }
+    .wordmark { width: 100%; aspect-ratio: 5/1; min-height: 80px }
+    @media screen and (max-width: 920px) {
+      .live { grid-template-columns: 1fr 1fr; gap: 27px 20px }
+      .clients { gap: 9px }
+      .clients .media { aspect-ratio: auto }
+      .ratings { grid-template-columns: 17% 30% 45% }
+      .hero,.approach { gap: 6%; grid-template-columns: 36% 58% }
+      .approach { grid-template-columns: 58% 36% }
+      .consent { align-items: start; flex-wrap: wrap }
+      .bottom { grid-template-columns: 2fr 1fr 1fr; gap: 24px }
+      header { gap: 12px }
+      header nav { font-size: 14px; gap: 13px }
+      header .action { padding-inline: 12px }
+      .logo { width: 124px }
+    }
+    @media screen and (max-width: 740px) {
+      .page { border-inline: 0 }
+      :root { --side: 20px }
+      section,footer { padding-block: 29px }
+      header { flex-wrap: wrap; gap: 14px; padding-block: 14px }
+      header nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 13px }
+      .logo { height: 42px; width: 118px }
+      header .action { font-size: 14px }
+      .hero,.approach,.contact,.work,.ratings,.honors { grid-template-columns: 1fr; gap: 22px }
+      .hero .media { order: 2 }
+      .star { width: min(78%,290px); margin: auto }
+      .intro { font-size: 16px }
+      .facts { margin-top: 24px; padding-top: 20px }
+      .facts dt { font-size: clamp(19px,5.3vw,25px) }
+      .facts dd { font-size: 13px; padding: 0 4px }
+      .service { grid-template-columns: 1fr 94px; gap: 12px }
+      .service>div { display: contents }
+      .service .media { grid-column: 2; grid-row: 1; grid-template-columns: minmax(0,1fr) }
+      .service .media span { font-size: 0; padding: 2px 6px }
+      .service .media span::before { content: "Знак"; font-size: 12px }
+      .service h3 { font-size: 19px; overflow-wrap: anywhere }
+      .service p,.service .options { grid-column: span 2; margin-top: 0 }
+      .work,.live { gap: 26px }
+      .clients { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      .sources { display: flex; flex-wrap: wrap }
+      .ratings .media { width: min(100%, 310px); margin: auto }
+      .honors { gap: 12px }
+      .contact { padding-block: 32px }
+      .bottom { grid-template-columns: 1fr 1fr }
+      .bottom address { grid-column: 1/-1 }
+    }
+    @media screen and (max-width: 510px) {
+      .live { grid-template-columns: 1fr }
+      .service .media { font-size: 12px }
+      .options li,.sources span { font-size: 13px; padding: 6px 8px }
+      .industries { justify-content: flex-start }
+    }
+    @media screen and (max-width: 365px) {
+      :root { --side: 14px }
+      .service { grid-template-columns: 1fr 82px }
+      .service h3 { font-size: 17px }
+      .service .media { font-size: 11px }
+      .facts dd { font-size: 12px }
+      .logo { width: 106px; font-size: 12px }
+    }
+    @page { size: A4; margin: 13mm 10mm }
+    @media print {
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+      .page { width: auto; border: 0 }
+      body { font-size: 10pt }
+      header,section,.contact,footer { padding: 20px 14px }
+      h1 { font-size: 29px }
+      h2,.contact h2 { font-size: 24px }
+      h3,.service h3 { font-size: 17px }
+      .heading { margin-bottom: 18px }
+      .intro,.action,nav,.item p,.places div,.honors,.field,address,.live h3 { font-size: 13px }
+      .facts dt,address strong { font-size: 19px }
+      .service { padding: 15px 0; grid-template-columns: 1fr 124px; column-gap: 24px }
+      .service p { margin-top: 5px }
+      .service .options { margin-top: 9px }
+      .options li,.sources span,.media,.media small,.consent p { font-size: 11px }
+      .clients .media { aspect-ratio: auto; min-height: 75px; font-size: 11px }
+      .three,.live,.clients { gap: 12px }
+      .places div { grid-template-columns: 56px 1fr }
+      .action { padding: 9px 12px }
+      .center,.legal,.honors { margin-top: 18px }
+      .consent { gap: 9px }
+      #services,#trust,#live { break-before: page; border-top: none }
+      #services { padding: 3px 14px 14px }
+      #services .heading { margin-bottom: 12px }
+      #services .service { grid-template-columns: 1fr 102px; padding-block: 9px }
+      #services p { line-height: 1.25; font-size: 12px }
+      #services .options { gap: 4px; margin-top: 6px }
+      #services .options li { font-size: 10px; padding: 3px 5px }
+      #projects { break-inside: avoid; padding-block: 14px }
+      #projects .item p { font-size: 12px; line-height: 1.25 }
+      #projects .item h3 { margin-top: 8px; font-size: 16px }
+      #projects .heading p { font-size: 12px; margin-top: 6px }
+      #projects .heading { margin-bottom: 12px }
+      article,.contact,footer { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+<div class="page" id="top">
+  <header>
+    <a class="logo" href="#top">Логотип R52.RU</a>
+    <nav aria-label="Основное меню">
+      <a href="#services">Услуги</a>
+      <a href="#projects">Проекты</a>
+      <a href="#about">О компании</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="action" href="#contact">Связаться с нами</a>
+  </header>
+
+  <main>
+    <section>
+      <div class="hero">
+        <figure class="media star"><span>Звёздочка и логотип R52.RU<small>751 × 719</small></span></figure>
+        <div>
+          <p>Решаем задачи со звёздочкой</p>
+          <h1>Интернет-агентство полного цикла</h1>
+          <p class="intro">В R52.RU дизайнеры, разработчики и маркетологи работают вместе. Запускаем сайты и сервисы, привлекаем клиентов и показываем, какая реклама приносит продажи.</p>
+          <a class="action" href="#projects">Смотреть проекты</a>
+        </div>
+      </div>
+      <dl class="facts three" id="about">
+        <div><dt>2 500+</dt><dd>реализованных проектов</dd></div>
+        <div><dt>1 000+</dt><dd>проектов на поддержке</dd></div>
+        <div><dt>2 000+</dt><dd>рекламных кампаний</dd></div>
+      </dl>
+    </section>
+
+    <section class="approach">
+      <div>
+        <h2>Решаем сложные задачи на стыке разработки и маркетинга</h2>
+        <p>Покупатель позвонил сегодня, а договор подписал через месяц. Как узнать, какое объявление привело его к вам?</p>
+        <p>Связываем рекламу, телефонию и CRM. В одном отчёте вы видите, сколько потратили на каждый канал и сколько денег принесли сделки.</p>
+      </div>
+      <figure class="media star"><span>Фирменная звёздочка<small>751 × 719</small></span></figure>
+    </section>
+
+    <section id="services">
+      <div class="heading"><h2>Услуги</h2></div>
+      <article class="service">
+        <div>
+          <h3>Разработка</h3>
+          <p>Создаём сайты, приложения и корпоративные сервисы. Например, связываем интернет-магазин со складом, чтобы покупатель видел, что есть в наличии.</p>
+          <ul class="options"><li>Сайты</li><li>Интернет-магазины</li><li>Веб-приложения</li><li>Мобильные приложения</li><li>Хостинг и домены</li><li>Администрирование серверов</li></ul>
+        </div>
+        <figure class="media"><span>Знак «Разработка»</span></figure>
+      </article>
+      <article class="service">
+        <div>
+          <h3>Маркетинг</h3>
+          <p>Привлекаем клиентов из поиска, рекламы и соцсетей. Смотрим, какие обращения доходят до сделки, и перераспределяем бюджет.</p>
+          <ul class="options"><li>SEO</li><li>Контекстная реклама</li><li>Таргетированная реклама</li><li>SMM</li><li>Аналитика</li></ul>
+        </div>
+        <figure class="media"><span>Знак «Маркетинг»</span></figure>
+      </article>
+      <article class="service">
+        <div>
+          <h3>Цифровая трансформация</h3>
+          <p>Настраиваем передачу заявок с сайта в CRM. Система назначает ответственного, напоминает о звонке и показывает, на каком этапе остановилась сделка.</p>
+          <ul class="options"><li>Внедрение CRM</li><li>Интеграции с 1С</li><li>Автоматизация</li><li>ИИ-решения</li></ul>
+        </div>
+        <figure class="media"><span>Знак «Цифровая трансформация»</span></figure>
+      </article>
+      <article class="service">
+        <div>
+          <h3>Дизайн</h3>
+          <p>Разбираемся, где пользователи теряются на сайте или в приложении. На прототипе проверяем, легко ли найти нужный раздел и выполнить задачу.</p>
+          <ul class="options"><li>UX-аудит</li><li>Прототипирование</li><li>Дизайн интерфейсов</li><li>Дизайн-системы</li></ul>
+        </div>
+        <figure class="media"><span>Знак «Дизайн»</span></figure>
+      </article>
+      <article class="service">
+        <div>
+          <h3>Брендинг</h3>
+          <p>Создаём фирменный стиль и показываем, как применять его на сайте, в рекламе, презентациях и на упаковке.</p>
+          <ul class="options"><li>Логотип</li><li>Фирменный стиль</li><li>Брендбук</li><li>Упаковка</li></ul>
+        </div>
+        <figure class="media"><span>Знак «Брендинг»</span></figure>
+      </article>
+    </section>
+
+    <section id="projects">
+      <div class="heading">
+        <h2>Проекты</h2>
+        <p>С 1999 года помогаем компаниям продавать и обслуживать клиентов в интернете.</p>
+      </div>
+      <div class="work three">
+        <article class="item">
+          <figure class="media"><span>Внедорожные автодома<small>1 213 × 667</small></span></figure>
+          <h3>ВолгаТрейд</h3>
+          <p>Разработали сайт kung.ru для производителя внедорожных автодомов и спецавтомобилей.</p>
+        </article>
+        <article class="item">
+          <figure class="media"><span>Топливная карта на АЗС<small>1 213 × 667</small></span></figure>
+          <h3>Автокард</h3>
+          <p>Создали систему обработки платежей по топливным картам. Обновили сайт и запустили рекламу для владельцев автопарков.</p>
+        </article>
+        <article class="item">
+          <figure class="media"><span>Страница записи в клинику<small>1 213 × 667</small></span></figure>
+          <h3>Новая Медицина</h3>
+          <p>Разделили рекламу по услугам клиники и настроили учёт звонков и заявок. Теперь можно сравнить стоимость обращения по каждому направлению.</p>
+        </article>
+      </div>
+      <div class="center"><button type="button" class="action" disabled>Все проекты</button></div>
+    </section>
+
+    <section id="trust">
+      <div class="heading">
+        <h2>Доверие</h2>
+        <p>Среди наших клиентов — промышленные предприятия, банки, торговые сети и государственные организации.</p>
+      </div>
+      <ul class="options industries">
+        <li class="chosen">Все отрасли</li><li>Госкомпании</li><li>Банки и финансовые организации</li><li>Интернет-магазины</li><li>Строительство</li><li>Культура, образование и здравоохранение</li><li>Логистика</li><li>Гостиницы, кафе и рестораны</li>
+      </ul>
+      <div class="clients" aria-label="Логотипы клиентов">
+        <figure class="media"><span>Законодательное собрание Нижегородской области</span></figure>
+        <figure class="media"><span>ОКБМ Африкантов</span></figure>
+        <figure class="media"><span>РусВинил</span></figure>
+        <figure class="media"><span>НБД-Банк</span></figure>
+        <figure class="media"><span>Работа России</span></figure>
+        <figure class="media"><span>Трансметалл-НН</span></figure>
+        <figure class="media"><span>Павловская курочка</span></figure>
+        <figure class="media"><span>ОКО</span></figure>
+        <figure class="media"><span>Нижегородец</span></figure>
+        <figure class="media"><span>ФизКульт</span></figure>
+      </div>
+    </section>
+
+    <section id="ratings">
+      <div class="heading">
+        <h2>Рейтинги</h2>
+        <p>Как отраслевые рейтинги оценивают нашу работу в разработке и продвижении.</p>
+      </div>
+      <div class="ratings">
+        <div class="sources"><span class="chosen">Рейтинг Рунета</span><span>Ruward</span><span>SEOnews</span></div>
+        <figure class="media"><span>Логотип «Рейтинга Рунета»</span></figure>
+        <div>
+          <h3>Рейтинг Рунета 2025</h3>
+          <dl class="places">
+            <div><dt>1 место</dt><dd>Продвижение в соцсетях среди локальных агентств</dd></div>
+            <div><dt>2 место</dt><dd>Разработка и комплексное продвижение сайтов в ПФО</dd></div>
+            <div><dt>5 место</dt><dd>Создание и продвижение промосайтов в России</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="honors three">
+        <p>Вошли в «Золотую сотню российского диджитала».</p>
+        <p>Состоим в Торгово-промышленной палате РФ.</p>
+        <p>Система менеджмента качества сертифицирована по стандарту ISO 9001:2015.</p>
+      </div>
+      <div class="center"><button type="button" class="action" disabled>Все награды и достижения</button></div>
+    </section>
+
+    <section id="live">
+      <div class="heading"><h2>LIVE</h2></div>
+      <div class="live">
+        <article class="item">
+          <figure class="media"><span>Фото с бизнес-завтрака<small>536 × 409</small></span></figure>
+          <h3>Бизнес-завтрак «Серебряного дождя»</h3>
+          <p>Эксперты R52.RU рассказали, какие задачи бизнеса уже можно поручить нейросетям.</p>
+        </article>
+        <article class="item">
+          <figure class="media"><span>Кадр из студии РБК<small>536 × 409</small></span></figure>
+          <h3>Интервью для РБК ТВ</h3>
+          <p>Управляющий директор R52.RU рассказал о продажах и работе бизнеса в соцсетях.</p>
+        </article>
+        <article class="item">
+          <figure class="media"><span>Артём Климин на сцене<small>536 × 409</small></span></figure>
+          <h3>Рекламный форум в Нижнем Новгороде</h3>
+          <p>Артём Климин объяснил, как искусственный интеллект меняет продвижение компаний.</p>
+        </article>
+        <article class="item">
+          <figure class="media"><span>Фото с открытия потока<small>536 × 409</small></span></figure>
+          <h3>Новый поток бизнес-клуба «ТЕРРА»</h3>
+          <p>Стали партнёрами клуба, который объединяет предпринимателей и экспертов региона.</p>
+        </article>
+      </div>
+      <div class="center"><button type="button" class="action" disabled>Все статьи</button></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Решаем задачи со звёздочкой</h2>
+      <div class="fields">
+        <div class="field">Имя</div>
+        <div class="field">Почта</div>
+        <div class="field message">Ваша задача</div>
+        <div class="consent">
+          <p><span>Согласен на обработку персональных данных в соответствии с <u>политикой конфиденциальности</u></span></p>
+          <button type="button" class="action" disabled>Отправить</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="bottom">
+      <address>
+        <strong>r52@r52.ru<br>+7 (800) 533-94-20</strong>
+        603002, г. Нижний Новгород,<br>ул. Ивана Романова, дом 2, офис 401
+      </address>
+      <nav aria-label="Разделы в подвале">
+        <a href="#services">Услуги</a><a href="#about">О нас</a><a href="#projects">Кейсы</a><a href="#contacts">Контакты</a>
+      </nav>
+      <figure class="media"><span>Иконки соцсетей</span></figure>
+    </div>
+    <div class="legal"><span>Юридическая информация</span><span>© 1999–2026 Интернет-агентство R52.RU</span></div>
+    <figure class="media wordmark"><span>Логотип R52.RU со звёздочкой</span></figure>
+  </footer>
+</div>
+</body>
+</html>
