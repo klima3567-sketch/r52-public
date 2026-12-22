@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
   <title>R52.RU — текстовый прототип главной страницы</title>
   <style>
     * { box-sizing: border-box }
@@ -179,219 +180,727 @@
       #projects .heading { margin-bottom: 12px }
       article,.contact,footer { break-inside: avoid }
     }
+    [hidden] {display:none!important}
+    a,button,input,textarea {-webkit-tap-highlight-color:transparent}
+    button,input,textarea {font:inherit;color:inherit;min-width:0}
+    button {cursor:pointer;background:white;border:1px solid #999;padding:7px 12px;border-radius:2px}
+    .action {cursor:pointer}
+    :focus-visible {outline:2px solid #087cb5;outline-offset:3px}
+    h1[tabindex="-1"]:focus,.notice:focus {outline:0}
+    button:hover,.tags a:hover,.subnav a:hover {background:#f3f3f3;border-color:#555;text-decoration:none}
+    .action:hover,.action:focus-visible {background:#066493;color:white;text-decoration:none;border-color:#065b89}
+    header {position:relative;z-index:5;gap:14px}
+    .logo {flex-shrink:0}
+    #navbar {display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+    .headpart {display:flex;align-items:center;position:relative}
+    .parent {display:block;padding:9px 0}
+    .parent[aria-current] {font-weight:bold;text-decoration:underline;text-underline-offset:5px}
+    .down {border:none;padding:0;width:26px;height:36px}
+    .down span {display:inline-block;width:7px;height:7px;transform:translateY(-3px) rotate(45deg);border-bottom:1.5px solid;border-right:1.5px solid}
+    .down[aria-expanded="true"] span {transform:rotate(225deg)}
+    .drop {position:absolute;left:-15px;top:calc(100% + 3px);width:275px;padding:4px 0;background:#fff;border:1px solid #888}
+    .drop a {display:block;padding:10px 16px}
+    .drop a:hover,.drop a:focus-visible {background:#eee}
+    .menuBtn {display:none}
+    .arrow,.quietlink,.crumbs a,.maplinks a,.check a,.legal a {text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+    .arrow {display:inline-block;margin-top:16px}
+    .arrow span,.item h3 span,.row span:last-child {color:#0772a4}
+    .service .arrow {margin:0;text-decoration:none}
+    .arrow:hover,.item:hover h3,.row:hover b,.crumbs a:hover,.maplinks a:hover,.legal a:hover {color:#075b86;text-decoration:underline}
+    .item:hover,.row:hover,.company-mark:hover,.servmark:hover {text-decoration:none}
+    .item {display:block;min-width:0}
+    .three,.live {row-gap:30px}
+    .item:hover .media,.company-mark:hover .media,a:focus-visible .media,.servmark:hover .media,.marklink:hover .media {border-color:#087cb5;outline:1px solid #087cb5}
+    .tags,.picks,.subnav {display:flex;flex-wrap:wrap;gap:7px}
+    .tags,.headline .tags {margin-top:14px}
+    .tags a,.picks button,.subnav a,.sources button {display:block;border:1px solid #aaa;padding:6px 10px;background:white;font-size:14px;line-height:1.23;border-radius:1px;text-align:left}
+    .tags a:hover,.sources button:hover,.picks button:hover {background:#f5f5f5;border-color:#424242}
+    .picks [aria-pressed="true"],.sources [aria-pressed="true"] {background:#e8e8e8;border-color:#444;font-weight:bold}
+    .filterrow {display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;padding-block:12px;border-block-start:1px solid #ddd}
+    .flabel {font-weight:bold;font-size:15px;line-height:32px}
+    .count {border-top:1px solid #ddd;margin:0 0 17px;padding-top:12px;display:flex;align-items:baseline;gap:16px;font-size:14px;justify-content:space-between;color:#444}
+    .reset {padding:2px 0;border:none;text-decoration:underline;text-underline-offset:3px}
+    .company-mark {display:block;position:relative}
+    .company-mark::after {position:absolute;right:4px;top:2px;font-size:14px;content:"→";color:#0873ac}
+    .logosub {display:block;margin-top:6px;font-size:13px;font-weight:bold}
+    .trusted {margin-top:30px;padding-top:22px;border-top:1px solid var(--thin)}
+    .trusted h3 {margin-bottom:20px}
+    .sources button {font-size:15px;padding:10px}
+    .quietlink {margin-top:14px;font-size:14px;display:inline-block}
+    .liveMini figure {aspect-ratio:536/409}
+    .fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+    input.field,textarea.field {background:white;color:#111;min-width:0;width:100%;border-radius:0}
+    .field::placeholder {color:#494949}
+    textarea {resize:vertical}
+    .check {display:flex;gap:9px;font-size:12px;max-width:390px}
+    .check input {flex-shrink:0;width:19px;height:19px;margin:0;accent-color:#1477a7}
+    .check a {text-underline-offset:2px}
+    .notice {grid-column:1/-1;background:#f3f3f3;padding:10px;font-size:14px}
+    dialog {max-height:92dvh;width:min(570px,94%);padding:26px;border:1px solid #666;color:inherit}
+    dialog::backdrop {background:#0005}
+    .dlghead {display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:22px}
+    .dlghead button {font-size:25px;line-height:1;padding:3px 8px}
+    body:has(dialog[open]) {overflow:hidden}
+    .crumbs {padding:17px var(--side);gap:9px;border-top:1px solid var(--line);font-size:14px;color:#444}
+    .crumbs span,.crumbs a {overflow-wrap:anywhere}
+    .headline h1,.introbox h1,.casehero h1 {font-size:clamp(29px,3vw,39px);line-height:1.16}
+    .headline p,.introbox p,.casehero p {font-size:18px;line-height:1.45;max-width:735px;margin-top:14px}
+    .inner h2 {font-size:clamp(22px,2.1vw,28px)}
+    .split,.two,.copyline,.duo {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:center}
+    .split p,.two p,.rolelist p,.reader p,.copyline p+p {margin-top:12px}
+    .split figure {aspect-ratio:4/3;width:100%}
+    .casehero figure,.case-strip figure {aspect-ratio:1213/667}
+    .casehero .pre,.case-strip .pre {margin:0 0 10px;color:#555;font-size:15px}
+    .casehero .pre a {text-decoration:underline}
+    .introbox .action,.copyline .action {margin-top:20px}
+    .two,.copyline {align-items:start}
+    .copyline {grid-template-columns:32% auto}
+    .rows {border-bottom:1px solid var(--line)}
+    .row {display:grid;grid-template-columns:27% 1fr auto;gap:24px;padding:20px 4px;align-items:center;border-top:1px solid var(--line)}
+    .row span:last-child {font-size:21px}
+    .process {margin:0;padding:0;list-style:none;counter-reset:step}
+    .process li {line-height:1.45;border-top:1px solid #aaa;padding-top:14px;counter-increment:step}
+    .process li::before {content:counter(step,decimal-leading-zero);display:block;font-weight:bold;color:#444;margin-bottom:6px;font-size:18px}
+    .casepic,.rolelist {margin-top:30px}
+    .casepic .media,.illustration .media,.reader .media {aspect-ratio:16/9}
+    .casepic .media {max-width:780px;margin:auto;width:100%}
+    .duo .media {aspect-ratio:4/3}
+    .reader {max-width:715px;margin:auto;font-size:17px;line-height:1.55}
+    .reader h2 {margin-top:28px}
+    .reader h2:first-child {margin:0}
+    .reader .arrow {margin-top:26px}
+    .reader .quietlink {font-size:16px}
+    .aboutfacts .facts {margin:0;padding:0;border:none}
+    .aboutfacts .subnav {margin-top:30px}
+    .quotes blockquote {margin:22px 0 6px;padding:0 0 0 16px;border-left:2px solid #999;text-wrap:pretty;font-size:19px;line-height:1.45}
+    .award figure {aspect-ratio:3/4;max-width:200px}
+    .contactinfo address {margin:20px 0 4px}
+    .map figure {aspect-ratio:3/2}
+    .maplinks {columns:3;column-gap:35px}
+    .maplinks div {break-inside:avoid;display:grid;gap:4px;padding-bottom:24px}
+    .maplinks a {padding-block:3px;font-size:15px}
+    .maplinks h2 {font-size:19px;margin-bottom:4px}
+    .requisites {display:grid;grid-template-columns:80px auto;gap:10px;margin-top:14px}
+    .requisites dt {font-weight:bold}
+    .bottom {grid-template-columns:1.8fr 1fr 1.15fr}
+    .legal {gap:14px}
+    .marklink {display:block}
+    .service h3,.rolelist h3,.row b,.casehero h1,.introbox h1,.inner h2 {overflow-wrap:anywhere}
+    @media screen and (max-width:970px) {
+      #navbar {gap:14px;font-size:14px}
+      .down {width:23px}
+      .maplinks {columns:2}
+      .sources button {font-size:14px}
+      .contact .consent {flex-wrap:wrap}
+      .legal {justify-content:start;gap:12px 24px}
+    }
+    @media screen and (max-width:840px) {
+      header {flex-wrap:wrap;padding-block:12px;gap:12px}
+      .menuBtn {display:block;margin-left:auto;border:1px solid #999;min-height:40px;font-size:14px}
+      #navbar {order:4;display:none;width:100%}
+      #navbar.opened {display:block}
+      .headpart {flex-wrap:wrap;border-top:1px solid #ddd;justify-content:space-between}
+      .headpart .parent {flex:1;padding:12px 2px;font-size:16px}
+      .headpart .down {width:44px;height:40px}
+      .drop {position:static;width:100%;border:none;border-left:1px solid #aaa;margin:0 0 10px 5px}
+      .drop a {padding:9px 14px}
+    }
+    @media screen and (max-width:740px) {
+      .headline p,.introbox p,.casehero p,.reader {font-size:16px}
+      .split,.two,.copyline,.duo,.liveMini,.rolelist {grid-template-columns:minmax(0,1fr);gap:20px}
+      .three .item h3 {margin-top:10px}
+      .filterrow {display:block;padding-block:10px}
+      .flabel {display:block;line-height:1.3;margin-bottom:8px}
+      .picks button,.tags a,.subnav a,.sources button {font-size:14px;padding:8px 10px}
+      .servmark {grid-column:2;grid-row:1}
+      .service .tags {display:flex;grid-column:1/-1;margin:0}
+      .service>div {display:contents}
+      .service .media {width:100%;height:auto}
+      .row {grid-template-columns:1fr auto;gap:7px 12px;padding:16px 0}
+      .row span:nth-child(2) {grid-column:1;font-size:15px}
+      .row span:last-child {grid-column:2;grid-row:1/3}
+      .process {grid-template-columns:1fr;gap:12px}
+      .process li::before {display:inline-block;margin:0 10px 0 0;font-size:15px}
+      .crumbs {font-size:13px;gap:6px}
+      .casepic,.rolelist {margin-top:19px}
+      .award figure {max-width:160px}
+      .inner .three:not(.facts) {grid-template-columns:1fr}
+      .bottom {grid-template-columns:1fr 1fr}
+      .bottom address {grid-column:1/-1}
+      .count {margin-bottom:12px}
+      .fields .consent {align-items:start;flex-wrap:wrap}
+      .fields .action {width:100%}
+      .fields .field {font-size:16px}
+      .menuBtn {min-height:39px}
+    }
+    @media screen and (max-width:520px) {
+      header {gap:7px}
+      .logo {font-size:12px;width:108px}
+      .menuBtn {padding:8px 10px}
+      header button.action {padding:11px 10px;font-size:13px}
+      .maplinks {columns:1}
+      .fields {gap:9px}
+      .fields input.field {grid-column:1/-1}
+      .service h3 {font-size:18px}
+      .picks button,.tags a {padding:7px 9px;font-size:13px}
+      .tags,.picks {gap:6px}
+      dialog {padding:18px}
+      .drop a {font-size:15px}
+      .logo {margin-right:auto}
+    }
+    @media screen and (max-width:370px) {
+      .menuBtn {padding-inline:7px;font-size:13px}
+      header .logo {width:86px;text-align:center;padding:0 10px}
+      header button.action {padding-inline:7px}
+      .crumbs {font-size:12px}
+      h1 {font-size:28px}
+      .service h3 {font-size:17px}
+      .picks button,.tags a {padding:8px 7px}
+      .introbox h1,.headline h1,.casehero h1 {font-size:26px}
+    }
+    @media print {
+      .tags,.picks {gap:4px}
+      .tags a,.picks button,.sources button {font-size:10px;padding:3px 5px}
+      .menuBtn,.down,.drop,.reset {display:none!important}
+      #navbar {gap:14px;font-size:12px}
+      .logo {width:120px}
+      .sources button {font-size:11px}
+      .filterrow {grid-template-columns:60px auto;padding-block:6px}
+      .flabel {font-size:11px;line-height:22px}
+      .count {margin-bottom:10px;padding-top:6px;font-size:11px}
+      .check {font-size:10px}
+      .legal {font-size:10px}
+      .contact {padding-block:18px}
+      .wordmark {aspect-ratio:7}
+      .inner .item,.maplinks div,.copyline,.row,.casepic,.reader figure {break-inside:avoid}
+      .maplinks {columns:2}
+      .inner h2 {font-size:17px}
+      .inner section {padding-block:14px}
+      .inner h1 {font-size:24px}
+      .inner .tags {margin-top:8px}
+      .item h3 {margin-top:6px}
+      .contact .message {min-height:74px}
+      .inner .work {row-gap:16px}
+      .tags {margin-top:7px}
+    }
   </style>
 </head>
 <body>
 <div class="page" id="top">
-  <header>
-    <a class="logo" href="#top">Логотип R52.RU</a>
-    <nav aria-label="Основное меню">
-      <a href="#services">Услуги</a>
-      <a href="#projects">Проекты</a>
-      <a href="#about">О компании</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <a class="action" href="#contact">Связаться с нами</a>
-  </header>
-
-  <main>
-    <section>
-      <div class="hero">
-        <figure class="media star"><span>Звёздочка и логотип R52.RU<small>751 × 719</small></span></figure>
-        <div>
-          <p>Решаем задачи со звёздочкой</p>
-          <h1>Интернет-агентство полного цикла</h1>
-          <p class="intro">В R52.RU дизайнеры, разработчики и маркетологи работают вместе. Запускаем сайты и сервисы, привлекаем клиентов и показываем, какая реклама приносит продажи.</p>
-          <a class="action" href="#projects">Смотреть проекты</a>
-        </div>
-      </div>
-      <dl class="facts three" id="about">
-        <div><dt>2 500+</dt><dd>реализованных проектов</dd></div>
-        <div><dt>1 000+</dt><dd>проектов на поддержке</dd></div>
-        <div><dt>2 000+</dt><dd>рекламных кампаний</dd></div>
-      </dl>
-    </section>
-
-    <section class="approach">
-      <div>
-        <h2>Решаем сложные задачи на стыке разработки и маркетинга</h2>
-        <p>Покупатель позвонил сегодня, а договор подписал через месяц. Как узнать, какое объявление привело его к вам?</p>
-        <p>Связываем рекламу, телефонию и CRM. В одном отчёте вы видите, сколько потратили на каждый канал и сколько денег принесли сделки.</p>
-      </div>
-      <figure class="media star"><span>Фирменная звёздочка<small>751 × 719</small></span></figure>
-    </section>
-
-    <section id="services">
-      <div class="heading"><h2>Услуги</h2></div>
-      <article class="service">
-        <div>
-          <h3>Разработка</h3>
-          <p>Создаём сайты, приложения и корпоративные сервисы. Например, связываем интернет-магазин со складом, чтобы покупатель видел, что есть в наличии.</p>
-          <ul class="options"><li>Сайты</li><li>Интернет-магазины</li><li>Веб-приложения</li><li>Мобильные приложения</li><li>Хостинг и домены</li><li>Администрирование серверов</li></ul>
-        </div>
-        <figure class="media"><span>Знак «Разработка»</span></figure>
-      </article>
-      <article class="service">
-        <div>
-          <h3>Маркетинг</h3>
-          <p>Привлекаем клиентов из поиска, рекламы и соцсетей. Смотрим, какие обращения доходят до сделки, и перераспределяем бюджет.</p>
-          <ul class="options"><li>SEO</li><li>Контекстная реклама</li><li>Таргетированная реклама</li><li>SMM</li><li>Аналитика</li></ul>
-        </div>
-        <figure class="media"><span>Знак «Маркетинг»</span></figure>
-      </article>
-      <article class="service">
-        <div>
-          <h3>Цифровая трансформация</h3>
-          <p>Настраиваем передачу заявок с сайта в CRM. Система назначает ответственного, напоминает о звонке и показывает, на каком этапе остановилась сделка.</p>
-          <ul class="options"><li>Внедрение CRM</li><li>Интеграции с 1С</li><li>Автоматизация</li><li>ИИ-решения</li></ul>
-        </div>
-        <figure class="media"><span>Знак «Цифровая трансформация»</span></figure>
-      </article>
-      <article class="service">
-        <div>
-          <h3>Дизайн</h3>
-          <p>Разбираемся, где пользователи теряются на сайте или в приложении. На прототипе проверяем, легко ли найти нужный раздел и выполнить задачу.</p>
-          <ul class="options"><li>UX-аудит</li><li>Прототипирование</li><li>Дизайн интерфейсов</li><li>Дизайн-системы</li></ul>
-        </div>
-        <figure class="media"><span>Знак «Дизайн»</span></figure>
-      </article>
-      <article class="service">
-        <div>
-          <h3>Брендинг</h3>
-          <p>Создаём фирменный стиль и показываем, как применять его на сайте, в рекламе, презентациях и на упаковке.</p>
-          <ul class="options"><li>Логотип</li><li>Фирменный стиль</li><li>Брендбук</li><li>Упаковка</li></ul>
-        </div>
-        <figure class="media"><span>Знак «Брендинг»</span></figure>
-      </article>
-    </section>
-
-    <section id="projects">
-      <div class="heading">
-        <h2>Проекты</h2>
-        <p>С 1999 года помогаем компаниям продавать и обслуживать клиентов в интернете.</p>
-      </div>
-      <div class="work three">
-        <article class="item">
-          <figure class="media"><span>Внедорожные автодома<small>1 213 × 667</small></span></figure>
-          <h3>ВолгаТрейд</h3>
-          <p>Разработали сайт kung.ru для производителя внедорожных автодомов и спецавтомобилей.</p>
-        </article>
-        <article class="item">
-          <figure class="media"><span>Топливная карта на АЗС<small>1 213 × 667</small></span></figure>
-          <h3>Автокард</h3>
-          <p>Создали систему обработки платежей по топливным картам. Обновили сайт и запустили рекламу для владельцев автопарков.</p>
-        </article>
-        <article class="item">
-          <figure class="media"><span>Страница записи в клинику<small>1 213 × 667</small></span></figure>
-          <h3>Новая Медицина</h3>
-          <p>Разделили рекламу по услугам клиники и настроили учёт звонков и заявок. Теперь можно сравнить стоимость обращения по каждому направлению.</p>
-        </article>
-      </div>
-      <div class="center"><button type="button" class="action" disabled>Все проекты</button></div>
-    </section>
-
-    <section id="trust">
-      <div class="heading">
-        <h2>Доверие</h2>
-        <p>Среди наших клиентов — промышленные предприятия, банки, торговые сети и государственные организации.</p>
-      </div>
-      <ul class="options industries">
-        <li class="chosen">Все отрасли</li><li>Госкомпании</li><li>Банки и финансовые организации</li><li>Интернет-магазины</li><li>Строительство</li><li>Культура, образование и здравоохранение</li><li>Логистика</li><li>Гостиницы, кафе и рестораны</li>
-      </ul>
-      <div class="clients" aria-label="Логотипы клиентов">
-        <figure class="media"><span>Законодательное собрание Нижегородской области</span></figure>
-        <figure class="media"><span>ОКБМ Африкантов</span></figure>
-        <figure class="media"><span>РусВинил</span></figure>
-        <figure class="media"><span>НБД-Банк</span></figure>
-        <figure class="media"><span>Работа России</span></figure>
-        <figure class="media"><span>Трансметалл-НН</span></figure>
-        <figure class="media"><span>Павловская курочка</span></figure>
-        <figure class="media"><span>ОКО</span></figure>
-        <figure class="media"><span>Нижегородец</span></figure>
-        <figure class="media"><span>ФизКульт</span></figure>
-      </div>
-    </section>
-
-    <section id="ratings">
-      <div class="heading">
-        <h2>Рейтинги</h2>
-        <p>Как отраслевые рейтинги оценивают нашу работу в разработке и продвижении.</p>
-      </div>
-      <div class="ratings">
-        <div class="sources"><span class="chosen">Рейтинг Рунета</span><span>Ruward</span><span>SEOnews</span></div>
-        <figure class="media"><span>Логотип «Рейтинга Рунета»</span></figure>
-        <div>
-          <h3>Рейтинг Рунета 2025</h3>
-          <dl class="places">
-            <div><dt>1 место</dt><dd>Продвижение в соцсетях среди локальных агентств</dd></div>
-            <div><dt>2 место</dt><dd>Разработка и комплексное продвижение сайтов в ПФО</dd></div>
-            <div><dt>5 место</dt><dd>Создание и продвижение промосайтов в России</dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="honors three">
-        <p>Вошли в «Золотую сотню российского диджитала».</p>
-        <p>Состоим в Торгово-промышленной палате РФ.</p>
-        <p>Система менеджмента качества сертифицирована по стандарту ISO 9001:2015.</p>
-      </div>
-      <div class="center"><button type="button" class="action" disabled>Все награды и достижения</button></div>
-    </section>
-
-    <section id="live">
-      <div class="heading"><h2>LIVE</h2></div>
-      <div class="live">
-        <article class="item">
-          <figure class="media"><span>Фото с бизнес-завтрака<small>536 × 409</small></span></figure>
-          <h3>Бизнес-завтрак «Серебряного дождя»</h3>
-          <p>Эксперты R52.RU рассказали, какие задачи бизнеса уже можно поручить нейросетям.</p>
-        </article>
-        <article class="item">
-          <figure class="media"><span>Кадр из студии РБК<small>536 × 409</small></span></figure>
-          <h3>Интервью для РБК ТВ</h3>
-          <p>Управляющий директор R52.RU рассказал о продажах и работе бизнеса в соцсетях.</p>
-        </article>
-        <article class="item">
-          <figure class="media"><span>Артём Климин на сцене<small>536 × 409</small></span></figure>
-          <h3>Рекламный форум в Нижнем Новгороде</h3>
-          <p>Артём Климин объяснил, как искусственный интеллект меняет продвижение компаний.</p>
-        </article>
-        <article class="item">
-          <figure class="media"><span>Фото с открытия потока<small>536 × 409</small></span></figure>
-          <h3>Новый поток бизнес-клуба «ТЕРРА»</h3>
-          <p>Стали партнёрами клуба, который объединяет предпринимателей и экспертов региона.</p>
-        </article>
-      </div>
-      <div class="center"><button type="button" class="action" disabled>Все статьи</button></div>
-    </section>
-
-    <section class="contact" id="contact">
-      <h2>Решаем задачи со звёздочкой</h2>
-      <div class="fields">
-        <div class="field">Имя</div>
-        <div class="field">Почта</div>
-        <div class="field message">Ваша задача</div>
-        <div class="consent">
-          <p><span>Согласен на обработку персональных данных в соответствии с <u>политикой конфиденциальности</u></span></p>
-          <button type="button" class="action" disabled>Отправить</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contacts">
-    <div class="bottom">
-      <address>
-        <strong>r52@r52.ru<br>+7 (800) 533-94-20</strong>
-        603002, г. Нижний Новгород,<br>ул. Ивана Романова, дом 2, офис 401
-      </address>
-      <nav aria-label="Разделы в подвале">
-        <a href="#services">Услуги</a><a href="#about">О нас</a><a href="#projects">Кейсы</a><a href="#contacts">Контакты</a>
-      </nav>
-      <figure class="media"><span>Иконки соцсетей</span></figure>
+<header><a href="#/" class="logo">Логотип R52.RU</a><button class="menuBtn" aria-expanded="false" aria-controls="navbar">Меню</button><nav id="navbar" aria-label="Основное меню"><div class="headpart"><a href="#/services" class="parent">Услуги</a><button class="down" type="button" aria-label="Разделы меню «Услуги»" aria-expanded="false" aria-controls="drop-services"><span></span></button><div class="drop" id="drop-services" hidden><a href="#/services">Все услуги</a><a href="#/services/development">Разработка</a><a href="#/services/marketing">Маркетинг</a><a href="#/services/digital">Цифровая трансформация</a><a href="#/services/design">Дизайн и брендинг</a><a href="#/services/ai">Внедрение ИИ</a></div></div><div class="headpart"><a href="#/projects" class="parent">Проекты</a></div><div class="headpart"><a href="#/about" class="parent">О компании</a><button class="down" type="button" aria-label="Разделы меню «О компании»" aria-expanded="false" aria-controls="drop-about"><span></span></button><div class="drop" id="drop-about" hidden><a href="#/about">О компании</a><a href="#/clients">Клиенты</a><a href="#/reviews">Отзывы</a><a href="#/awards">Награды и достижения</a><a href="#/industries">Отрасли</a><a href="#/regions">География проектов</a><a href="#/legal">Юридическая информация</a></div></div><div class="headpart"><a href="#/blog" class="parent">Блог</a></div><div class="headpart"><a href="#/contacts" class="parent">Контакты</a></div></nav><button class="action" type="button" data-open="" aria-haspopup="dialog">Связаться с нами</button></header>
+<main class="home">
+  <section>
+    <div class="hero">
+    <figure class="media star"><span>Звёздочка и логотип R52.RU<small>751 × 719</small></span></figure>
+    <div>
+      <p>Решаем задачи со звёздочкой</p>
+      <h1>Интернет-агентство полного цикла</h1>
+      <p class="intro">В R52.RU дизайнеры, разработчики и маркетологи работают вместе. Запускаем сайты и сервисы, привлекаем клиентов и показываем, какая реклама приносит продажи.</p>
+      <a class="action" href="#/projects">Смотреть проекты</a>
     </div>
-    <div class="legal"><span>Юридическая информация</span><span>© 1999–2026 Интернет-агентство R52.RU</span></div>
-    <figure class="media wordmark"><span>Логотип R52.RU со звёздочкой</span></figure>
-  </footer>
+    </div>
+    <dl class="facts three" id="about">
+    <div><dt>3 000+</dt><dd>реализованных проектов</dd></div>
+    <div><dt>1 000+</dt><dd>проектов на поддержке</dd></div>
+    <div><dt>2 000+</dt><dd>рекламных кампаний</dd></div>
+    </dl>
+  </section>
+
+  <section class="approach">
+    <div>
+    <h2>Решаем сложные задачи на стыке разработки и маркетинга</h2>
+    <p>Покупатель позвонил сегодня, а договор подписал через месяц. Как узнать, какое объявление привело его к вам?</p>
+    <p>Связываем рекламу, телефонию и CRM. В одном отчёте вы видите, сколько потратили на каждый канал и сколько денег принесли сделки.</p>
+    </div>
+    <figure class="media star"><span>Фирменная звёздочка<small>751 × 719</small></span></figure>
+  </section>
+
+  <section id="services"><div class="heading"><h2>Услуги</h2></div><article class="service"><div><h3><a href="#/services/development" class="arrow">Разработка <span aria-hidden="true">→</span></a></h3><p>Создаём сайты, приложения и корпоративные сервисы. Например, связываем интернет-магазин со складом, чтобы покупатель видел, что есть в наличии.</p><div class="tags"><a href="#/services/development/sites">Сайты</a><a href="#/services/development/shops">Разработка интернет-магазинов</a><a href="#/services/development/web-apps">Веб-приложения</a><a href="#/services/development/mobile">Мобильные приложения</a><a href="#/services/development/hosting">Хостинг и домены</a><a href="#/services/development/servers">Администрирование серверов</a></div></div><a href="#/services/development" class="servmark"><figure class="media "><span>Знак «Разработка»</span></figure></a></article><article class="service"><div><h3><a href="#/services/marketing" class="arrow">Маркетинг <span aria-hidden="true">→</span></a></h3><p>Привлекаем клиентов из поиска, рекламы и соцсетей. Смотрим, какие обращения доходят до сделки, и перераспределяем бюджет.</p><div class="tags"><a href="#/services/marketing/seo">SEO</a><a href="#/services/marketing/context">Контекстная реклама</a><a href="#/services/marketing/target">Таргетированная реклама</a><a href="#/services/marketing/smm">SMM</a><a href="#/services/marketing/analytics">Аналитика</a></div></div><a href="#/services/marketing" class="servmark"><figure class="media "><span>Знак «Маркетинг»</span></figure></a></article><article class="service"><div><h3><a href="#/services/digital" class="arrow">Цифровая трансформация <span aria-hidden="true">→</span></a></h3><p>Связываем сайт, телефонию, CRM и 1С. Система назначает ответственного, напоминает о звонке и показывает, на каком этапе остановилась сделка.</p><div class="tags"><a href="#/services/digital/crm">Внедрение CRM</a><a href="#/services/digital/1c">Интеграции с 1С</a><a href="#/services/digital/automation">Автоматизация</a><a href="#/services/digital/portals">Корпоративные порталы</a></div></div><a href="#/services/digital" class="servmark"><figure class="media "><span>Знак «Цифровая трансформация»</span></figure></a></article><article class="service"><div><h3><a href="#/services/design" class="arrow">Дизайн и брендинг <span aria-hidden="true">→</span></a></h3><p>Разрабатываем фирменный стиль и переносим его в интерфейсы, рекламу и упаковку. На прототипе проверяем, как человек выбирает товар или оформляет заказ.</p><div class="tags"><a href="#/services/design/ux">UX-аудит</a><a href="#/services/design/prototypes">Прототипирование</a><a href="#/services/design/ui">Дизайн интерфейсов</a><a href="#/services/design/systems">Дизайн-системы</a><a href="#/services/design/logo">Логотип</a><a href="#/services/design/identity">Фирменный стиль</a><a href="#/services/design/brandbook">Брендбук</a><a href="#/services/design/packaging">Упаковка</a></div></div><a href="#/services/design" class="servmark"><figure class="media "><span>Знак «Дизайн и брендинг»</span></figure></a></article><article class="service"><div><h3><a href="#/services/ai" class="arrow">Внедрение ИИ <span aria-hidden="true">→</span></a></h3><p>Выбираем задачу, на которую у команды уходит много времени. Собираем базу знаний, учим сотрудников работать с ИИ и проверяем ответы на реальных примерах.</p><div class="tags"><a href="#/services/ai/knowledge-base">Создание базы знаний</a><a href="#/services/ai/training">Обучение</a><a href="#/services/ai/assistants">Ассистенты</a><a href="#/services/ai/chatbots">Чат-боты</a><a href="#/services/ai/products">Продукты на базе ИИ</a></div></div><a href="#/services/ai" class="servmark"><figure class="media "><span>Знак «Внедрение ИИ»</span></figure></a></article></section><section id="projects"><div class="heading"><h2>Проекты</h2><p>С 1999 года помогаем компаниям продавать и обслуживать клиентов в интернете.</p></div><div class="three work"><a class="item" href="#/projects/volgatrade"><figure class="media "><span>Внедорожные автодома<small>1 213 × 667</small></span></figure><h3>ВолгаТрейд <span aria-hidden="true">→</span></h3><p>Разработали сайт kung.ru для производителя внедорожных автодомов и спецавтомобилей.</p></a><a class="item" href="#/projects/autocard"><figure class="media "><span>Топливная карта на АЗС<small>1 213 × 667</small></span></figure><h3>Автокард <span aria-hidden="true">→</span></h3><p>Создали систему обработки платежей по топливным картам. Обновили сайт и запустили рекламу для владельцев автопарков.</p></a><a class="item" href="#/projects/medicine"><figure class="media "><span>Страница записи в клинику<small>1 213 × 667</small></span></figure><h3>Новая Медицина <span aria-hidden="true">→</span></h3><p>Разделили рекламу по услугам клиники и настроили учёт звонков и заявок. Теперь можно сравнить стоимость обращения по каждому направлению.</p></a></div><div class="center"><a href="#/projects" class="action">Все проекты</a></div></section><section id="trust"><div class="heading"><h2>Доверие</h2><p>Среди наших клиентов — промышленные предприятия, банки, торговые сети и государственные организации.</p></div><div class="panel" data-catalog="trust"><div class="filterrow"><span class="flabel">Услуга</span><div class="picks" role="group" aria-label="Услуга"><button data-field="service" data-key="" aria-pressed="true">Все услуги</button><button data-field="service" data-key="development" aria-pressed="false">Разработка</button><button data-field="service" data-key="marketing" aria-pressed="false">Маркетинг</button><button data-field="service" data-key="digital" aria-pressed="false">Цифровая трансформация</button><button data-field="service" data-key="design" aria-pressed="false">Дизайн и брендинг</button><button data-field="service" data-key="ai" aria-pressed="false">Внедрение ИИ</button></div></div><div class="filterrow"><span class="flabel">Отрасль</span><div class="picks" role="group" aria-label="Отрасль"><button data-field="industry" data-key="" aria-pressed="true">Все отрасли</button><button data-field="industry" data-key="industry" aria-pressed="false">Промышленность</button><button data-field="industry" data-key="medical" aria-pressed="false">Медицина</button><button data-field="industry" data-key="commerce" aria-pressed="false">Интернет-магазины</button><button data-field="industry" data-key="building" aria-pressed="false">Строительство</button><button data-field="industry" data-key="transport" aria-pressed="false">Транспорт и логистика</button><button data-field="industry" data-key="state" aria-pressed="false">Госкомпании</button><button data-field="industry" data-key="finance" aria-pressed="false">Банки и финансы</button><button data-field="industry" data-key="culture" aria-pressed="false">Культура и образование</button><button data-field="industry" data-key="hotel" aria-pressed="false">Гостиницы, кафе и рестораны</button><button data-field="industry" data-key="retail" aria-pressed="false">Розничная торговля</button></div></div><div class="count"><span role="status" aria-live="polite">Показано 10 из 21</span></div><div class="clients"><a href="#/projects/okbm" class="company-mark"><figure class="media "><span>ОКБМ Африкантов</span></figure></a><a href="#/projects/rusvinyl" class="company-mark"><figure class="media "><span>РусВинил</span></figure></a><a href="#/projects/nbd" class="company-mark"><figure class="media "><span>НБД-Банк</span></figure></a><a href="#/projects/autocard" class="company-mark"><figure class="media "><span>Автокард</span></figure></a><a href="#/projects/transmetall" class="company-mark"><figure class="media "><span>Трансметалл-НН</span></figure></a><a href="#/projects/sirius" class="company-mark"><figure class="media "><span>Федеральная территория «Сириус»</span></figure></a><a href="#/projects/implant52" class="company-mark"><figure class="media "><span>Имплант52</span></figure></a><a href="#/projects/preventa" class="company-mark"><figure class="media "><span>Preventa.market</span></figure></a><a href="#/projects/oka" class="company-mark"><figure class="media "><span>Гранд Отель «Ока»</span></figure></a><a href="#/projects/kumz" class="company-mark"><figure class="media "><span>КУМЗ</span></figure></a></div><div class="center"><a href="#/clients" class="action">Все клиенты</a></div></div></section><section id="ratings"><div class="heading"><h2>Рейтинги</h2><p>Как отраслевые рейтинги оценивают нашу работу в разработке и продвижении.</p></div><div class="ratings"><div class="sources" role="group" aria-label="Источник рейтинга"><button type="button" data-rank="0" aria-pressed="true">Рейтинг Рунета</button><button type="button" data-rank="1" aria-pressed="false">Ruward</button><button type="button" data-rank="2" aria-pressed="false">SEOnews</button></div><figure class="media "><span>Логотип «Рейтинг Рунета»</span></figure><div aria-live="polite"><h3>Рейтинг Рунета 2025</h3><dl class="places"><div><dt>1 место</dt><dd>Продвижение в соцсетях среди локальных агентств</dd></div><div><dt>2 место</dt><dd>Разработка и комплексное продвижение сайтов в ПФО</dd></div><div><dt>5 место</dt><dd>Создание и продвижение промосайтов в России</dd></div></dl></div></div><div class="honors three">
+    <p>Вошли в «Золотую сотню российского диджитала».</p>
+    <p>Состоим в Торгово-промышленной палате РФ.</p>
+    <p>Система менеджмента качества сертифицирована по стандарту ISO 9001:2015.</p>
+    </div><div class="center"><a href="#/awards" class="action">Все награды и достижения</a></div></section><section id="live"><div class="heading"><h2>LIVE</h2></div><div class="live"><a class="item" href="#/blog/breakfast"><figure class="media "><span>Фото с бизнес-завтрака<small>536 × 409</small></span></figure><h3>Бизнес-завтрак «Серебряного дождя» <span aria-hidden="true">→</span></h3><p>Эксперты R52.RU рассказали, какие задачи бизнеса уже можно поручить нейросетям.</p></a><a class="item" href="#/blog/rbc"><figure class="media "><span>Кадр из студии РБК<small>536 × 409</small></span></figure><h3>Интервью для РБК ТВ <span aria-hidden="true">→</span></h3><p>Управляющий директор R52.RU рассказал о продажах и работе бизнеса в соцсетях.</p></a><a class="item" href="#/blog/forum"><figure class="media "><span>Артём Климин на сцене<small>536 × 409</small></span></figure><h3>Рекламный форум в Нижнем Новгороде <span aria-hidden="true">→</span></h3><p>Артём Климин объяснил, как искусственный интеллект меняет продвижение компаний.</p></a><a class="item" href="#/blog/terra"><figure class="media "><span>Фото с открытия потока<small>536 × 409</small></span></figure><h3>Новый поток бизнес-клуба «ТЕРРА» <span aria-hidden="true">→</span></h3><p>Стали партнёрами клуба, который объединяет предпринимателей и экспертов региона.</p></a></div><div class="center"><a href="#/blog" class="action">Все статьи</a></div></section><section id="contact" class="contact"><h2>Решаем задачи со звёздочкой</h2><form class="fields" action="" method="dialog" autocomplete="off">
+ <input aria-label="Имя" name="name" class="field" placeholder="Имя" required maxlength="90" pattern=".*\S.*">
+ <input aria-label="Почта" type="email" name="email" class="field" required placeholder="Почта" maxlength="160">
+ <textarea class="field message" aria-label="Ваша задача" name="task" placeholder="Ваша задача" required maxlength="4000"></textarea>
+ <div class="consent"><div class="check"><input aria-label="Согласие на обработку персональных данных" id="consent-page" name="agree" type="checkbox" required><div><label for="consent-page">Согласен на </label><a href="#/agreement">обработку персональных данных</a> в соответствии с <a href="#/privacy">политикой конфиденциальности</a></div></div><button class="action" type="submit">Отправить</button></div>
+ <div class="notice" role="status" hidden></div></form></section></main>
+<footer id="contacts"><div class="bottom"><address><strong><a href="mailto:r52@r52.ru">r52@r52.ru</a><br><a href="tel:+78005339420">+7 (800) 533-94-20</a></strong>603002, г. Нижний Новгород,<br>ул. Ивана Романова, дом 2, офис 401</address><nav aria-label="Разделы в подвале"><a href="#/services">Услуги</a><a href="#/projects">Проекты</a><a href="#/about">О компании</a><a href="#/blog">Блог</a><a href="#/contacts">Контакты</a></nav><nav aria-label="Дополнительные разделы"><a href="#/clients">Клиенты</a><a href="#/reviews">Отзывы</a><a href="#/awards">Награды</a><a href="#/industries">Отрасли</a><a href="#/regions">География проектов</a></nav></div>
+ <div class="legal"><a href="#/legal">Юридическая информация</a><a href="#/privacy">Политика конфиденциальности</a><a href="#/sitemap">Карта сайта</a><span>© 1999–2026 Интернет-агентство R52.RU</span></div>
+ <a href="#/" class="marklink"><figure class="media wordmark"><span>Логотип R52.RU со звёздочкой</span></figure></a></footer>
 </div>
+<dialog id="discuss" aria-labelledby="discussion-heading">
+ <div class="dlghead"><h2 id="discussion-heading">Обсудить проект</h2><button aria-label="Закрыть" type="button" data-close>×</button></div>
+ <form class="fields" action="" method="dialog" autocomplete="off">
+ <input aria-label="Имя" name="name" class="field" placeholder="Имя" required maxlength="90" pattern=".*\S.*">
+ <input aria-label="Почта" type="email" name="email" class="field" required placeholder="Почта" maxlength="160">
+ <textarea class="field message" aria-label="Ваша задача" name="task" placeholder="Ваша задача" required maxlength="4000"></textarea>
+ <div class="consent"><div class="check"><input aria-label="Согласие на обработку персональных данных" id="consent-dialog" name="agree" type="checkbox" required><div><label for="consent-dialog">Согласен на </label><a href="#/agreement">обработку персональных данных</a> в соответствии с <a href="#/privacy">политикой конфиденциальности</a></div></div><button class="action" type="submit">Отправить</button></div>
+ <div class="notice" role="status" hidden></div></form>
+</dialog>
+<script>
+'use strict';
+(()=>{
+const firstScreen="\n  <section>\n    <div class=\"hero\">\n    <figure class=\"media star\"><span>Звёздочка и логотип R52.RU<small>751 × 719</small></span></figure>\n    <div>\n      <p>Решаем задачи со звёздочкой</p>\n      <h1>Интернет-агентство полного цикла</h1>\n      <p class=\"intro\">В R52.RU дизайнеры, разработчики и маркетологи работают вместе. Запускаем сайты и сервисы, привлекаем клиентов и показываем, какая реклама приносит продажи.</p>\n      <a class=\"action\" href=\"#/projects\">Смотреть проекты</a>\n    </div>\n    </div>\n    <dl class=\"facts three\" id=\"about\">\n    <div><dt>3 000+</dt><dd>реализованных проектов</dd></div>\n    <div><dt>1 000+</dt><dd>проектов на поддержке</dd></div>\n    <div><dt>2 000+</dt><dd>рекламных кампаний</dd></div>\n    </dl>\n  </section>\n\n  <section class=\"approach\">\n    <div>\n    <h2>Решаем сложные задачи на стыке разработки и маркетинга</h2>\n    <p>Покупатель позвонил сегодня, а договор подписал через месяц. Как узнать, какое объявление привело его к вам?</p>\n    <p>Связываем рекламу, телефонию и CRM. В одном отчёте вы видите, сколько потратили на каждый канал и сколько денег принесли сделки.</p>\n    </div>\n    <figure class=\"media star\"><span>Фирменная звёздочка<small>751 × 719</small></span></figure>\n  </section>\n\n  ";
+const honors="<div class=\"honors three\">\n    <p>Вошли в «Золотую сотню российского диджитала».</p>\n    <p>Состоим в Торгово-промышленной палате РФ.</p>\n    <p>Система менеджмента качества сертифицирована по стандарту ISO 9001:2015.</p>\n    </div>";
+const facts="<dl class=\"facts three\">\n    <div><dt>3 000+</dt><dd>реализованных проектов</dd></div>\n    <div><dt>1 000+</dt><dd>проектов на поддержке</dd></div>\n    <div><dt>2 000+</dt><dd>рекламных кампаний</dd></div>\n    </dl>";
+const dirs=[
+ {id:'development',name:'Разработка',lead:'Создаём сайты, приложения и корпоративные сервисы. Например, связываем интернет-магазин со складом, чтобы покупатель видел, что есть в наличии.',ask:'Что посетитель должен сделать сам?',body:'Заказчик завода ищет сплав по марке, а дилер хочет повторить прошлый заказ по своим ценам. Начинаем с таких сценариев. По ним определяем, какие экраны понадобятся и откуда брать данные.',action:'Обсудить разработку',process:['Рисуем путь пользователя','Собираем и проверяем прототип','Пишем код и тестируем на реальных задачах'],caseId:'kumz',
+ list:[
+ ['sites','Сайты','Покупателю нужно понять, подходит ли ему ваша продукция и как получить расчёт.','Изучаем вопросы, которые чаще всего слышат менеджеры. По ним собираем структуру, каталог и формы.','Сайт с понятным маршрутом от поиска товара до заявки. Заявки передаются в систему, где с ними работает отдел продаж.','volgatrade'],
+ ['shops','Разработка интернет-магазинов','Цена и наличие в карточке должны совпадать с тем, что видит менеджер на складе.','Проектируем каталог, фильтры, корзину и оформление заказа. Проверяем обмен данными с учётной системой.','Покупатель выбирает доступный товар и способ доставки. Заказ со всеми позициями поступает менеджеру.','blagov'],
+ ['web-apps','Веб-приложения','Для повторного заказа клиенту каждый раз приходится писать менеджеру.','Определяем права пользователей и проектируем личный кабинет. Связываем историю заказов с учётной системой.','В браузере можно сверить заказ, скачать документы и повторить покупку.','acosta'],
+ ['mobile','Мобильные приложения','Полевым сотрудникам нужно отчитаться о визите, пока они ещё в торговой точке.','Проверяем сценарий на телефоне. Проектируем сбор данных, работу с камерой и передачу отчёта в офис.','Сотрудник выполняет задачу с телефона, а руководитель видит результат в общей системе.','acosta'],
+ ['hosting','Хостинг и домены','При смене подрядчика нужно сохранить адрес сайта и доступ к нему.','Проверяем владельца домена, сроки продления и нагрузку. Подбираем площадку и готовим перенос.','У компании есть список доступов, календарь продлений и понятный порядок восстановления сайта.'],
+ ['servers','Администрирование серверов','Сайт должен выдержать рост нагрузки в день старта рекламы.','Проверяем конфигурацию, настраиваем мониторинг и резервное копирование. Тестируем восстановление из копии.','Об ответственных и порядке действий при сбое договариваемся заранее. Команда получает уведомления об отклонениях.']
+ ]},
+ {id:'marketing',name:'Маркетинг',lead:'Привлекаем клиентов из поиска, рекламы и соцсетей. Смотрим, какие обращения доходят до сделки, и перераспределяем бюджет.',ask:'Какие каналы приводят покупателей?',body:'Разбираем, как клиент выбирает поставщика. Один сразу оставит заявку, другой вернётся после сравнения цен. Сопоставляем источники обращений со сделками и решаем, куда направить следующий рекламный бюджет.',action:'Обсудить продвижение',process:['Оцениваем спрос по направлениям','Запускаем рекламу и проверяем заявки','Сверяем результаты с продажами'],caseId:'medicine',
+ list:[
+ ['seo','SEO','Покупатели ищут конкретную модель или услугу, а в выдаче видят только главную страницу.','Группируем запросы по задачам, проверяем индексацию и дорабатываем страницы под каждую группу.','У каждого направления есть своя точка входа. В отчёте видно, какие страницы привели посетителей и обращения.','rusvinyl'],
+ ['context','Контекстная реклама','Разные услуги дают разную прибыль, но в отчёте отражена одна средняя цена обращения.','Разделяем кампании, подбираем поисковые запросы и исключаем нерелевантные. Подключаем учёт звонков.','По каждой услуге видно, сколько потратили, сколько получили обращений и какие из них дошли до продаж.','medicine'],
+ ['target','Таргетированная реклама','Нужно проверить, кто откликается на предложение и с каким сообщением выходить к аудитории.','Подбираем сегменты, готовим объявления и сравниваем отклик по каждому варианту.','Для следующего запуска остаются объявления и аудитории, которые приносят подходящие обращения.','implant52'],
+ ['smm','SMM','У покупателей есть вопросы до первого звонка. На них можно ответить в социальных сетях.','Собираем вопросы из диалогов отдела продаж, планируем публикации и настраиваем передачу обращений менеджерам.','Контент помогает разобраться в продукте, а команда видит, из каких публикаций приходят запросы.','implant52'],
+ ['analytics','Аналитика','Покупатель может позвонить из рекламы, а оплатить заказ спустя несколько недель.','Связываем визиты и звонки с карточками в CRM. Согласуем правила учёта повторных обращений и оплат.','В одном отчёте можно пройти от расхода на канал к конкретной сделке и проверить сумму по первичным данным.','medicine']
+ ]},
+ {id:'digital',name:'Цифровая трансформация',lead:'Связываем сайт, телефонию, CRM и 1С. Система назначает ответственного, напоминает о звонке и показывает, на каком этапе остановилась сделка.',ask:'Где команда теряет время и заявки?',body:'Берём один заказ и проходим весь путь вместе с сотрудниками. Находим места, где данные переписывают вручную или передают в чате. Определяем, какие действия можно поручить системе.',action:'Обсудить автоматизацию',process:['Разбираем текущий процесс','Настраиваем и связываем системы','Обучаем сотрудников на их задачах'],caseId:'preventa',
+ list:[
+ ['crm','Внедрение CRM','Заявки из почты, форм и мессенджеров попадают к разным людям. Руководителю сложно проверить, все ли получили ответ.','Согласуем этапы сделки, подключаем каналы и назначаем ответственных. Проверяем на типовых обращениях.','В каждой карточке видны история общения, ответственный и срок следующего действия.','preventa'],
+ ['1c','Интеграции с 1С','Продажи и склад работают в разных программах, поэтому менеджеры перепроверяют остатки вручную.','Согласуем, где хранятся цены, резерв и статусы. Настраиваем обмен и разбираем ошибки на тестовых заказах.','Данные о заказе передаются между системами. При сбое понятно, что нужно повторно отправить.'],
+ ['automation','Автоматизация','Срок согласования документа зависит от того, когда коллега заметит сообщение.','Описываем участников, условия и исключения. Настраиваем задачи, уведомления и передачу результата следующему участнику.','По каждому документу видны этап, исполнитель и срок. Сотрудник получает напоминание до просрочки.','acosta'],
+ ['portals','Корпоративные порталы','У сотрудников разных отделов свои таблицы, заявки и формы отчётности.','Собираем рабочие сценарии по ролям. Настраиваем доступ к документам и связь с внутренними системами.','Сотрудник видит свои задания и загружает результат, а руководитель проверяет работу всего отдела.','acosta']
+ ]},
+ {id:'design',name:'Дизайн и брендинг',lead:'Разрабатываем фирменный стиль и переносим его в интерфейсы, рекламу и упаковку. На прототипе проверяем, как человек выбирает товар или оформляет заказ.',ask:'Как покупатель узнаёт компанию и выбирает продукт?',body:'Рассматриваем весь путь от первого объявления до личного кабинета. Определяем, что должно оставаться узнаваемым и какие детали мешают человеку выполнить задачу.',action:'Обсудить дизайн и брендинг',process:['Разбираем аудиторию и точки контакта','Проверяем идею на реальных носителях','Передаём макеты и правила команде'],caseId:'oka',
+ list:[
+ ['ux','UX-аудит','Пользователи открывают страницу товара, но редко переходят к заказу.','Сравниваем поведение на разных устройствах, изучаем путь до формы и повторяем типовые сценарии.','Команда получает список препятствий с примерами экранов, приоритетами и способом проверить каждое изменение.','kumz'],
+ ['prototypes','Прототипирование','До начала разработки важно договориться, как будет работать будущий сервис.','Собираем структуру и тексты, связываем экраны, проверяем ключевые действия с будущими пользователями.','Кликабельная схема показывает, как человек проходит от входа на сайт до завершения задачи.','sirius'],
+ ['ui','Дизайн интерфейсов','Пользователю нужно видеть главное действие и понимать, что происходит после нажатия.','Прорабатываем навигацию, формы и состояния ошибок. Проверяем экраны на телефоне и компьютере.','Разработчики получают макеты со сценариями, состояниями элементов и правилами адаптации.','sirius'],
+ ['systems','Дизайн-системы','Разные команды заново рисуют одинаковые формы и кнопки.','Собираем повторяющиеся компоненты, описываем их состояния и проверяем на нескольких разделах.','Единая библиотека компонентов и правила, по которым команда собирает новые экраны.'],
+ ['logo','Логотип','Знак компании должен работать и на визитке, и в маленькой иконке приложения.','Изучаем окружение бренда, проверяем варианты на реальных носителях, подбираем основные и сокращённые версии.','Набор файлов для экранов и печати с правилами размещения логотипа.','autocard'],
+ ['identity','Фирменный стиль','Сайт, презентация и вывеска одной компании выглядят по-разному.','Подбираем шрифты, цвета и графические приёмы. Показываем, как они сочетаются на разных носителях.','У команды есть визуальные правила и готовые примеры оформления повседневных материалов.','oka'],
+ ['brandbook','Брендбук','Когда с брендом работают несколько подрядчиков, одинаковые решения приходится согласовывать повторно.','Собираем требования к знаку, типографике, фотографиям и макетам. Добавляем примеры применения и типовые ошибки.','Сотрудники и подрядчики могут проверить новый материал по единому руководству.'],
+ ['packaging','Упаковка','В линейке много похожих товаров. Покупатель должен различать их на полке и в каталоге.','Определяем порядок информации и отличия вариантов. Проверяем композицию в масштабе упаковки и на фото товара.','Макеты линейки, которые можно адаптировать к новым размерам и разновидностям продукта.']
+ ]},
+ {id:'ai',name:'Внедрение ИИ',lead:'Выбираем задачу, на которую у команды уходит много времени. Собираем базу знаний, учим сотрудников работать с ИИ и проверяем ответы на реальных примерах.',ask:'Что можно поручить ИИ уже сейчас?',body:'Например, менеджер получает техническое задание и ищет похожую смету. Ассистент находит нужные позиции, собирает черновик и отмечает, каких данных не хватает. Специалист проверяет объёмы и цены перед отправкой.',action:'Обсудить внедрение ИИ',process:['Выбираем задачу и способ измерить результат','Проверяем решение на прошлых примерах','Обучаем команду и запускаем в работу'],caseId:'estimate',
+ list:[
+ ['knowledge-base','Создание базы знаний','Новый менеджер ищет правила доставки в переписке, а коллеги отвечают по разным версиям регламента.','Собираем документы, убираем дубли и отмечаем действующие версии. Разделяем доступ по ролям и назначаем ответственных за обновление.','Сотрудник задаёт вопрос и получает ответ со ссылкой на конкретный пункт документа. Если данных нет, система передаёт вопрос эксперту.',null,'Как вернуть заказ без чека?','Ассистент показывает нужный раздел действующих правил магазина и дату их обновления. Если случай в правилах не описан, он просит подключить старшего смены.'],
+ ['training','Обучение','Команда пробует нейросети, но у каждого свой подход к запросам и проверке результата.','Берём задачи нескольких отделов. На занятии сотрудники готовят запросы, сверяют ответы с источниками и определяют, какие данные нельзя передавать сервису.','Команда уходит с рабочими сценариями, шаблонами запросов и правилами проверки. На повторной встрече разбираем первые результаты.',null,'Как подготовить отдел продаж?','На одной заявке сотрудники собирают вопросы для уточнения, готовят черновик предложения и по чек-листу сверяют его с прайсом.'],
+ ['assistants','Ассистенты','Специалист снова и снова сводит документы, проверяет цифры и готовит однотипные отчёты.','Настраиваем доступ к нужным источникам и формат результата. Проверяем, в каких случаях ассистент должен остановиться и задать вопрос.','Ассистент готовит черновик с источниками и списком спорных мест. Окончательное решение принимает сотрудник.','clinic-report','Что изменилось в отчёте за неделю?','Ассистент находит наибольшие отклонения, показывает исходные строки и помечает показатели, по которым изменились правила расчёта.'],
+ ['chatbots','Чат-боты','Операторы отвечают на одни и те же вопросы о доставке, записи и статусах заказов.','Связываем чат с базой знаний и CRM. Проектируем уточняющие вопросы, доступ к данным и передачу диалога человеку.','Клиент получает ответ или переходит к специалисту. Сотрудник видит историю разговора, поэтому клиенту не приходится всё повторять.',null,'Можно изменить время доставки?','Бот уточняет номер заказа, проверяет доступные варианты и передаёт оператору запрос, если перенос требует согласования.'],
+ ['products','Продукты на базе ИИ','Нужен собственный инструмент, который принимает документы, выполняет часть работы и встраивается в привычный процесс.','Собираем первую версию на одном сценарии. Настраиваем интерфейс, интеграции и проверку результата. Сравниваем время и количество исправлений с ручной работой.','Сотрудник загружает исходные данные, проверяет предложенный результат и передаёт его дальше по согласованному маршруту.','estimate','Как собрать расчёт по ТЗ?','Сервис выделяет объёмы и материалы, подбирает позиции из прошлых смет и отмечает недостающие ставки. Сметчик проверяет расчёт перед согласованием.']
+ ]}
+];
+const dirBy=id=>dirs.find(d=>d.id===id);
+const sectors={
+  industry:'Промышленность',medical:'Медицина',commerce:'Интернет-магазины',building:'Строительство',transport:'Транспорт и логистика',state:'Госкомпании',finance:'Банки и финансы',culture:'Культура и образование',hotel:'Гостиницы, кафе и рестораны',retail:'Розничная торговля'
+};
+const sectorBy=id=>sectors[id];
+const typeBy=id=>dirBy(id).name;
+const servPath=d=>'/services/'+d.id;
+
+const projects=[
+ ['volgatrade','ВолгаТрейд','industry','development','Сайт производителя внедорожных автодомов','Внедорожные автодома','Разработали сайт kung.ru для производителя внедорожных автодомов и спецавтомобилей.','Как показать заказчику технику до визита на производство и дать возможность обратиться напрямую к изготовителю?','Собрали сайт на 1С-Битрикс. На одной площадке компания представляет два направления производства — автодома и специальные автомобили.','У производителя появился собственный сайт, на который можно направить покупателя при первом обращении.','Страница модели на kung.ru','sites'],
+ ['autocard','Автокард','transport','digital development marketing design','От выбора топливной карты до оплаты на АЗС','Топливная карта на АЗС','Создали систему обработки платежей по топливным картам. Обновили сайт и запустили рекламу для владельцев автопарков.','У владельца автопарка и водителя разные задачи. Первый выбирает условия для компании. Второй хочет заправиться в дороге и оплатить топливо картой.','Для операций на АЗС разработали программу «Автокард-процессинг». Для привлечения клиентов обновили логотип и сайт, подключили SEO и рекламу в Яндекс Директе.','У «Автокарда» одна команда отвечает за программу обработки операций, сайт и продвижение.','Интерфейс обработки операций','automation sites context logo'],
+ ['medicine','Новая Медицина','medical','marketing development','Какие объявления приводят обращения в клинику','Страница записи в клинику','Разделили рекламу по услугам клиники и настроили учёт звонков и заявок. Теперь можно сравнить стоимость обращения по каждому направлению.','Вызов врача на дом и запись на анализы начинаются с разных запросов. Общая статистика по сети не показывает, какая услуга привлекла человека.','Подготовили сайт на 1С-Битрикс, разделили кампании по услугам и настроили учёт звонков и форм. Передали события в Яндекс Директ.','Клиника может сравнивать стоимость обращения по направлениям. Чтобы оценить стоимость состоявшегося приёма, данные нужно сопоставить с записью к врачу.','Обращения по услугам и источникам','context analytics sites seo'],
+ ['estimate','Строительная компания','building','ai','Черновик сметы по техническому заданию','Смета и исходное ТЗ','ИИ помогает перенести данные из технического задания в смету и показывает, что нужно уточнить у заказчика.','Менеджер собирал расчёт, передавал руководителю и возвращался к правкам. На согласование и подготовку уходило от трёх до четырёх дней.','Взяли за образец проверенные сметы компании. По новому заданию ИИ подбирает состав работ и отмечает позиции без расценок. Сметчик проверяет объёмы, единицы измерения и ставки.','В этом процессе подготовка расчёта стала занимать меньше часа. Цены и спорные позиции перед отправкой по-прежнему проверяет специалист.','Позиции сметы с вопросами к сметчику','products assistants'],
+ ['kumz','КУМЗ','industry','development design','Как выбрать изделие из 70 тысяч наименований','Производство и каталог КУМЗ','Для Каменск-Уральского металлургического завода сделали два входа в каталог — по отрасли и по типу продукции.','Закупщик знает область применения, а инженер может сразу назвать тип изделия. В старом каталоге обоим было трудно найти нужный раздел.','Изучили посещаемость разделов и каталоги промышленных компаний. Вынесли выбор продукции на первый экран, продумали два пути поиска и адаптировали интерфейс для телефона.','Один покупатель начинает с отрасли, например с авиации, другой сразу открывает нужный тип проката. Оба пути ведут к разделу каталога.','Два варианта входа в каталог','sites ux ui'],
+ ['oka','Гранд Отель «Ока»','hotel','design','Фирменный стиль гостиничного комплекса','Фирменный стиль отеля','Разработали фирменный стиль для гостиничного комплекса в Нижнем Новгороде.','Гость видит отель в разных ситуациях — при выборе номера, во время заезда и на территории комплекса. Во всех точках контакта ему нужно узнавать один бренд.','Подготовили единую визуальную основу для оформления материалов отеля.','У команды отеля появился фирменный стиль, на который можно опираться при подготовке новых материалов.','Применение фирменного стиля','identity'],
+ ['sirius','Федеральная территория «Сириус»','state','design development','От прототипа до сайта федеральной территории','Экраны сайта «Сириус»','Спроектировали сайт, разработали дизайн интерфейсов и реализовали страницы на 1С-Битрикс.','До разработки нужно было согласовать структуру и показать команде, как будут связаны разделы сайта.','Сначала подготовили прототипы, затем проработали интерфейс и перенесли решения из макетов в систему управления сайтом.','Команда «Сириуса» получила сайт на 1С-Битрикс с согласованной структурой и оформлением разделов.','Прототип и итоговый интерфейс','prototypes ui sites'],
+ ['acosta','Acosta','retail','digital development','Приложение для сотрудников в магазинах','Приложение ACOSTA MERCH','Связали работу мерчандайзеров в торговых точках с контролем задач из офиса.','Мерчандайзеры посещают магазины в течение дня. Руководителю нужно понимать, как сотрудники выполняют работу в разных точках.','Для выездной команды разработали мобильное приложение ACOSTA MERCH. Для руководителей создали корпоративную систему контроля полевых сотрудников.','После запуска перешли к поддержке и развитию системы. За мобильную и офисную части отвечает одна команда.','Мобильное приложение и система для офиса','portals mobile'],
+ ['rusvinyl','РусВинил','industry','marketing','Поисковое продвижение сайта производителя','Страницы предприятия','Продвигали в поиске сайт производителя поливинилхлорида.','Партнёрам и потенциальным заказчикам предприятия нужно находить официальный ресурс производителя через поиск.','Работали с поисковыми запросами и анализировали переходы на сайт с помощью Яндекс Метрики.','Сопровождали поисковое продвижение корпоративного сайта с 2013 по 2023 год.','Поисковые запросы и страницы входа','seo'],
+ ['preventa','Preventa.market','commerce','digital development','Битрикс24 и управление Telegram-ботом','Интерфейс работы с ботом','Внедрили CRM и разработали инструмент для управления Telegram-ботом интернет-магазина.','Команде магазина нужно было вести работу с покупателями и управлять ботом в Telegram.','Внедрили Битрикс24. Для управления ботом разработали отдельный сервис на Django.','У команды есть CRM и инструмент управления ботом. После внедрения продолжили поддержку CRM.','Рабочее место менеджера','crm web-apps'],
+ ['clinic-report','Медицинский центр','medical','ai','Что изменилось в клинике за неделю','Сравнение двух недель','С помощью ИИ собрали управленческий отчёт и выяснили, какие услуги сильнее всего повлияли на итог недели.','Руководитель видел рост общей суммы оказанных услуг. Было важно понять, как на него повлияли структура приёмов и скидки.','Сопоставили две недели по услугам, приёмам и скидкам. Разобрались, почему два источника по-разному считали приёмы. С помощью ИИ собрали отчёт и проверили расчёты.','Выделили три позиции, которые дали почти половину прироста суммы оказанных услуг. Руководитель может перейти от общей цифры к конкретным услугам.','Вклад разных услуг в изменение показателя','assistants'],
+ ['nbd','НБД-Банк','finance','development','Сайт для НБД-Банка','Страницы банка','Разработали сайт банка на платформе 1С-Битрикс.','Банку нужен собственный ресурс для размещения информации о продуктах и условиях обслуживания.','Разработали веб-сайт и подключили систему управления контентом 1С-Битрикс.','Команда банка получила площадку, где можно централизованно публиковать информацию для клиентов.','Внутренняя страница сайта банка','sites'],
+ ['okbm','ОКБМ Африкантов','industry','development','Корпоративный сайт предприятия','Главная страница ОКБМ','Создали корпоративный сайт для АО «ОКБМ Африкантов».','Предприятию нужна собственная площадка для материалов о направлениях работы и деятельности организации.','Разработали корпоративный сайт для публикации материалов предприятия.','У организации есть единая точка входа для партнёров и посетителей, ищущих сведения о предприятии.','Раздел о предприятии','sites'],
+ ['transmetall','Трансметалл-НН','industry','marketing','Поиск и реклама для продавца металлопроката','Ассортимент металлопроката','Продвигали сайт tm-nn.ru и вели контекстную рекламу торгового дома.','Закупщики приходят за конкретными типами металлопроката. Нужно привлекать аудиторию, которая уже выбирает поставщика.','Работали с поисковым продвижением сайта и запустили контекстную рекламу в Яндекс Директе.','Торговый дом использует два канала привлечения заказчиков — поиск и контекстную рекламу.','Страница товара и объявление','seo context'],
+ ['blagov','ТД «Благов»','commerce','development marketing','Интернет-магазин строительных материалов','Каталог напольных покрытий','Создали интернет-магазин, развивали каталог и привлекали покупателей из поиска и рекламы.','Покупателю важно изучить варианты покрытий ещё до обращения в магазин. Продавцу нужно поддерживать каталог и привлекать заинтересованную аудиторию.','Разработали магазин на 1С-Битрикс, модернизировали сайт, подключили SEO и контекстную рекламу.','Развитие интернет-магазина и привлечение посетителей объединили в одном проекте.','Карточка товара в магазине','shops seo context'],
+ ['implant52','Имплант52','medical','development marketing design','Сайт и продвижение стоматологии','Сайт стоматологии','Обновили сайт, подготовили посадочную страницу и рекламные баннеры для клиники.','Клиника продвигает разные направления лечения. Для каждого важно связать предложение в рекламе с содержанием страницы, на которую попадает пациент.','Модернизировали сайт, разработали посадочную страницу, вели SEO, соцсети, контекстную и таргетированную рекламу.','Сайт, объявления и материалы для социальных сетей готовила одна команда.','Объявление и посадочная страница','sites target smm context'],
+ ['innomed','Инномед','medical','marketing digital design','Продвижение клиники и внедрение CRM','Баннеры клиники','Подготовили рекламные материалы, работали с продвижением сайта и внедряли CRM.','Нужно было привлечь пациентов и организовать работу с поступающими обращениями.','Подготовили рекламные баннеры, вели контекстную рекламу и SEO. Для работы с клиентами внедрили Битрикс24.','В одном проекте объединили подготовку объявлений, продвижение и работу с обращениями в CRM.','Рекламные материалы и карточка обращения','context seo crm'],
+ ['global','Глобал Клиник','medical','marketing development','Поиск, реклама и сопровождение сайта','Сайт «Глобал Клиник»','Поддерживали сайт и привлекали пациентов из поиска и Яндекс Директа.','Медцентру нужно одновременно обновлять информацию на сайте и вести несколько каналов привлечения.','Взяли на себя техническую поддержку сайта на 1С-Битрикс, поисковое продвижение и контекстную рекламу.','В отзыве клиника отметила соблюдение сроков при работе с сайтом и рекламой.','Страницы медицинских услуг','seo context'],
+ ['theatre','Театр «Вера»','culture','development','Обновление сайта детского театра','Страницы театра','Модернизировали сайт нижегородского детского театра «Вера».','Театру нужно было обновить существующий ресурс в привычной для команды системе управления.','Подготовили макеты в Figma и выполнили доработки на 1С-Битрикс.','У театра обновлённый сайт с привычной средой для публикации материалов.','Афиша и страница спектакля','sites'],
+ ['harbor','Harbor Club Hotel','hotel','development','Сайт отеля в Санкт-Петербурге','Страницы отеля','Разработали сайт Harbor Club Hotel на 1С-Битрикс.','Гостю нужна информация об отеле до поездки. Важно, чтобы у гостиницы была своя площадка для общения с будущими постояльцами.','Собрали сайт гостиницы на 1С-Битрикс.','Отель получил собственный ресурс для размещения информации о проживании.','Страница номера','sites'],
+ ['object','Объектстрой','building','design','Логотип для застройщика','Знак компании «Объектстрой»','Разработали логотип для строительной компании из Нижнего Новгорода.','Застройщику нужен общий знак компании для материалов о разных объектах.','Разработали логотип, который компания может использовать в презентациях и на рекламных носителях.','У застройщика есть единый элемент фирменного стиля для представления компании.','Логотип на разных носителях','logo']
+].map(([id,name,sector,types,title,image,lead,task,solution,result,screen,items])=>({id,name,sector,types:types.split(' '),title,image,lead,task,solution,result,screen,items:items.split(' ')}));
+const projectBy=id=>projects.find(p=>p.id===id);
+const cities=[
+ ['nizhny-novgorod','Нижний Новгород','В Нижнем Новгороде находится наш офис. Здесь работаем с производством, торговлей, клиниками и гостиничным бизнесом.',['oka','preventa','implant52','theatre','object']],
+ ['saint-petersburg','Санкт-Петербург','Для гостиницы в Санкт-Петербурге разработали сайт, на котором будущий гость может познакомиться с отелем до поездки.',['harbor']],
+ ['sverdlovsk','Свердловская область','В Каменске-Уральском работали с металлургическим заводом. Перестроили каталог с учётом того, как продукцию выбирают инженеры и закупщики.',['kumz']]
+];
+const refs=[
+ ['global','Глобал Клиник','Все просьбы выполняются качественно и точно в срок.'],
+ ['innomed','Инномед','Отличная компетентная команда, всегда на связи.']
+];
+
+
+const topics=['Все материалы','События','Интервью','Практика'];
+const posts=[
+ ['breakfast',1,'Бизнес-завтрак «Серебряного дождя»','Фото с бизнес-завтрака','Эксперты R52.RU рассказали, какие задачи бизнеса уже можно поручить нейросетям.',
+ [['С какой задачи начать','В работе коммерческого отдела много повторяющихся действий. Менеджер переносит позиции из задания в смету, проверяет условия по прайсу и готовит письмо. Удобно начать с одного такого действия, результат которого уже умеет проверять сотрудник.'],['Как проверить результат','Возьмите выполненное задание и сохраните итоговый расчёт отдельно. Попросите ИИ подготовить свой вариант. Сравните их построчно, особенно единицы измерения, ставки и пропущенные позиции.'],['Когда переходить к работе с клиентами','Сначала измерьте, сколько времени занимает подготовка вместе с проверкой. Если специалист исправляет одни и те же ошибки, стоит обновить исходные материалы и повторить тест.']],'/services/ai/training','Обучение работе с ИИ'],
+ ['rbc',2,'Интервью для РБК ТВ','Кадр из студии РБК','Управляющий директор R52.RU рассказал о продажах и работе бизнеса в соцсетях.',
+ [['Где начинается продажа','Покупатель может увидеть публикацию, через неделю поискать компанию по названию и позвонить с сайта. Если смотреть только на последний переход, первое знакомство с брендом останется за кадром.'],['Что узнавать у покупателей','Разделите два вопроса. Где человек впервые узнал о компании? Что помогло ему решиться на обращение? Ответы пригодятся и отделу продаж, и редакции.'],['Как проверить роль публикаций','Зафиксируйте источники в CRM и сопоставьте их с заказами. Так проще найти материалы, которые помогают будущим клиентам выбрать услугу.']],'/services/marketing/smm','Продвижение в соцсетях'],
+ ['forum',1,'Рекламный форум в Нижнем Новгороде','Артём Климин на сцене','Артём Климин объяснил, как искусственный интеллект меняет продвижение компаний.',
+ [['Что происходит после первой заявки','Человек приходит из рекламы и заключает договор. Через несколько месяцев возвращается за другой услугой. Новую сделку ведёт другой менеджер, и в отчёте она может оказаться без источника.'],['В чём помогает ИИ','Из карточек сделок и комментариев можно собрать список возможных повторных заказов. Каждую связь проверяет сотрудник, прежде чем объединять записи.'],['Как читать итог','Такой отчёт помогает увидеть, какие клиенты возвращаются. Он уточняет вклад первой рекламы, а сумма старых договоров не становится дополнительной выручкой.']],'/services/marketing/analytics','Аналитика продаж'],
+ ['terra',1,'Новый поток бизнес-клуба «ТЕРРА»','Фото с открытия потока','Стали партнёрами клуба, который объединяет предпринимателей и экспертов региона.',
+ [['Что даёт предпринимателю разбор','Вместе с другими участниками проще разобрать конкретную рабочую ситуацию. Например, почему заявок становится больше, а загрузка отдела продаж не меняется.'],['Что подготовить к обсуждению','Выберите одно направление бизнеса. Соберите по нему расходы, обращения, встречи и продажи за одинаковый период. Заранее отметьте, на каком этапе возникают вопросы.'],['Как использовать рекомендации','Выберите одно изменение, договоритесь, кто его проверит и по какому показателю будете оценивать эффект. На следующей встрече можно обсудить результат.']],'/services/marketing','Задачи маркетинга'],
+ ['estimate',3,'Как проверить смету, которую подготовил ИИ','Сверка расчёта с заданием','Три проверки перед тем, как передать расчёт заказчику.',
+ [['Исходные данные','Выпишите из задания размеры, толщину слоёв и состав работ. Попросите ассистента показать, на какой фрагмент документа он опирался. Отсутствующие данные вынесите в вопросы заказчику.'],['Единицы измерения','Для склада 36 на 18 метров площадь пола составит 648 м². При толщине слоя 20 сантиметров потребуется 129,6 м³ материала без учёта запаса. Проверьте, где в смете кубометры, а где квадратные метры.'],['Стоимость','Сверьте расценки с действующим прайсом. Отдельно проверьте доставку и работу техники. Если ставки нет, оставьте позицию на согласование со сметчиком.']],'/projects/estimate','Кейс строительной компании'],
+ ['catalog',3,'Два входа в один промышленный каталог','Схема навигации по каталогу','Как помочь и инженеру, и закупщику найти нужный раздел.',
+ [['Спросите, с чего начинают поиск','Инженер называет марку и тип изделия. Закупщик может знать только отрасль и назначение. Если обоим показать длинный перечень типов проката, один из них будет вынужден разбираться в незнакомых терминах.'],['Проверьте оба сценария','Дайте одному человеку найти нужный вид продукции, другому — материалы для конкретной отрасли. Запишите, в каком месте каждый остановился и какие подсказки ему понадобились.'],['Упростите обновление','Оба пути могут вести в одну карточку изделия. Тогда при обновлении характеристик редактору достаточно изменить данные один раз.']],'/projects/kumz','Кейс КУМЗ']
+].map(([id,topic,title,image,lead,blocks,path,label])=>({id,topic,title,image,lead,blocks,path,label}));
+const rankings=[
+ {id:'runet',name:'Рейтинг Рунета',title:'Рейтинг Рунета 2025',rows:[['1 место','Продвижение в соцсетях среди локальных агентств'],['2 место','Разработка и комплексное продвижение сайтов в ПФО'],['5 место','Создание и продвижение промосайтов в России']]},
+ {id:'ruward',name:'Ruward',title:'Ruward',rows:[['2017','Вошли в «Золотую сотню российского диджитала».']],url:'https://ruward.ru/catalog/www-design-r52-ru/'},
+ {id:'seonews',name:'SEOnews',title:'SEOnews',rows:[['44 место','SEO глазами клиентов, 2026 год'],['55 место','Известность бренда SEO-компаний, 2025 год']],url:'https://www.seonews.ru/companies/r52-ru/'}
+];
+const moreClients=['Законодательное собрание Нижегородской области','Работа России','Павловская курочка','ОКО','Нижегородец','ФизКульт'];
+const companyLinks=[['/about','О компании'],['/clients','Клиенты'],['/reviews','Отзывы'],['/awards','Награды и достижения'],['/industries','Отрасли'],['/regions','География проектов'],['/legal','Юридическая информация']];
+const topLinks=[['/services','Услуги'],['/projects','Проекты'],['/about','О компании'],['/blog','Блог'],['/contacts','Контакты']];
+const lab=path=>[...topLinks,...companyLinks,['/privacy','Политика конфиденциальности'],['/agreement','Обработка персональных данных'],['/sitemap','Карта сайта']].find(([url])=>url===path)?.[1];
+const link=(path,label,cl='')=>`<a href="#${path}"${cl?' class="'+cl+'"':''}>${label}</a>`;
+const ext=(url,label)=>`<a class="quietlink" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+const arrow=(path,label)=>link(path,label+' <span aria-hidden="true">→</span>','arrow');
+const listLinks=(list)=>list.map(([p,n])=>link(p,n)).join('');
+const media=(txt,size='',cl='')=>`<figure class="media ${cl}"><span>${txt}${size?'<small>'+size+'</small>':''}</span></figure>`;
+const join=arr=>arr.join('');
+const title=(t,p='')=>`<div class="heading"><h2>${t}</h2>${p?'<p>'+p+'</p>':''}</div>`;
+const centerLink=(path,txt)=>`<div class="center">${link(path,txt,'action')}</div>`;
+const invite=(txt='Связаться с нами',subject='')=>`<button class="action" type="button" data-open="${subject}" aria-haspopup="dialog">${txt}</button>`;
+const crumbs=items=>`<nav class="crumbs" aria-label="Хлебные крошки">${link('/','Главная')}${join(items.map(([p,n],i)=>`<span aria-hidden="true">/</span>${i===items.length-1?`<span aria-current="page">${n}</span>`:link(p,n)}`))}</nav>`;
+const section=(s,id='',cl='')=>`<section${id?` id="${id}"`:''}${cl?` class="${cl}"`:''}>${s}</section>`;
+const heading=(name,lede='',extra='')=>section(`<h1>${name}</h1>${lede?`<p>${lede}</p>`:''}${extra}`,'','headline');
+const taglinks=items=>`<div class="tags">${listLinks(items)}</div>`;
+const dLinks=d=>d.list.map(s=>[servPath(d)+'/'+s[0],s[1]]);
+const navgroup=(items,cls='')=>`<div class="subnav ${cls}">${listLinks(items)}</div>`;
+const casePath=p=>'/projects/'+p.id;
+const projectCard=p=>`<a class="item" href="#${casePath(p)}">${media(p.image,'1 213 × 667')}<h3>${p.name} <span aria-hidden="true">→</span></h3><p>${p.lead}</p></a>`;
+const cardGrid=list=>`<div class="three work">${list.map(projectCard).join('')}</div>`;
+const liveCard=p=>`<a class="item" href="#/blog/${p.id}">${media(p.image,'536 × 409')}<h3>${p.title} <span aria-hidden="true">→</span></h3><p>${p.lead}</p></a>`;
+const form=(modal=false)=>`<form class="fields" action="" method="dialog" autocomplete="off">
+ <input aria-label="Имя" name="name" class="field" placeholder="Имя" required maxlength="90" pattern=".*\\S.*">
+ <input aria-label="Почта" type="email" name="email" class="field" required placeholder="Почта" maxlength="160">
+ <textarea class="field message" aria-label="Ваша задача" name="task" placeholder="Ваша задача" required maxlength="4000"></textarea>
+ <div class="consent"><div class="check"><input aria-label="Согласие на обработку персональных данных" id="consent-${modal?'dialog':'page'}" name="agree" type="checkbox" required><div><label for="consent-${modal?'dialog':'page'}">Согласен на </label>${link('/agreement','обработку персональных данных')} в соответствии с ${link('/privacy','политикой конфиденциальности')}</div></div><button class="action" type="submit">Отправить</button></div>
+ <div class="notice" role="status" hidden></div></form>`;
+const contact=()=>section(`<h2>Решаем задачи со звёздочкой</h2>${form()}`,'contact','contact');
+const mail='<a href="mailto:r52@r52.ru">r52@r52.ru</a>',phone='<a href="tel:+78005339420">+7 (800) 533-94-20</a>';
+const address='603002, г. Нижний Новгород,<br>ул. Ивана Романова, дом 2, офис 401';
+const geo='https://yandex.ru/maps/?text='+encodeURIComponent('Нижний Новгород, улица Ивана Романова, 2');
+function header(){
+ const layers={'/services':[['/services','Все услуги'],...dirs.map(d=>[servPath(d),d.name])],'/about':companyLinks};
+ return `<header>${link('/','Логотип R52.RU','logo')}<button class="menuBtn" aria-expanded="false" aria-controls="navbar">Меню</button><nav id="navbar" aria-label="Основное меню">${join(topLinks.map(([p,n])=>`<div class="headpart">${link(p,n,'parent')}${layers[p]?`<button class="down" type="button" aria-label="Разделы меню «${n}»" aria-expanded="false" aria-controls="drop-${p.slice(1)}"><span></span></button><div class="drop" id="drop-${p.slice(1)}" hidden>${listLinks(layers[p])}</div>`:''}</div>`))}</nav>${invite()}</header>`;
+}
+function footer(){
+ return `<footer id="contacts"><div class="bottom"><address><strong>${mail}<br>${phone}</strong>${address}</address><nav aria-label="Разделы в подвале">${listLinks(topLinks)}</nav><nav aria-label="Дополнительные разделы">${listLinks([['/clients','Клиенты'],['/reviews','Отзывы'],['/awards','Награды'],['/industries','Отрасли'],['/regions','География проектов']])}</nav></div>
+ <div class="legal">${link('/legal','Юридическая информация')}${link('/privacy','Политика конфиденциальности')}${link('/sitemap','Карта сайта')}<span>© 1999–2026 Интернет-агентство R52.RU</span></div>
+ ${link('/',media('Логотип R52.RU со звёздочкой','','wordmark'),'marklink')}</footer>`;
+}
+function serviceRows(){
+ return dirs.map(d=>`<article class="service"><div><h3>${arrow(servPath(d),d.name)}</h3><p>${d.lead}</p>${taglinks(dLinks(d))}</div>${link(servPath(d),media('Знак «'+d.name+'»'),'servmark')}</article>`).join('');
+}
+function rankbox(ix=0){
+ const r=rankings[ix];
+ return `<div class="ratings"><div class="sources" role="group" aria-label="Источник рейтинга">${join(rankings.map((item,k)=>`<button type="button" data-rank="${k}" aria-pressed="${ix===k}">${item.name}</button>`))}</div>${media('Логотип «'+r.name+'»')}<div aria-live="polite"><h3>${r.title}</h3><dl class="places">${join(r.rows.map(([pos,name])=>`<div><dt>${pos}</dt><dd>${name}</dd></div>`))}</dl>${r.url?ext(r.url,'Профиль агентства'):''}</div></div>`;
+}
+function aboutLinks(exclude){return navgroup(companyLinks.filter(([p])=>p!==exclude))}
+function groupPage(d){
+ return section(`<div><h1>${d.name}</h1><p>${d.lead}</p>${invite(d.action,d.name)}</div>${media('Знак «'+d.name+'»')}`,'','split introbox')+
+ section(`<div class="copyline"><h2>${d.ask}</h2><p>${d.body}</p></div>`)+
+ section(title('Что мы делаем')+`<div class="rows">${d.list.map(s=>link(servPath(d)+'/'+s[0],`<b>${s[1]}</b><span>${s[2]}</span><span aria-hidden="true">→</span>`,'row')).join('')}</div>`)+
+ section(title('Как работаем')+`<ol class="three process">${d.process.map(k=>`<li>${k}</li>`).join('')}</ol>`)+
+ related(d.id,d.caseId);
+}
+function servicePage(d,s){
+ let group=servPath(d);
+ const firstStep={
+  hosting:'Назовите адрес сайта и дату продления домена. Проверим, у кого зарегистрировано имя и сколько места занимают файлы и база данных.',
+  servers:'Расскажите, когда сайт работает медленнее обычного и что в этот момент делают пользователи. Начнём с проверки нагрузки за этот период.',
+  '1c':'Выберите один заказ. Покажите, как он появляется на сайте, какие поля менеджер переносит в 1С и как покупатель узнаёт о смене статуса.',
+  systems:'Откройте несколько экранов с одной и той же формой. Сравним названия полей, вид кнопок и подсказки при ошибке.',
+  brandbook:'Подберите три материала, по которым у коллег часто возникают вопросы. На их примере определим, какие правила использования фирменного стиля нужны команде.',
+  packaging:'Покажите линейку товаров, развёртку от типографии и требования к маркировке. Решим, что покупатель должен различать на полке с первого взгляда.',
+  'knowledge-base':'Запишите десять вопросов, с которыми новички чаще всего приходят к опытному коллеге. Найдём источники ответов и проверим, где не хватает инструкций.',
+  training:'Выберите задачу, которая повторяется каждую неделю. Подготовьте обезличенный пример и покажите, по каким признакам вы принимаете готовую работу.',
+  chatbots:'Возьмите несколько обезличенных диалогов с клиентами. Отметим, где достаточно готового ответа, а где сразу нужен оператор.'
+ };
+ let example=s[6]?section(`<div><h2>${s[6]}</h2><p>${s[7]}</p></div>${media('Сценарий работы • '+s[1],'16 × 9')}`,'','split illustration'):'';
+ return section(`<div><h1>${s[1]}</h1><p>${s[2]}</p>${invite('Обсудить задачу',d.name+' / '+s[1])}</div>${media('Иллюстрация • '+s[1],'4 × 3')}`,'','split introbox')+
+ section(`<div class="two"><div><h2>Что сделаем</h2><p>${s[3]}</p></div><div><h2>Что вы получите</h2><p>${s[4]}</p></div></div>`)+example+
+ (s[5]?caseStrip(projectBy(s[5])):section(`<div class="copyline"><h2>С чего начать</h2><div><p>${firstStep[s[0]]}</p>${arrow(group,'Все услуги направления')}</div></div>`))+
+ section(title('Другие услуги направления')+taglinks(dLinks(d).filter(([url])=>url!==group+'/'+s[0])));
+}
+function related(type,first){
+ let list=projects.filter(p=>p.types.includes(type)&&p.id!==first);
+ if(first)list.unshift(projectBy(first));
+ return section(title('Проекты')+cardGrid(list.slice(0,3))+centerLink('/projects?service='+type,'Все проекты направления'));
+}
+function caseStrip(p){
+ return section(`<div>${link(casePath(p),media(p.image,'1 213 × 667'))}</div><div><p class="pre">Проект · ${p.name}</p><h2>${p.title}</h2><p>${p.lead}</p>${arrow(casePath(p),'Открыть кейс')}</div>`,'','split case-strip');
+}
+function casePage(p){
+ const type=p.types[0],captions={development:'Как устроено решение',design:'Работа с дизайном',marketing:'Что сделали для продвижения',digital:'Как изменили процесс',ai:'Как использовали ИИ'};
+ const cats=dirs.flatMap(d=>p.types.includes(d.id)?dLinks(d).filter(([q])=>p.items.includes(q.split('/').pop())):[]);
+ const design=type==='design',more=projects.filter(k=>k!==p&&(k.sector===p.sector||k.types[0]===type)).slice(0,3);
+ return section(`<div><p class="pre">${link('/industries/'+p.sector,sectors[p.sector])} · ${p.name}</p><h1>${p.title}</h1><p>${p.lead}</p>${taglinks(p.types.map(k=>['/services/'+k,typeBy(k)]))}</div>${media(p.image,'1 213 × 667')}`,'','split casehero')+
+ section(`<div class="copyline"><h2>Задача</h2><p>${p.task}</p></div>`)+
+ section(`<div class="copyline"><h2>${captions[type]}</h2><p>${p.solution}</p></div><div class="casepic ${design?'duo':''}">${media(p.screen,design?'4 × 3':'16 × 9')}${design?media(p.id==='sirius'?'Мобильная версия':'Деталь фирменного стиля','4 × 3'):''}</div>`)+
+ section(`<div class="copyline"><h2>Результат</h2><div><p>${p.result}</p>${invite('Обсудить похожую задачу','Проект «'+p.name+'»')}</div></div>`)+
+ section(title('Услуги в проекте')+taglinks(cats))+
+ section(title('Другие проекты')+cardGrid(more)+centerLink('/projects','Все проекты'));
+}
+function postPage(p){
+ const other=posts.filter(x=>x!==p).slice(0,3);
+ return heading(p.title,p.lead)+section(`<div class="reader">${media(p.image,'16 × 9')}${join(p.blocks.map(([t,body])=>`<h2>${t}</h2><p>${body}</p>`))}${arrow(p.path,p.label)}</div>`)+
+ section(title('Читайте также')+`<div class="three liveMini">${other.map(liveCard).join('')}</div>`+centerLink('/blog','Все статьи'));
+}
+
+
+
+const plural=(n,a,b,c)=>n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c;
+const clientsOrdered=['okbm','rusvinyl','nbd','autocard','transmetall','sirius','implant52','preventa','oka','kumz'];
+function applySelection(x={}){
+ const service=dirBy(x.service)?.id||'';
+ const applicable=projects.filter(p=>!service||p.types.includes(service));
+ const available=[...new Set(applicable.map(p=>p.sector))];
+ const industry=available.includes(x.industry)?x.industry:'';
+ const result=applicable.filter(p=>!industry||p.sector===industry);
+ const topic=Number.isInteger(+x.topic)&&topics[+x.topic]?+x.topic:0;
+ return {service,industry,available,result,topic};
+}
+function suffix({service,industry,topic}){
+ let str=[service&&'service='+service,industry&&'industry='+industry,topic&&'topic='+topic].filter(Boolean).join('&');
+ return str?'?'+str:'';
+}
+function filterLine(field,title,choices,value){
+ return `<div class="filterrow"><span class="flabel">${title}</span><div class="picks" role="group" aria-label="${title}">${choices.map(([v,label])=>`<button data-field="${field}" data-key="${v}" aria-pressed="${v===value}">${label}</button>`).join('')}</div></div>`;
+}
+function logoCard(p){return link(casePath(p),media(p.name)+(p.types[0]==='ai'?'<span class="logosub">'+p.title+' →</span>':''),'company-mark')}
+function catalogue(mode,f){
+ const isBlog=mode==='blog',isHome=mode==='trust',isProj=mode==='projects';
+ const {service,industry,available,result,topic}=f;
+ let controls= isBlog?filterLine('topic','Рубрика',topics.map((x,i)=>[i,x]),topic):
+ filterLine('service','Услуга',[['','Все услуги'],...dirs.map(d=>[d.id,d.name])],service)+
+ filterLine('industry','Отрасль',[['','Все отрасли'],...Object.entries(sectors).filter(([id])=>available.includes(id))],industry);
+ let hits=isBlog?posts.filter(p=>!topic||p.topic===topic):result;
+ const n=hits.length,any=!!(isBlog?topic:service||industry);
+ let label=isBlog?plural(n,'публикация','публикации','публикаций'):isProj?plural(n,'проект','проекта','проектов'):plural(n,'клиент','клиента','клиентов');
+ let visual=hits;
+ if(isHome&&!any)visual=clientsOrdered.map(projectBy);
+ if(isHome&&any)visual=hits.slice(0,10);
+ let count=visual.length<n?`Показано ${visual.length} из ${n}`:`${n} ${label}`;
+ let wrap=isBlog?`<div class="three liveMini">${hits.map(liveCard).join('')}</div>`:isProj?cardGrid(hits):`<div class="clients">${visual.map(logoCard).join('')}</div>`;
+ const additional=mode==='clients'&&!any?`<div class="trusted"><h3>С нами также работали</h3><div class="clients">${join(moreClients.map(n=>media(n)))}</div></div>`:'';
+ let jump=isHome?centerLink('/clients'+suffix(f),any?'Клиенты по выбранным фильтрам':'Все клиенты'):mode==='clients'?centerLink('/projects'+suffix(f),'Смотреть проекты'):'';
+ return `<div class="panel" data-catalog="${mode}">${controls}<div class="count"><span role="status" aria-live="polite">${count}</span>${any?'<button class="reset" data-reset>Сбросить фильтры</button>':''}</div>${wrap}${additional}${jump}</div>`;
+}
+function home(f){
+ return firstScreen+section(title('Услуги')+serviceRows(),'services')+
+ section(title('Проекты','С 1999 года помогаем компаниям продавать и обслуживать клиентов в интернете.')+cardGrid(projects.slice(0,3))+centerLink('/projects','Все проекты'),'projects')+
+ section(title('Доверие','Среди наших клиентов — промышленные предприятия, банки, торговые сети и государственные организации.')+catalogue('trust',f),'trust')+
+ section(title('Рейтинги','Как отраслевые рейтинги оценивают нашу работу в разработке и продвижении.')+rankbox()+honors+centerLink('/awards','Все награды и достижения'),'ratings')+
+ section(title('LIVE')+`<div class="live">${posts.slice(0,4).map(liveCard).join('')}</div>`+centerLink('/blog','Все статьи'),'live');
+}
+function about(){
+ return section(`<div><h1>О компании</h1><p>R52.RU — интернет-агентство из Нижнего Новгорода. С 1999 года разрабатываем сайты и сервисы, продвигаем компании и помогаем автоматизировать работу.</p>${arrow('/projects','Посмотреть проекты')}</div>${media('Команда R52.RU','4 × 3')}`,'','split introbox')+
+ section(facts+aboutLinks('/about'),'','aboutfacts')+
+ section(`<div class="copyline"><h2>Кто работает над проектом</h2><p>В штате больше 60 специалистов. Под задачу подбираем команду, а руководитель проекта согласует с вами план, сроки и критерии приёмки.</p></div><div class="three rolelist">${join([['Аналитики и маркетологи','Изучают спрос и определяют, по каким данным оценивать результат.'],['Дизайнеры и разработчики','Проверяют ключевые сценарии на прототипе, создают интерфейс и связывают сервисы.'],['Специалисты по сопровождению','Следят за работой проекта после запуска и помогают развивать его дальше.']].map(([t,p])=>`<div><h3>${t}</h3><p>${p}</p></div>`))}</div>`)+
+ section(title('Как менялись задачи')+`<div class="rows">${link('/projects/volgatrade','<b>2019</b><span>Создали сайт производителя автодомов «ВолгаТрейд».</span><span>→</span>','row')}${link('/projects/autocard','<b>2021</b><span>Начали разработку программы обработки операций по топливным картам для «Автокарда».</span><span>→</span>','row')}${link('/projects/estimate','<b>2026</b><span>Показали, как подготовить строительную смету с помощью ИИ и проверить её со специалистом.</span><span>→</span>','row')}</div>`)+
+ section(title('Наша работа в цифрах и отзывах')+taglinks([['/awards','Награды и достижения'],['/reviews','Отзывы клиентов'],['/clients','Наши клиенты']]));
+}
+function reviews(){
+ return heading('Отзывы','Что клиенты говорят о работе с командой R52.RU.')+section(`<div class="two quotes">${refs.map(([id,n,q])=>`<div><h2>${n}</h2><p>Контекстная реклама</p><blockquote>«${q}»</blockquote>${arrow('/projects/'+id,'Работа с клиникой')}</div>`).join('')}</div><div class="center">${ext('https://medic.r52.ru/reviews/','Читать отзывы полностью')}</div>`)+section(aboutLinks('/reviews'));
+}
+function awards(){
+ return heading('Награды и достижения','Места в отраслевых рейтингах, участие в профессиональных объединениях и сертификация.')+
+ section(rankbox())+section(title('За пределами рейтингов')+`<div class="three">${join([['2017','Вошли в «Золотую сотню российского диджитала».','Диплом Ruward'],['ТПП РФ','Состоим в Торгово-промышленной палате Российской Федерации.','Свидетельство ТПП'],['ISO 9001:2015','Система менеджмента качества прошла сертификацию.','Сертификат ISO']].map(([h,p,img])=>`<div class="item award">${media(img,'3 × 4')}<h3>${h}</h3><p>${p}</p></div>`))}</div>`)+section(aboutLinks('/awards'));
+}
+function directory(regional){
+ const p=regional?'/regions':'/industries';
+ const entries=regional?cities.map(([id,t,a,ids])=>[id,t,ids.map(projectBy)]):Object.entries(sectors).map(([id,t])=>[id,t,projects.filter(k=>k.sector===id)]);
+ return heading(lab(p),regional?'Посмотрите, какие задачи мы решали для компаний из разных регионов России.':'Выберите сферу бизнеса, чтобы посмотреть проекты и услуги для вашей отрасли.')+
+ section(`<div class="rows">${join(entries.map(([id,n,pp])=>link(p+'/'+id,`<b>${n}</b><span>${pp.slice(0,3).map(k=>k.name).join(' · ')}</span><span>→</span>`,'row')))}</div>`)+section(aboutLinks(p));
+}
+function directoryDetail(region,id){
+ const city=cities.find(c=>c[0]===id), pp=region?city[3].map(projectBy):projects.filter(p=>p.sector===id);
+ let active=dirs.filter(d=>pp.some(p=>p.types.includes(d.id)));
+ return heading(region?city[1]:sectors[id],region?city[2]:'',taglinks(active.map(d=>[servPath(d),d.name])))+
+ section(title('Проекты')+cardGrid(pp)+centerLink(region?'/regions':'/industries',region?'Другие регионы':'Все отрасли'))+
+ section(aboutLinks(''));
+}
+function contacts(){
+ return heading('Контакты','Расскажите о задаче или пришлите техническое задание. Договоримся о встрече с теми, кто будет работать над проектом.')+
+ section(`<div><h2>Связаться с нами</h2><address><strong>${phone}<br>${mail}</strong>${address}</address>${ext(geo,'Показать офис на Яндекс Картах')}<div>${arrow('/legal','Реквизиты компании')}</div></div><a class="map" href="${geo}" target="_blank" rel="noopener noreferrer">${media('Карта проезда к офису R52.RU','Открыть в Яндекс Картах ↗')}</a>`,'','split contactinfo');
+}
+function legal(){
+ return heading('Юридическая информация')+section(`<div class="copyline"><h2>Реквизиты</h2><div><h3>ООО «Интернет-агентство Р52.РУ»</h3><dl class="requisites"><dt>ИНН</dt><dd>5257140425</dd><dt>КПП</dt><dd>525701001</dd><dt>ОГРН</dt><dd>1135257005510</dd></dl>${ext('https://r52.ru/upload/uf/e06/bzsg54blplivyxd5q3jrx8gtnismkfe2.pdf','Документ с реквизитами')}</div></div>`)+
+ section(title('Документы и контакты')+taglinks([['/privacy','Политика конфиденциальности'],['/agreement','Обработка персональных данных'],['/contacts','Контакты']]));
+}
+function privacy(agree){
+ return heading(agree?'Обработка персональных данных':'Политика конфиденциальности')+section(`<div class="reader"><h2>${agree?'Какие данные указаны в форме':'Обратная связь'}</h2><p>${agree?'В форме обращения можно указать имя, адрес электронной почты и описание задачи. В прототипе эти сведения остаются в открытой вкладке.':'В этой версии страницы форма проверяет заполнение полей на устройстве. Введённые данные не отправляются в агентство и не сохраняются после перезагрузки.'}</p><h2>Документы R52.RU</h2><p>Полные условия обработки данных на основном сайте агентства доступны по ссылкам ниже.</p><div>${ext('https://r52.ru/politika-konfidentsialnosti/','Политика конфиденциальности')}</div><div>${ext('https://r52.ru/soglasienaobrabotkupersonalnyhdannyh/','Согласие на обработку данных')}</div><p>Вопросы можно направить на ${mail}.</p>${arrow('/legal','Юридическая информация')}</div>`);
+}
+function sitemap(){
+ const items=[['Основные страницы',[['/','Главная'],...topLinks]],['Об агентстве',[...companyLinks.slice(1),['/privacy',lab('/privacy')],['/agreement',lab('/agreement')]]],...dirs.map(d=>[d.name,[[servPath(d),'Все услуги направления'],...dLinks(d)]]),['Проекты',projects.map(p=>[casePath(p),p.name])],['Публикации',posts.map(p=>['/blog/'+p.id,p.title])],['Отрасли',Object.entries(sectors).map(([k,v])=>['/industries/'+k,v])],['География',cities.map(c=>['/regions/'+c[0],c[1]])]];
+ return heading('Карта сайта')+section(`<div class="maplinks">${items.map(([t,l])=>`<div><h2>${t}</h2>${listLinks(l)}</div>`).join('')}</div>`);
+}
+
+
+function readUrl(hash){
+ const [raw,params]=hash.replace(/^#/,'').split('?');
+ const anchor=['trust','projects','services','contact','about','ratings','live','contacts','top'].includes(raw)?raw:'';
+ const path=raw.startsWith('/')?raw.replace(/\/+$/,'')||'/':'/';
+ const f=applySelection(Object.fromEntries(new URLSearchParams(params||'')));
+ return {path,anchor,f};
+}
+function view(hash){
+ const {path,f,anchor}=readUrl(hash);
+ const [,a,b,c,extra]=path.split('/');
+ const base='/'+a;
+ let name=lab(path),trail=[],body='',hasContact=true;
+ if(path==='/'){name='Интернет-агентство полного цикла';body=home(f)}
+ else if(path==='/services')body=heading(name,'Выберите направление или перейдите сразу к конкретной услуге.')+section(serviceRows());
+ else if(path==='/projects')body=heading(name,'Выберите услугу, а затем отрасль. В каждом кейсе — задача, ход работы и результат.')+section(catalogue('projects',f));
+ else if(path==='/about')body=about();
+ else if(path==='/clients')body=heading(name,'Выберите услугу и отрасль, чтобы найти похожую задачу. Нажмите на клиента, чтобы открыть проект.')+section(catalogue('clients',f))+section(aboutLinks('/clients'));
+ else if(path==='/reviews')body=reviews();
+ else if(path==='/awards')body=awards();
+ else if(path==='/industries'||path==='/regions')body=directory(a==='regions');
+ else if(path==='/blog')body=heading('Блог','События агентства, интервью и практические разборы рабочих задач.')+section(catalogue('blog',f));
+ else if(path==='/contacts')body=contacts();
+ else if(path==='/legal'){body=legal();hasContact=false}
+ else if(path==='/agreement'||path==='/privacy'){body=privacy(a==='agreement');hasContact=false;trail.push(['/legal',lab('/legal')])}
+ else if(path==='/sitemap'){body=sitemap();hasContact=false}
+ else if(a==='services'&&dirBy(b)&&extra===undefined){
+  const d=dirBy(b),item=d.list.find(s=>s[0]===c);
+  if(!c){name=d.name;body=groupPage(d)}
+  else if(item){name=item[1];body=servicePage(d,item);trail.push([servPath(d),d.name])}
+ }else if(a==='projects'&&projectBy(b)&&!c){name=projectBy(b).name;body=casePage(projectBy(b))}
+ else if(a==='blog'&&posts.some(p=>p.id===b)&&!c){let p=posts.find(p=>p.id===b);name=p.title;body=postPage(p)}
+ else if(!c&&((a==='regions'&&cities.find(cc=>cc[0]===b))||(a==='industries'&&Object.hasOwn(sectors,b)))){
+   name=a==='regions'?cities.find(cc=>cc[0]===b)[1]:sectors[b];body=directoryDetail(a==='regions',b)
+ }
+ if(!body){name='Страница не найдена';body=heading(name,'',arrow('/sitemap','Открыть карту сайта'));hasContact=false;trail=[]}
+ else if(path!=='/'&&path!==base&&lab(base))trail.unshift([base,lab(base)]);
+ if(companyLinks.some(([path])=>path===base)&&a!=='about')trail.unshift(['/about','О компании']);
+ const group=companyLinks.some(([url])=>url===base)||a==='privacy'||a==='agreement'?'/about':base;
+ return {path,name,anchor,group,markup:(path==='/'?'':crumbs([...trail,[path,name]]))+body+(hasContact?contact():'')};
+}
+
+
+
+const one=(s,el=document)=>el.querySelector(s),all=(s,el=document)=>[...el.querySelectorAll(s)];
+const main=one('main'), dialog=one('#discuss'), menu=one('.menuBtn'), navbar=one('#navbar');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const drop=(b,v)=>{b.setAttribute('aria-expanded',v);document.getElementById(b.getAttribute('aria-controls')).hidden=!v};
+function collapse(closeMobile=true){
+ all('.down').forEach(b=>drop(b,false));
+ if(closeMobile){menu.setAttribute('aria-expanded','false');navbar.classList.remove('opened')}
+}
+const saved={};
+const keep=frm=>{for(let name of ['name','email','task','agree']){const el=frm.elements.namedItem(name);saved[name]=name==='agree'?el.checked:el.value}};
+function populate(frm){
+ for(let name of ['name','email','task','agree']){
+  const el=frm.elements.namedItem(name);
+  if(name==='agree')el.checked=!!saved[name];else el.value=saved[name]||'';
+ }
+}
+function draw(restore=false){
+ if(dialog.open)dialog.close();
+ collapse();
+ const {path,name,anchor,group,markup}=view(location.hash);
+ document.title=path==='/'?'R52.RU — текстовый прототип главной страницы':name+' — R52.RU';
+ main.className=path==='/'?'home':'inner';
+ main.innerHTML=markup;
+ const form=one('form',main);
+ if(form)populate(form);
+ all('header .parent').forEach(a=>a.hash==='#'+group?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const point=restore&&Number.isFinite(history.state?.y)?history.state.y:null;
+ const target=anchor?document.getElementById(anchor):null;
+ if(point!==null)window.scrollTo(0,point);
+ else if(target)target.scrollIntoView();
+ else window.scrollTo(0,0);
+ if(!restore){let h=one('h1',main);h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function moveTo(hash){
+ const now=location.hash||'#/';
+ if(hash!==now){
+  history.replaceState({y:window.scrollY},'');
+  try{history.pushState(null,'',hash)}catch{location.hash=hash;return}
+ }
+ draw();
+}
+function updateFilters(el){
+ const panel=el.closest('[data-catalog]'),mode=panel.dataset.catalog;
+ let opt=readUrl(location.hash).f;
+ let key=el.dataset.field;
+ if(key)opt=applySelection({...opt,[key]:el.dataset.key});
+ else opt=applySelection();
+ const pos=panel.getBoundingClientRect().top;
+ const part=mode==='trust'?'trust':'/'+mode;
+ try{history.replaceState(null,'','#'+part+suffix(opt))}catch{}
+ const group=panel.parentNode;
+ panel.outerHTML=catalogue(mode,opt);
+ const next=one('[data-catalog]',group);
+ const button=one(`[data-field="${key||(mode==='blog'?'topic':'service')}"][aria-pressed="true"]`,next);
+ if(button)button.focus({preventScroll:true});
+ const y=next.getBoundingClientRect().top;
+ if(!key||y < -155||y>innerHeight*.8)group.scrollIntoView();
+ else if(Math.abs(y-pos)>2)window.scrollBy(0,y-pos);
+}
+document.addEventListener('click',e=>{
+ const hit=e.target.closest('button,a');
+ if(!e.target.closest('header'))collapse();
+ if(!hit)return;
+ if(hit.matches('.menuBtn')){
+  const was=navbar.classList.contains('opened');collapse();
+  if(!was){menu.setAttribute('aria-expanded','true');navbar.classList.add('opened')}return
+ }
+ if(hit.matches('.down')){let show=hit.getAttribute('aria-expanded')!=='true';collapse(false);drop(hit,show);return}
+ if(hit.matches('a[href^="#"]')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
+  e.preventDefault();moveTo(hit.getAttribute('href'));return
+ }
+ if(hit.matches('[data-field],[data-reset]')){updateFilters(hit);return}
+ if(hit.matches('[data-rank]')){
+   const box=hit.closest('.ratings'),key=+hit.dataset.rank;
+   box.outerHTML=rankbox(key);one('[data-rank="'+key+'"]').focus({preventScroll:true});return
+ }
+ if(hit.matches('[data-open]')){
+   collapse();const form=one('form',dialog);
+   populate(form);one('.notice',dialog).hidden=true;
+   const subject=hit.dataset.open;
+   const action=!subject?'':subject.startsWith('Проект «')?
+    'Хочу обсудить похожую задачу. Ориентир — '+subject.replace(/^Проект /,'проект ')+'. ':
+    subject.includes(' / ')?'Интересует услуга «'+subject.split(' / ')[1]+'». ':'Интересует направление «'+subject+'». ';
+   if(!saved.task||saved.task===saved.suggestion)form.elements.task.value=action;
+   saved.suggestion=action;
+   dialog.showModal();one('input',dialog).focus();return
+ }
+ if(hit.matches('[data-close]'))dialog.close();
+});
+dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
+dialog.addEventListener('close',()=>{let f=one('form',main);if(f)populate(f)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  const b=one('.down[aria-expanded="true"]');
+  if(b){collapse(false);b.focus()}else if(navbar.classList.contains('opened')){collapse();menu.focus()}
+ }
+});
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))collapse()});
+document.addEventListener('input',e=>{
+ if(!e.target.form)return;
+ e.target.setCustomValidity('');keep(e.target.form);
+ one('.notice',e.target.form).hidden=true;
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ const frm=e.target,t=frm.elements.task;
+ if(!t.value.trim()){t.setCustomValidity('Опишите задачу');t.reportValidity();return}
+ const note=one('.notice',frm);
+ note.textContent='Поля заполнены. Это прототип, данные не отправлены.';
+ note.hidden=false;note.tabIndex=-1;note.focus({preventScroll:true});note.scrollIntoView({block:'nearest'});
+});
+window.addEventListener('popstate',()=>draw(true));
+draw(true);
+
+})();
+</script>
 </body>
 </html>
