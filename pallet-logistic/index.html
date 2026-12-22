@@ -358,6 +358,15 @@ address { margin-top: 9px; color: var(--text); font-style: normal; }
   html { scroll-behavior: auto; }
   .button { transition: none; }
 }
+.phone span { display:block; font-size:16px; font-weight:550; margin-top:6px; color:var(--text); letter-spacing:0; }
+.header-numbers { display:grid; text-align:right; line-height:1.35; padding:5px 0; }
+.header-numbers a { padding-block:2px; }
+.header-numbers span { font-size:14px; color:var(--accent); font-weight:600; }
+@media(max-width:1100px){
+  .header-numbers span { display:block; font-size:13px; }
+  .header-numbers { margin-left:auto; }
+  html { scroll-padding-top:94px; }
+}
 </style>
 </head>
 <body id="top">
@@ -375,7 +384,10 @@ address { margin-top: 9px; color: var(--text); font-style: normal; }
         <a href="#delivery">Доставка</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <a class="header-phone" href="tel:+78313252222">8 (8313)25-22-22</a>
+      <div class="header-numbers">
+        <a class="header-phone" href="tel:+78313252222">8 (8313)25-22-22</a>
+        <a class="header-phone" href="tel:+79870813298">8 (987) 081-32-98 <span>Наталья</span></a>
+      </div>
       <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
     </div>
   </header>
@@ -409,7 +421,7 @@ address { margin-top: 9px; color: var(--text); font-style: normal; }
           <div class="product-copy">
             <h3>1200 × 800 мм</h3>
             <p class="grade">1, 2 и 3 сорт</p>
-            <p class="price">от <strong>210 ₽</strong> <span>/ шт.</span></p>
+            <p class="price">от <strong>220 ₽</strong> <span>/ шт.</span></p>
           </div>
         </article>
         <article class="product">
@@ -417,7 +429,7 @@ address { margin-top: 9px; color: var(--text); font-style: normal; }
           <div class="product-copy">
             <h3>1200 × 1000 мм</h3>
             <p class="grade">1, 2 и 3 сорт</p>
-            <p class="price">от <strong>220 ₽</strong> <span>/ шт.</span></p>
+            <p class="price">от <strong>230 ₽</strong> <span>/ шт.</span></p>
           </div>
         </article>
         <article class="product">
@@ -428,7 +440,7 @@ address { margin-top: 9px; color: var(--text); font-style: normal; }
           <div class="product-copy">
             <h3>Новые поддоны</h3>
             <p class="grade">1200 × 800 мм</p>
-            <p class="price">от <strong>400 ₽</strong> <span>/ шт.</span></p>
+            <p class="price">от <strong>450 ₽</strong> <span>/ шт.</span></p>
           </div>
         </article>
       </div>
@@ -453,8 +465,8 @@ address { margin-top: 9px; color: var(--text); font-style: normal; }
       </table>
       <div class="buyback">
         <div>
-          <h3>Выкупаем еврокубы и поддоны</h3>
-          <p>Постоянно покупаем б/у еврокубы из-под водорастворимых составов в любых объёмах. Быстро рассчитываемся.</p>
+          <h3>Покупаем еврокубы и поддоны</h3>
+          <p>Постоянно покупаем б/у еврокубы из-под водорастворимых составов в любых объёмах. Рассчитываемся на месте наличными или по безналу.</p>
           <p><strong>Дорого покупаем поддоны на постоянной основе.</strong></p>
         </div>
         <div class="buyback-action">
@@ -485,9 +497,9 @@ address { margin-top: 9px; color: var(--text); font-style: normal; }
     <section class="shell section" id="contacts" aria-labelledby="contacts-title">
       <h2 id="contacts-title">Контакты</h2>
       <ul class="contact-phones" aria-label="Телефоны">
-        <li><a class="phone" href="tel:+78313252222">8 (8313)25-22-22</a></li>
-        <li><a class="phone" href="tel:+79870813298">8 (987) 081-32-98</a></li>
-        <li><a class="phone" href="tel:+79108791544">8 (910) 879-15-44</a></li>
+        <li><a class="phone" href="tel:+78313252222">8 (8313)25-22-22<span>Офис</span></a></li>
+        <li><a class="phone" href="tel:+79870813298">8 (987) 081-32-98<span>Наталья</span></a></li>
+        <li><a class="phone" href="tel:+79108791544">8 (910) 879-15-44<span>Михаил</span></a></li>
       </ul>
       <p class="contact-email"><span>Электронная почта:</span> <a class="mail" href="mailto:sahartorgdz@yandex.ru">sahartorgdz@yandex.ru</a></p>
 
