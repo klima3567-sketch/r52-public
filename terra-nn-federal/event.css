@@ -1,0 +1,30 @@
+
+.terra-event13-home{padding:64px 0 80px;background:#f5f6fd}
+.terra-event13-home *{box-sizing:border-box}
+.terra-event13-home__card{position:relative;isolation:isolate;display:grid;grid-template-columns:1.55fr 1fr;gap:24px;min-height:500px;overflow:hidden;padding:48px;border-radius:32px;background:linear-gradient(125deg,#152b79 0%,#2755d9 55%,#6753e8 100%);color:#fff;text-decoration:none;font-family:Manrope,Arial,sans-serif}
+.terra-event13-home__card::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+.terra-event13-home__card:hover,.terra-event13-home__card:visited{color:#fff;text-decoration:none}
+.terra-event13-home__card:focus-visible{outline:4px solid #ffbd2f;outline-offset:6px}
+.terra-event13-home__copy{position:relative;z-index:1;align-self:center;min-width:0}
+.terra-event13-home__top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:32px}
+.terra-event13-home__eyebrow{font-size:14px;line-height:1.5;font-weight:800;letter-spacing:2px;color:#d5e4ff}
+.terra-event13-home__free{display:inline-flex;align-items:center;min-height:30px;padding:5px 13px;border-radius:30px;background:rgba(255,255,255,.12);font-size:13px;font-weight:700;line-height:1.4;color:#fff}
+.terra-event13-home__title{margin:0 0 22px!important;font-family:inherit!important;font-size:clamp(42px,4.3vw,78px)!important;font-weight:800!important;line-height:1.12!important;letter-spacing:-1.6px;color:#fff!important}
+.terra-event13-home__intro{margin:0!important;font-size:clamp(19px,1.65vw,27px);line-height:1.5;color:#dce8ff}
+.terra-event13-home__when{margin:28px 0 0!important;font-size:clamp(20px,1.7vw,25px);font-weight:800;line-height:1.45;color:#fff}
+.terra-event13-home__where{margin:5px 0 0!important;font-size:clamp(17px,1.4vw,22px);line-height:1.5;color:#ceddff}
+.terra-event13-home__cta{display:inline-flex;align-items:center;justify-content:center;gap:16px;margin-top:30px;max-width:100%;padding:20px 24px;border-radius:18px;background:#ffe000;color:#15213a;font-size:clamp(17px,1.5vw,24px);font-weight:800;line-height:1.35;transition:background .15s ease}
+.terra-event13-home__card:hover .terra-event13-home__cta{background:#ffea57}
+.terra-event13-home__arrow{flex:none;font-size:30px;line-height:1}
+.terra-event13-home__visual{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;padding:24px 0 0}
+.terra-event13-home__orbits{position:absolute;width:570px;height:570px;top:50%;left:50%;transform:translate(-50%,-55%);border:1px solid rgba(255,255,255,.12);border-radius:50%;background:radial-gradient(circle,rgba(156,191,255,.24),transparent 68%);pointer-events:none}
+.terra-event13-home__orbits::before,.terra-event13-home__orbits::after{content:"";position:absolute;inset:65px;border:1px solid rgba(255,255,255,.12);border-radius:50%}
+.terra-event13-home__orbits::after{inset:-65px}
+.terra-event13-home__dot{position:absolute;right:5%;top:32%;width:14px;height:14px;background:#b8e8ff;border-radius:50%}
+.terra-event13-home__number{position:relative;font-size:clamp(170px,17vw,276px);font-weight:800;letter-spacing:-14px;line-height:1;color:#fff}
+.terra-event13-home__flow{position:relative;margin:10px 0 50px;font-size:18px;font-weight:800;letter-spacing:8px;color:#dbe7ff}
+.terra-event13-home__tags{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;max-width:340px}
+.terra-event13-home__tags span{padding:10px 21px;border:1px solid rgba(255,255,255,.18);border-radius:28px;background:rgba(255,255,255,.12);font-size:15px;font-weight:600;line-height:1.4;color:#fff}
+@media(min-width:1600px){.terra-event13-home__card{padding:64px;min-height:600px}}
+@media(max-width:900px){.terra-event13-home__card{padding:36px;grid-template-columns:1.6fr 1fr;gap:12px}.terra-event13-home__title{font-size:42px!important}.terra-event13-home__top{gap:10px;margin-bottom:24px}.terra-event13-home__number{font-size:170px}.terra-event13-home__tags span{font-size:13px;padding:8px 14px}.terra-event13-home__flow{margin-bottom:32px}}
+@media(max-width:640px){.terra-event13-home{padding:36px 0 48px}.terra-event13-home__card{display:block;min-height:0;padding:28px 24px 30px;border-radius:26px}.terra-event13-home__title{font-size:clamp(32px,8.5vw,46px)!important;letter-spacing:-1px;margin-bottom:20px!important}.terra-event13-home__eyebrow{font-size:11px;letter-spacing:1.6px}.terra-event13-home__free{font-size:11px;min-height:26px;padding:4px 10px}.terra-event13-home__top{gap:10px;margin-bottom:28px}.terra-event13-home__intro{font-size:18px;line-height:1.5}.terra-event13-home__when{font-size:20px;margin-top:26px!important}.terra-event13-home__where{font-size:16px}.terra-event13-home__cta{display:flex;width:100%;gap:10px;margin-top:26px;padding:18px 12px;font-size:16px;border-radius:16px}.terra-event13-home__arrow{font-size:25px}.terra-event13-home__visual{display:none}}
