@@ -52,8 +52,8 @@
     .service p { margin-top: 7px; max-width: 665px }
     .service .media { width: 100%; min-width: 0; aspect-ratio: 753/616 }
     .options { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; padding: 0 }
-    .options li,.sources span { border: 1px solid #bcbcbc; padding: 5px 10px; font-size: 14px; line-height: 1.2; background: #fff }
-    .options .chosen,.sources .chosen { background: #ececec; border-color: #777; font-weight: bold }
+    .options li { border: 1px solid #bcbcbc; padding: 5px 10px; font-size: 14px; line-height: 1.2; background: #fff }
+    .options .chosen { background: #ececec; border-color: #777; font-weight: bold }
     .work .media { aspect-ratio: 1213/667 }
     .item h3 { margin-top: 14px }
     .item p { margin-top: 6px; font-size: 15px }
@@ -61,12 +61,6 @@
     .industries { justify-content: center; max-width: 900px; margin: 0 auto 28px }
     .clients { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px }
     .clients .media { min-width: 0; min-height: 86px; aspect-ratio: 2/1; width: 100%; font-size: 12px }
-    .ratings { display: grid; grid-template-columns: 19% 34% 39%; gap: 4%; align-items: center }
-    .sources { display: grid; align-content: center; gap: 6px }
-    .sources span { padding: 9px 10px }
-    .ratings .media { aspect-ratio: 1.6 }
-    .places div { display: grid; grid-template-columns: 72px auto; font-size: 15px; margin-top: 12px }
-    .places dt { font-weight: bold }
     .honors { margin-top: 30px; border-top: 1px solid var(--thin); padding-top: 21px; font-size: 15px }
     .live { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px }
     .live .media { aspect-ratio: 536/409 }
@@ -89,7 +83,6 @@
       .live { grid-template-columns: 1fr 1fr; gap: 27px 20px }
       .clients { gap: 9px }
       .clients .media { aspect-ratio: auto }
-      .ratings { grid-template-columns: 17% 30% 45% }
       .hero,.approach { gap: 6%; grid-template-columns: 36% 58% }
       .approach { grid-template-columns: 58% 36% }
       .consent { align-items: start; flex-wrap: wrap }
@@ -107,7 +100,7 @@
       header nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 13px }
       .logo { height: 42px; width: 118px }
       header .action { font-size: 14px }
-      .hero,.approach,.contact,.work,.ratings,.honors { grid-template-columns: 1fr; gap: 22px }
+      .hero,.approach,.contact,.work,.honors { grid-template-columns: 1fr; gap: 22px }
       .hero .media { order: 2 }
       .star { width: min(78%,290px); margin: auto }
       .intro { font-size: 16px }
@@ -123,8 +116,6 @@
       .service p,.service .options { grid-column: span 2; margin-top: 0 }
       .work,.live { gap: 26px }
       .clients { grid-template-columns: repeat(2,minmax(0,1fr)) }
-      .sources { display: flex; flex-wrap: wrap }
-      .ratings .media { width: min(100%, 310px); margin: auto }
       .honors { gap: 12px }
       .contact { padding-block: 32px }
       .bottom { grid-template-columns: 1fr 1fr }
@@ -133,7 +124,7 @@
     @media screen and (max-width: 510px) {
       .live { grid-template-columns: 1fr }
       .service .media { font-size: 12px }
-      .options li,.sources span { font-size: 13px; padding: 6px 8px }
+      .options li { font-size: 13px; padding: 6px 8px }
       .industries { justify-content: flex-start }
     }
     @media screen and (max-width: 365px) {
@@ -154,15 +145,14 @@
       h2,.contact h2 { font-size: 24px }
       h3,.service h3 { font-size: 17px }
       .heading { margin-bottom: 18px }
-      .intro,.action,nav,.item p,.places div,.honors,.field,address,.live h3 { font-size: 13px }
+      .intro,.action,nav,.item p,.honors,.field,address,.live h3 { font-size: 13px }
       .facts dt,address strong { font-size: 19px }
       .service { padding: 15px 0; grid-template-columns: 1fr 124px; column-gap: 24px }
       .service p { margin-top: 5px }
       .service .options { margin-top: 9px }
-      .options li,.sources span,.media,.media small,.consent p { font-size: 11px }
+      .options li,.media,.media small,.consent p { font-size: 11px }
       .clients .media { aspect-ratio: auto; min-height: 75px; font-size: 11px }
       .three,.live,.clients { gap: 12px }
-      .places div { grid-template-columns: 56px 1fr }
       .action { padding: 9px 12px }
       .center,.legal,.honors { margin-top: 18px }
       .consent { gap: 9px }
@@ -213,9 +203,9 @@
     .item:hover .media,.company-mark:hover .media,a:focus-visible .media,.servmark:hover .media,.marklink:hover .media {border-color:#087cb5;outline:1px solid #087cb5}
     .tags,.picks,.subnav {display:flex;flex-wrap:wrap;gap:7px}
     .tags,.headline .tags {margin-top:14px}
-    .tags a,.picks button,.subnav a,.sources button {display:block;border:1px solid #aaa;padding:6px 10px;background:white;font-size:14px;line-height:1.23;border-radius:1px;text-align:left}
-    .tags a:hover,.sources button:hover,.picks button:hover {background:#f5f5f5;border-color:#424242}
-    .picks [aria-pressed="true"],.sources [aria-pressed="true"] {background:#e8e8e8;border-color:#444;font-weight:bold}
+    .tags a,.picks button,.subnav a {display:block;border:1px solid #aaa;padding:6px 10px;background:white;font-size:14px;line-height:1.23;border-radius:1px;text-align:left}
+    .tags a:hover,.picks button:hover {background:#f5f5f5;border-color:#424242}
+    .picks [aria-pressed="true"] {background:#e8e8e8;border-color:#444;font-weight:bold}
     .filterrow {display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;padding-block:12px;border-block-start:1px solid #ddd}
     .flabel {font-weight:bold;font-size:15px;line-height:32px}
     .count {border-top:1px solid #ddd;margin:0 0 17px;padding-top:12px;display:flex;align-items:baseline;gap:16px;font-size:14px;justify-content:space-between;color:#444}
@@ -225,7 +215,6 @@
     .logosub {display:block;margin-top:6px;font-size:13px;font-weight:bold}
     .trusted {margin-top:30px;padding-top:22px;border-top:1px solid var(--thin)}
     .trusted h3 {margin-bottom:20px}
-    .sources button {font-size:15px;padding:10px}
     .quietlink {margin-top:14px;font-size:14px;display:inline-block}
     .liveMini figure {aspect-ratio:536/409}
     .fields {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -289,7 +278,6 @@
       #navbar {gap:14px;font-size:14px}
       .down {width:23px}
       .maplinks {columns:2}
-      .sources button {font-size:14px}
       .contact .consent {flex-wrap:wrap}
       .legal {justify-content:start;gap:12px 24px}
     }
@@ -310,7 +298,7 @@
       .three .item h3 {margin-top:10px}
       .filterrow {display:block;padding-block:10px}
       .flabel {display:block;line-height:1.3;margin-bottom:8px}
-      .picks button,.tags a,.subnav a,.sources button {font-size:14px;padding:8px 10px}
+      .picks button,.tags a,.subnav a {font-size:14px;padding:8px 10px}
       .servmark {grid-column:2;grid-row:1}
       .service .tags {display:flex;grid-column:1/-1;margin:0}
       .service>div {display:contents}
@@ -359,11 +347,10 @@
     }
     @media print {
       .tags,.picks {gap:4px}
-      .tags a,.picks button,.sources button {font-size:10px;padding:3px 5px}
+      .tags a,.picks button {font-size:10px;padding:3px 5px}
       .menuBtn,.down,.drop,.reset {display:none!important}
       #navbar {gap:14px;font-size:12px}
       .logo {width:120px}
-      .sources button {font-size:11px}
       .filterrow {grid-template-columns:60px auto;padding-block:6px}
       .flabel {font-size:11px;line-height:22px}
       .count {margin-bottom:10px;padding-top:6px;font-size:11px}
@@ -382,9 +369,6 @@
       .inner .work {row-gap:16px}
       .tags {margin-top:7px}
     }
-    .places div {grid-template-columns:max-content minmax(0,1fr);gap:14px}
-    .places dd a {text-decoration:underline;text-underline-offset:3px;text-decoration-color:#aaa}
-    .places dd a:hover,.rankTable a:hover,.rankExpand:hover {color:#075b86;text-decoration-color:currentColor}
     #rankPanel {font-size:15px;min-width:0}
     .rankTop,.rankLine {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
     .rankTools {display:grid;grid-template-columns:125px minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin:24px 0 17px}
@@ -450,6 +434,75 @@
       .rankTable tr {break-inside:avoid}
       .rankTable tr th,.rankTable tr td,.rankTable tr th small,.rankTable .rankKind,.rankTable .rankRef a,.rankTable .rankPlace {font-size:12px;padding:4px}
     }
+    .leaderHome {display:grid;grid-template-columns:22% 32% 38%;column-gap:4%;align-items:start}
+    .leadTotal {align-self:center;text-align:center}
+    .leadTotal .media {aspect-ratio:8/5;margin-bottom:19px}
+    .leadTotal h3 {font-size:16px}
+    .leadTotal p {font-size:19px;line-height:1.15;margin-top:8px}
+    .leadTotal strong {font-size:42px;display:block}
+    .leaderHome h3 {text-wrap:pretty}
+    .leadLocal>p,.leadSector>p {font-size:15px;margin-top:6px;color:#444}
+    .leadLocal>p a,.leaderHome li a:hover {color:#075b86;text-decoration:underline;text-underline-offset:3px}
+    .leaderHome ul {margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+    .leaderHome li+li {border-top:1px solid var(--thin)}
+    .leaderHome li a {display:block;padding:9px 0;line-height:1.3;font-size:15px}
+    .leadSector li a {padding:8px 0}
+    .leadSector li small {display:block;color:#444;font-size:13px;margin-top:3px}
+    .honors a,.award p a {text-decoration:underline;text-underline-offset:3px}
+    .winning h3,.rankOther h3 {font-size:19px}
+    .winning h3 {margin-bottom:13px}
+    .rankOther {display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:13px;align-items:center}
+    .rankOther .rankGlobal {margin-left:auto;font-size:14px;color:#075b86}
+    .winning+.winning,.winning+.rankOther {margin-top:32px}
+    .firstTable {border-collapse:collapse;width:100%;text-align:left;line-height:1.3;overflow-wrap:anywhere;table-layout:fixed}
+    .firstTable tr {border-bottom:1px solid var(--thin)}
+    .firstTable tr:hover {background:#fafafa}
+    .firstTable th,.firstTable td {padding:10px;vertical-align:top}
+    .firstTable thead th {font-size:14px;background:#eee;border-block:1px solid var(--line)}
+    .firstTable thead th:first-child {width:9%}
+    .firstTable thead th:nth-child(2) {width:31%}
+    .winPlace {font-size:18px;font-weight:bold;line-height:1.08;white-space:nowrap}
+    .winPlace span {display:none}
+    .winLinks {display:flex;gap:8px 18px;flex-wrap:wrap}
+    .winLink {color:#075b86;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8eacbb;max-width:100%;font-size:14px}
+    .winLink:hover {text-decoration-color:currentColor}
+    @media screen and (max-width:960px) {
+      .leaderHome {grid-template-columns:47% 49%;row-gap:24px}
+      .leadTotal {grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-align:left;gap:22px}
+      .leadTotal .media {width:176px;margin:0}
+      .leadTotal p strong {display:inline;font-size:26px}
+      .leadTotal .quietlink {margin-top:8px}
+      .firstTable thead th:first-child {width:11%}
+    }
+    @media screen and (max-width:700px) {
+      .leaderHome {grid-template-columns:1fr}
+      .leadTotal {gap:14px;justify-content:flex-start}
+      .leadTotal .media {width:34%;flex-shrink:0}
+      .leadTotal h3 {font-size:15px}
+      .leadTotal p {font-size:16px;margin-top:5px}
+      .leadTotal p strong {font-size:22px}
+      .leaderHome ul {margin-top:10px}
+      .leaderHome li a {padding:10px 0}
+      .rankOther .rankGlobal {margin:0}
+      .firstTable,.firstTable tbody {display:block}
+      .firstTable thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .firstTable tr {display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:13px 0}
+      .firstTable td,.firstTable th {padding:0}
+      .firstTable .winPlace {grid-row:1;grid-column:2;font-size:15px}
+      .winPlace span {display:inline}
+      .firstTable tbody th {grid-column:1;grid-row:1}
+      .firstTable tbody td:last-child {grid-column:1/-1}
+      .winLinks {gap:6px 16px}
+      .winLink {padding-block:3px}
+      .winning h3 {margin-bottom:6px}
+      .winning {border-top:1px solid var(--line);padding-top:16px}
+    }
+    @media print {
+      .leaderHome li a,.leadSector li small,.firstTable th,.firstTable td,.winLink,.winPlace {font-size:11px}
+      .firstTable tr {break-inside:avoid}
+      .leaderHome li a,.firstTable th,.firstTable td {padding-block:4px}
+      .rankGlobal {display:none}
+    }
   </style>
 </head>
 <body>
@@ -481,10 +534,13 @@
     <figure class="media star"><span>Фирменная звёздочка<small>751 × 719</small></span></figure>
   </section>
 
-  <section id="services"><div class="heading"><h2>Услуги</h2></div><article class="service"><div><h3><a href="#/services/development" class="arrow">Разработка <span aria-hidden="true">→</span></a></h3><p>Создаём сайты, приложения и корпоративные сервисы. Например, связываем интернет-магазин со складом, чтобы покупатель видел, что есть в наличии.</p><div class="tags"><a href="#/services/development/sites">Сайты</a><a href="#/services/development/shops">Разработка интернет-магазинов</a><a href="#/services/development/web-apps">Веб-приложения</a><a href="#/services/development/mobile">Мобильные приложения</a><a href="#/services/development/hosting">Хостинг и домены</a><a href="#/services/development/servers">Администрирование серверов</a></div></div><a href="#/services/development" class="servmark"><figure class="media "><span>Знак «Разработка»</span></figure></a></article><article class="service"><div><h3><a href="#/services/marketing" class="arrow">Маркетинг <span aria-hidden="true">→</span></a></h3><p>Привлекаем клиентов из поиска, рекламы и соцсетей. Смотрим, какие обращения доходят до сделки, и перераспределяем бюджет.</p><div class="tags"><a href="#/services/marketing/seo">SEO</a><a href="#/services/marketing/context">Контекстная реклама</a><a href="#/services/marketing/target">Таргетированная реклама</a><a href="#/services/marketing/smm">SMM</a><a href="#/services/marketing/analytics">Аналитика</a></div></div><a href="#/services/marketing" class="servmark"><figure class="media "><span>Знак «Маркетинг»</span></figure></a></article><article class="service"><div><h3><a href="#/services/digital" class="arrow">Цифровая трансформация <span aria-hidden="true">→</span></a></h3><p>Связываем сайт, телефонию, CRM и 1С. Система назначает ответственного, напоминает о звонке и показывает, на каком этапе остановилась сделка.</p><div class="tags"><a href="#/services/digital/crm">Внедрение CRM</a><a href="#/services/digital/1c">Интеграции с 1С</a><a href="#/services/digital/automation">Автоматизация</a><a href="#/services/digital/portals">Корпоративные порталы</a></div></div><a href="#/services/digital" class="servmark"><figure class="media "><span>Знак «Цифровая трансформация»</span></figure></a></article><article class="service"><div><h3><a href="#/services/design" class="arrow">Дизайн и брендинг <span aria-hidden="true">→</span></a></h3><p>Разрабатываем фирменный стиль и переносим его в интерфейсы, рекламу и упаковку. На прототипе проверяем, как человек выбирает товар или оформляет заказ.</p><div class="tags"><a href="#/services/design/ux">UX-аудит</a><a href="#/services/design/prototypes">Прототипирование</a><a href="#/services/design/ui">Дизайн интерфейсов</a><a href="#/services/design/systems">Дизайн-системы</a><a href="#/services/design/logo">Логотип</a><a href="#/services/design/identity">Фирменный стиль</a><a href="#/services/design/brandbook">Брендбук</a><a href="#/services/design/packaging">Упаковка</a></div></div><a href="#/services/design" class="servmark"><figure class="media "><span>Знак «Дизайн и брендинг»</span></figure></a></article><article class="service"><div><h3><a href="#/services/ai" class="arrow">Внедрение ИИ <span aria-hidden="true">→</span></a></h3><p>Выбираем задачу, на которую у команды уходит много времени. Собираем базу знаний, учим сотрудников работать с ИИ и проверяем ответы на реальных примерах.</p><div class="tags"><a href="#/services/ai/knowledge-base">Создание базы знаний</a><a href="#/services/ai/training">Обучение</a><a href="#/services/ai/assistants">Ассистенты</a><a href="#/services/ai/chatbots">Чат-боты</a><a href="#/services/ai/products">Продукты на базе ИИ</a></div></div><a href="#/services/ai" class="servmark"><figure class="media "><span>Знак «Внедрение ИИ»</span></figure></a></article></section><section id="projects"><div class="heading"><h2>Проекты</h2><p>С 1999 года помогаем компаниям продавать и обслуживать клиентов в интернете.</p></div><div class="three work"><a class="item" href="#/projects/volgatrade"><figure class="media "><span>Внедорожные автодома<small>1 213 × 667</small></span></figure><h3>ВолгаТрейд <span aria-hidden="true">→</span></h3><p>Разработали сайт kung.ru для производителя внедорожных автодомов и спецавтомобилей.</p></a><a class="item" href="#/projects/autocard"><figure class="media "><span>Топливная карта на АЗС<small>1 213 × 667</small></span></figure><h3>Автокард <span aria-hidden="true">→</span></h3><p>Создали систему обработки платежей по топливным картам. Обновили сайт и запустили рекламу для владельцев автопарков.</p></a><a class="item" href="#/projects/medicine"><figure class="media "><span>Страница записи в клинику<small>1 213 × 667</small></span></figure><h3>Новая Медицина <span aria-hidden="true">→</span></h3><p>Разделили рекламу по услугам клиники и настроили учёт звонков и заявок. Теперь можно сравнить стоимость обращения по каждому направлению.</p></a></div><div class="center"><a href="#/projects" class="action">Все проекты</a></div></section><section id="trust"><div class="heading"><h2>Доверие</h2><p>Среди наших клиентов — промышленные предприятия, банки, торговые сети и государственные организации.</p></div><div class="panel" data-catalog="trust"><div class="filterrow"><span class="flabel">Услуга</span><div class="picks" role="group" aria-label="Услуга"><button data-field="service" data-key="" aria-pressed="true">Все услуги</button><button data-field="service" data-key="development" aria-pressed="false">Разработка</button><button data-field="service" data-key="marketing" aria-pressed="false">Маркетинг</button><button data-field="service" data-key="digital" aria-pressed="false">Цифровая трансформация</button><button data-field="service" data-key="design" aria-pressed="false">Дизайн и брендинг</button><button data-field="service" data-key="ai" aria-pressed="false">Внедрение ИИ</button></div></div><div class="filterrow"><span class="flabel">Отрасль</span><div class="picks" role="group" aria-label="Отрасль"><button data-field="industry" data-key="" aria-pressed="true">Все отрасли</button><button data-field="industry" data-key="industry" aria-pressed="false">Промышленность</button><button data-field="industry" data-key="medical" aria-pressed="false">Медицина</button><button data-field="industry" data-key="commerce" aria-pressed="false">Интернет-магазины</button><button data-field="industry" data-key="building" aria-pressed="false">Строительство</button><button data-field="industry" data-key="transport" aria-pressed="false">Транспорт и логистика</button><button data-field="industry" data-key="state" aria-pressed="false">Госкомпании</button><button data-field="industry" data-key="finance" aria-pressed="false">Банки и финансы</button><button data-field="industry" data-key="culture" aria-pressed="false">Культура и образование</button><button data-field="industry" data-key="hotel" aria-pressed="false">Гостиницы, кафе и рестораны</button><button data-field="industry" data-key="retail" aria-pressed="false">Розничная торговля</button></div></div><div class="count"><span role="status" aria-live="polite">Показано 10 из 21</span></div><div class="clients"><a href="#/projects/okbm" class="company-mark"><figure class="media "><span>ОКБМ Африкантов</span></figure></a><a href="#/projects/rusvinyl" class="company-mark"><figure class="media "><span>РусВинил</span></figure></a><a href="#/projects/nbd" class="company-mark"><figure class="media "><span>НБД-Банк</span></figure></a><a href="#/projects/autocard" class="company-mark"><figure class="media "><span>Автокард</span></figure></a><a href="#/projects/transmetall" class="company-mark"><figure class="media "><span>Трансметалл-НН</span></figure></a><a href="#/projects/sirius" class="company-mark"><figure class="media "><span>Федеральная территория «Сириус»</span></figure></a><a href="#/projects/implant52" class="company-mark"><figure class="media "><span>Имплант52</span></figure></a><a href="#/projects/preventa" class="company-mark"><figure class="media "><span>Preventa.market</span></figure></a><a href="#/projects/oka" class="company-mark"><figure class="media "><span>Гранд Отель «Ока»</span></figure></a><a href="#/projects/kumz" class="company-mark"><figure class="media "><span>КУМЗ</span></figure></a></div><div class="center"><a href="#/clients" class="action">Все клиенты</a></div></div></section><section id="ratings"><div class="heading"><h2>Рейтинги</h2><p>В 2026 году заняли первые места по 10 направлениям в Нижнем Новгороде и области по версии «Рейтинга Рунета».</p></div><div class="ratings"><div class="sources" role="group" aria-label="Источник рейтинга"><button type="button" data-rank="0" aria-pressed="true">Рейтинг Рунета</button><button type="button" data-rank="1" aria-pressed="false">RUWARD</button><button type="button" data-rank="2" aria-pressed="false">SEOnews</button></div><figure class="media "><span>Логотип «Рейтинг Рунета»</span></figure><div aria-live="polite"><h3>Рейтинг Рунета · 2026</h3>
- <dl class="places"><div><dt>1 место</dt><dd><a href="https://ratingruneta.ru/seo/nizhny-novgorod/" target="_blank" rel="noopener noreferrer">SEO-агентства Нижнего Новгорода и области ↗</a></dd></div><div><dt>1 место</dt><dd><a href="https://ratingruneta.ru/web/fuel/" target="_blank" rel="noopener noreferrer">Разработка сайтов для топливной отрасли ↗</a></dd></div><div><dt>21 место</dt><dd><a href="https://ratingruneta.ru/web+seo/" target="_blank" rel="noopener noreferrer">Разработка и продвижение сайтов, основной рейтинг ↗</a></dd></div></dl>
- </div></div><div class="honors three">
-    <p>В 2017 году вошли в «Золотую сотню российского диджитала» по версии RUWARD.</p>
+  <section id="services"><div class="heading"><h2>Услуги</h2></div><article class="service"><div><h3><a href="#/services/development" class="arrow">Разработка <span aria-hidden="true">→</span></a></h3><p>Создаём сайты, приложения и корпоративные сервисы. Например, связываем интернет-магазин со складом, чтобы покупатель видел, что есть в наличии.</p><div class="tags"><a href="#/services/development/sites">Сайты</a><a href="#/services/development/shops">Разработка интернет-магазинов</a><a href="#/services/development/web-apps">Веб-приложения</a><a href="#/services/development/mobile">Мобильные приложения</a><a href="#/services/development/hosting">Хостинг и домены</a><a href="#/services/development/servers">Администрирование серверов</a></div></div><a href="#/services/development" class="servmark"><figure class="media "><span>Знак «Разработка»</span></figure></a></article><article class="service"><div><h3><a href="#/services/marketing" class="arrow">Маркетинг <span aria-hidden="true">→</span></a></h3><p>Привлекаем клиентов из поиска, рекламы и соцсетей. Смотрим, какие обращения доходят до сделки, и перераспределяем бюджет.</p><div class="tags"><a href="#/services/marketing/seo">SEO</a><a href="#/services/marketing/context">Контекстная реклама</a><a href="#/services/marketing/target">Таргетированная реклама</a><a href="#/services/marketing/smm">SMM</a><a href="#/services/marketing/analytics">Аналитика</a></div></div><a href="#/services/marketing" class="servmark"><figure class="media "><span>Знак «Маркетинг»</span></figure></a></article><article class="service"><div><h3><a href="#/services/digital" class="arrow">Цифровая трансформация <span aria-hidden="true">→</span></a></h3><p>Связываем сайт, телефонию, CRM и 1С. Система назначает ответственного, напоминает о звонке и показывает, на каком этапе остановилась сделка.</p><div class="tags"><a href="#/services/digital/crm">Внедрение CRM</a><a href="#/services/digital/1c">Интеграции с 1С</a><a href="#/services/digital/automation">Автоматизация</a><a href="#/services/digital/portals">Корпоративные порталы</a></div></div><a href="#/services/digital" class="servmark"><figure class="media "><span>Знак «Цифровая трансформация»</span></figure></a></article><article class="service"><div><h3><a href="#/services/design" class="arrow">Дизайн и брендинг <span aria-hidden="true">→</span></a></h3><p>Разрабатываем фирменный стиль и переносим его в интерфейсы, рекламу и упаковку. На прототипе проверяем, как человек выбирает товар или оформляет заказ.</p><div class="tags"><a href="#/services/design/ux">UX-аудит</a><a href="#/services/design/prototypes">Прототипирование</a><a href="#/services/design/ui">Дизайн интерфейсов</a><a href="#/services/design/systems">Дизайн-системы</a><a href="#/services/design/logo">Логотип</a><a href="#/services/design/identity">Фирменный стиль</a><a href="#/services/design/brandbook">Брендбук</a><a href="#/services/design/packaging">Упаковка</a></div></div><a href="#/services/design" class="servmark"><figure class="media "><span>Знак «Дизайн и брендинг»</span></figure></a></article><article class="service"><div><h3><a href="#/services/ai" class="arrow">Внедрение ИИ <span aria-hidden="true">→</span></a></h3><p>Выбираем задачу, на которую у команды уходит много времени. Собираем базу знаний, учим сотрудников работать с ИИ и проверяем ответы на реальных примерах.</p><div class="tags"><a href="#/services/ai/knowledge-base">Создание базы знаний</a><a href="#/services/ai/training">Обучение</a><a href="#/services/ai/assistants">Ассистенты</a><a href="#/services/ai/chatbots">Чат-боты</a><a href="#/services/ai/products">Продукты на базе ИИ</a></div></div><a href="#/services/ai" class="servmark"><figure class="media "><span>Знак «Внедрение ИИ»</span></figure></a></article></section><section id="projects"><div class="heading"><h2>Проекты</h2><p>С 1999 года помогаем компаниям продавать и обслуживать клиентов в интернете.</p></div><div class="three work"><a class="item" href="#/projects/volgatrade"><figure class="media "><span>Внедорожные автодома<small>1 213 × 667</small></span></figure><h3>ВолгаТрейд <span aria-hidden="true">→</span></h3><p>Разработали сайт kung.ru для производителя внедорожных автодомов и спецавтомобилей.</p></a><a class="item" href="#/projects/autocard"><figure class="media "><span>Топливная карта на АЗС<small>1 213 × 667</small></span></figure><h3>Автокард <span aria-hidden="true">→</span></h3><p>Создали систему обработки платежей по топливным картам. Обновили сайт и запустили рекламу для владельцев автопарков.</p></a><a class="item" href="#/projects/medicine"><figure class="media "><span>Страница записи в клинику<small>1 213 × 667</small></span></figure><h3>Новая Медицина <span aria-hidden="true">→</span></h3><p>Разделили рекламу по услугам клиники и настроили учёт звонков и заявок. Теперь можно сравнить стоимость обращения по каждому направлению.</p></a></div><div class="center"><a href="#/projects" class="action">Все проекты</a></div></section><section id="trust"><div class="heading"><h2>Доверие</h2><p>Среди наших клиентов — промышленные предприятия, банки, торговые сети и государственные организации.</p></div><div class="panel" data-catalog="trust"><div class="filterrow"><span class="flabel">Услуга</span><div class="picks" role="group" aria-label="Услуга"><button data-field="service" data-key="" aria-pressed="true">Все услуги</button><button data-field="service" data-key="development" aria-pressed="false">Разработка</button><button data-field="service" data-key="marketing" aria-pressed="false">Маркетинг</button><button data-field="service" data-key="digital" aria-pressed="false">Цифровая трансформация</button><button data-field="service" data-key="design" aria-pressed="false">Дизайн и брендинг</button><button data-field="service" data-key="ai" aria-pressed="false">Внедрение ИИ</button></div></div><div class="filterrow"><span class="flabel">Отрасль</span><div class="picks" role="group" aria-label="Отрасль"><button data-field="industry" data-key="" aria-pressed="true">Все отрасли</button><button data-field="industry" data-key="industry" aria-pressed="false">Промышленность</button><button data-field="industry" data-key="medical" aria-pressed="false">Медицина</button><button data-field="industry" data-key="commerce" aria-pressed="false">Интернет-магазины</button><button data-field="industry" data-key="building" aria-pressed="false">Строительство</button><button data-field="industry" data-key="transport" aria-pressed="false">Транспорт и логистика</button><button data-field="industry" data-key="state" aria-pressed="false">Госкомпании</button><button data-field="industry" data-key="finance" aria-pressed="false">Банки и финансы</button><button data-field="industry" data-key="culture" aria-pressed="false">Культура и образование</button><button data-field="industry" data-key="hotel" aria-pressed="false">Гостиницы, кафе и рестораны</button><button data-field="industry" data-key="retail" aria-pressed="false">Розничная торговля</button></div></div><div class="count"><span role="status" aria-live="polite">Показано 10 из 21</span></div><div class="clients"><a href="#/projects/okbm" class="company-mark"><figure class="media "><span>ОКБМ Африкантов</span></figure></a><a href="#/projects/rusvinyl" class="company-mark"><figure class="media "><span>РусВинил</span></figure></a><a href="#/projects/nbd" class="company-mark"><figure class="media "><span>НБД-Банк</span></figure></a><a href="#/projects/autocard" class="company-mark"><figure class="media "><span>Автокард</span></figure></a><a href="#/projects/transmetall" class="company-mark"><figure class="media "><span>Трансметалл-НН</span></figure></a><a href="#/projects/sirius" class="company-mark"><figure class="media "><span>Федеральная территория «Сириус»</span></figure></a><a href="#/projects/implant52" class="company-mark"><figure class="media "><span>Имплант52</span></figure></a><a href="#/projects/preventa" class="company-mark"><figure class="media "><span>Preventa.market</span></figure></a><a href="#/projects/oka" class="company-mark"><figure class="media "><span>Гранд Отель «Ока»</span></figure></a><a href="#/projects/kumz" class="company-mark"><figure class="media "><span>КУМЗ</span></figure></a></div><div class="center"><a href="#/clients" class="action">Все клиенты</a></div></div></section><section id="ratings"><div class="heading"><h2>Рейтинги</h2></div><div class="leaderHome">
+  <div class="leadTotal"><figure class="media "><span>Логотип «Рейтинга Рунета»<small>Формат 8∶5</small></span></figure><div><h3>Рейтинг Рунета · 2026</h3>
+  <p><strong>26</strong> первых мест</p><a href="#/awards?first=1" class="quietlink">Все первые места →</a></div></div>
+  <div class="leadLocal"><h3>Нижний Новгород и область</h3><p><a href="#/awards?kind=local&amp;first=1">10 первых мест →</a></p><ul><li><a href="https://ratingruneta.ru/digital-agencies/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, Полносервисные агентства, Нижний Новгород и область, 2026">Агентства полного цикла ↗</a></li><li><a href="https://ratingruneta.ru/web+seo/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, Разработка + продвижение сайтов, Нижний Новгород и область, 2026">Разработка и продвижение сайтов ↗</a></li><li><a href="https://ratingruneta.ru/seo/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, SEO-агентства, Нижний Новгород и область, 2026">SEO ↗</a></li><li><a href="https://ratingruneta.ru/context/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, Контекстная реклама, Нижний Новгород и область, 2026">Контекстная реклама ↗</a></li><li><a href="https://ratingruneta.ru/crm/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, CRM-интеграторы, Нижний Новгород и область, 2026">Внедрение CRM ↗</a></li><li><a href="https://ratingruneta.ru/1c-integrators/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, 1С-интеграторы, Нижний Новгород и область, 2026">Внедрение 1С ↗</a></li><li><a href="https://ratingruneta.ru/seo+context/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, Комплексные рекламные агентства, Нижний Новгород и область, 2026">Комплексная реклама ↗</a></li><li><a href="https://ratingruneta.ru/smm/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, SMM-агентства, Нижний Новгород и область, 2026">SMM ↗</a></li><li><a href="https://ratingruneta.ru/target/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, Таргетированная реклама, Нижний Новгород и область, 2026">Таргетированная реклама ↗</a></li><li><a href="https://ratingruneta.ru/text/nizhny-novgorod/" target="_blank" rel="noopener noreferrer" aria-label="1-е место, Контент-агентства, Нижний Новгород и область, 2026">Контент-агентства ↗</a></li></ul></div>
+  <div class="leadSector"><h3>Отрасли и технологии</h3><p>16 первых мест</p><ul><li><a href="#/awards?first=1&amp;q=%D0%A2%D0%BE%D0%BF%D0%BB%D0%B8%D0%B2%D0%BE"><strong>Топливная отрасль →</strong><small>Сайты, продвижение и полный цикл · 8 первых мест</small></a></li><li><a href="#/awards?first=1&amp;q=%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B"><strong>Госсектор →</strong><small>Внедрение CRM · 1-е место</small></a></li><li><a href="#/awards?first=1&amp;q=%D0%A5%D0%B8%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C"><strong>Химическая промышленность →</strong><small>Комплексная реклама · 2 первых места</small></a></li><li><a href="#/awards?first=1&amp;q=%D0%92%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82"><strong>Водный транспорт →</strong><small>Агентства полного цикла · 2 первых места</small></a></li><li><a href="#/awards?first=1&amp;q=%D0%AD%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%81%D0%B0%D0%BB%D1%82%D0%B8%D0%BD%D0%B3"><strong>Экологический консалтинг →</strong><small>Контекстная реклама и полный цикл · 2 первых места</small></a></li><li><a href="#/awards?first=1&amp;q=Django"><strong>Разработка чат-ботов →</strong><small>Фреймворк Django · 1-е место</small></a></li></ul></div>
+ </div><div class="honors three">
+    <p>В 2015 и 2017 годах вошли в <a href="#/awards?source=ruward">«Золотую сотню» RUWARD</a>.</p>
     <p>Состоим в Торгово-промышленной палате РФ.</p>
     <p>Система менеджмента качества сертифицирована по стандарту ISO 9001:2015.</p>
     </div><div class="center"><a href="#/awards" class="action">Все рейтинги и срезы</a></div></section><section id="live"><div class="heading"><h2>Лайв</h2></div><div class="live"><a class="item" href="#/blog/breakfast"><figure class="media "><span>Фото с бизнес-завтрака<small>536 × 409</small></span></figure><h3>Бизнес-завтрак «Серебряного дождя» <span aria-hidden="true">→</span></h3><p>Эксперты R52.RU рассказали, какие задачи бизнеса уже можно поручить нейросетям.</p></a><a class="item" href="#/blog/rbc"><figure class="media "><span>Кадр из студии РБК<small>536 × 409</small></span></figure><h3>Интервью для РБК ТВ <span aria-hidden="true">→</span></h3><p>Управляющий директор R52.RU рассказал о продажах и работе бизнеса в соцсетях.</p></a><a class="item" href="#/blog/forum"><figure class="media "><span>Артём Климин на сцене<small>536 × 409</small></span></figure><h3>Рекламный форум в Нижнем Новгороде <span aria-hidden="true">→</span></h3><p>Артём Климин объяснил, как искусственный интеллект меняет продвижение компаний.</p></a><a class="item" href="#/blog/terra"><figure class="media "><span>Фото с открытия потока<small>536 × 409</small></span></figure><h3>Новый поток бизнес-клуба «ТЕРРА» <span aria-hidden="true">→</span></h3><p>Стали партнёрами клуба, который объединяет предпринимателей и экспертов региона.</p></a></div><div class="center"><a href="#/blog" class="action">Все статьи</a></div></section><section id="contact" class="contact"><h2>Решаем задачи со звёздочкой</h2><form class="fields" action="" method="dialog" autocomplete="off">
@@ -510,7 +566,7 @@
 'use strict';
 (()=>{
 const firstScreen="\n  <section>\n    <div class=\"hero\">\n    <figure class=\"media star\"><span>Звёздочка и логотип R52.RU<small>751 × 719</small></span></figure>\n    <div>\n      <p>Решаем задачи со звёздочкой</p>\n      <h1>Интернет-агентство полного цикла</h1>\n      <p class=\"intro\">В R52.RU дизайнеры, разработчики и маркетологи работают вместе. Запускаем сайты и сервисы, привлекаем клиентов и показываем, какая реклама приносит продажи.</p>\n      <a class=\"action\" href=\"#/projects\">Смотреть проекты</a>\n    </div>\n    </div>\n    <dl class=\"facts three\" id=\"about\">\n    <div><dt>3 000+</dt><dd>реализованных проектов</dd></div>\n    <div><dt>1 000+</dt><dd>проектов на поддержке</dd></div>\n    <div><dt>2 000+</dt><dd>рекламных кампаний</dd></div>\n    </dl>\n  </section>\n\n  <section class=\"approach\">\n    <div>\n    <h2>Решаем сложные задачи на стыке разработки и маркетинга</h2>\n    <p>Связываем рекламу, телефонию и CRM. В одном отчёте вы видите, сколько потратили на каждый канал и сколько денег принесли сделки.</p>\n    </div>\n    <figure class=\"media star\"><span>Фирменная звёздочка<small>751 × 719</small></span></figure>\n  </section>\n\n  ";
-const honors="<div class=\"honors three\">\n    <p>В 2017 году вошли в «Золотую сотню российского диджитала» по версии RUWARD.</p>\n    <p>Состоим в Торгово-промышленной палате РФ.</p>\n    <p>Система менеджмента качества сертифицирована по стандарту ISO 9001:2015.</p>\n    </div>";
+const honors="<div class=\"honors three\">\n    <p>В 2015 и 2017 годах вошли в <a href=\"#/awards?source=ruward\">«Золотую сотню» RUWARD</a>.</p>\n    <p>Состоим в Торгово-промышленной палате РФ.</p>\n    <p>Система менеджмента качества сертифицирована по стандарту ISO 9001:2015.</p>\n    </div>";
 const facts="<dl class=\"facts three\">\n    <div><dt>3 000+</dt><dd>реализованных проектов</dd></div>\n    <div><dt>1 000+</dt><dd>проектов на поддержке</dd></div>\n    <div><dt>2 000+</dt><dd>рекламных кампаний</dd></div>\n    </dl>";
 const dirs=[
  {id:'development',name:'Разработка',lead:'Создаём сайты, приложения и корпоративные сервисы. Например, связываем интернет-магазин со складом, чтобы покупатель видел, что есть в наличии.',ask:'Что посетитель должен сделать сам?',body:'Заказчик завода ищет сплав по марке, а дилер хочет повторить прошлый заказ по своим ценам. Начинаем с таких сценариев. По ним определяем, какие экраны понадобятся и откуда брать данные.',action:'Обсудить разработку',process:['Рисуем путь пользователя','Собираем и проверяем прототип','Пишем код и тестируем на реальных задачах'],caseId:'kumz',
@@ -953,27 +1009,18 @@ function rankFilters(raw={}){
  const base=rankRows.filter(r=>r.source===source&&(year==='all'||r.year===+year));
  const dirs=rankUnique(base.map(r=>r.name)).sort((a,b)=>a.localeCompare(b,'ru'));
  const dir=dirs.includes(raw.dir)?raw.dir:'';
- const types=rankTypes.filter(t=>base.some(r=>r.category===t[0])).map(([k,label])=>[k,k==='local'&&year==='2025'?'Нижний Новгород':label]);
+ const types=rankTypes.filter(t=>base.some(r=>r.category===t[0])).map(([k,label])=>[k,k==='local'?(year==='2025'?'Нижний Новгород':year==='all'?'Город или агломерация':label):label]);
  const kind=types.some(([k])=>k===raw.kind)?raw.kind:'';
  const q=String(raw.q||'').slice(0,90);
  const first=source==='runet'&&raw.first==='1'?'1':'';
  const words=rankNorm(q).split(' ').filter(Boolean);
  const result=base.filter(r=>{
   if((dir&&r.name!==dir)||(kind&&r.category!==kind)||(first&&r.place!=='1'))return false;
-  const hay=rankNorm([r.name,r.type,r.detail,r.year].join(' '));
+  const hay=rankNorm([r.name,shortServices[r.slug]||'',r.type,r.detail,r.year].join(' '));
   return words.every(w=>hay.includes(w));
  });
- const order=r=>({main:0,local:1,country:2,segment:3})[r.category]??4;
- const groups=new Map();
- for(const r of result){
-  const key=r.year+'|'+r.name;
-  if(!groups.has(key))groups.set(key,[]);
-  groups.get(key).push(r);
- }
- const byRank=(a,b)=>order(a)-order(b)||parseInt(a.place)-parseInt(b.place)||a.name.localeCompare(b.name,'ru');
- const lists=Array.from(groups.values(),rows=>rows.sort(byRank)).sort(([a],[b])=>b.year-a.year||byRank(a,b));
  const filtered=!!(dir||kind||first||q.trim());
- return {source,year,years,dirs,dir,types,kind,first,q,result,lists,filtered};
+ return {source,year,years,dirs,dir,types,kind,first,q,result,...sortRanks(result),filtered};
 }
 function rankHash(f){
  const params=new URLSearchParams();
@@ -1007,25 +1054,69 @@ function rankGroup(rows,i,open){
  return `<tbody><tr><th scope="row"><small>${r.year}</small>${title}${extra}</th>${rankPosition(r)}</tr></tbody>`+
  (more.length?`<tbody class="rankMore" id="${key}"${open?'':' hidden'}>${join(more.map(x=>`<tr><th scope="row">${title}<small>${r.year}</small></th>${rankPosition(x)}</tr>`))}</tbody>`:'');
 }
+const servicePriority=['digital-agencies','web+seo','seo','context','crm','1c-integrators','seo+context','web','smm','target','text','chatbot-development'];
+const shortServices={
+ 'digital-agencies':'Агентства полного цикла','web+seo':'Разработка и продвижение сайтов',seo:'SEO',context:'Контекстная реклама',crm:'Внедрение CRM',
+ '1c-integrators':'Внедрение 1С','seo+context':'Комплексная реклама',web:'Разработка сайтов и веб-сервисов',
+ smm:'SMM',target:'Таргетированная реклама',text:'Контент-агентства','chatbot-development':'Разработка чат-ботов'
+};
+const serviceIndex=slug=>servicePriority.includes(slug)?servicePriority.indexOf(slug):servicePriority.length;
+const winCount=n=>n===1?'1-е место':n+' '+plural(n,'первое место','первых места','первых мест');
+function sortRanks(rows){
+ const wins=new Map(),rest=new Map();
+ for(const row of rows){
+  const key=row.year+'|'+row.name;
+  const target=row.place==='1'?wins:rest;
+  if(!target.has(key))target.set(key,[]);
+  target.get(key).push(row);
+ }
+ const priority=r=>({main:0,local:1,country:2,segment:3,sector:4})[r.category]??5;
+ const byRank=(a,b)=>parseInt(a.place)-parseInt(b.place)||b.year-a.year||priority(a)-priority(b)||serviceIndex(a.slug)-serviceIndex(b.slug)||a.name.localeCompare(b.name,'ru');
+ const byScope=(a,b)=>priority(a)-priority(b)||a.detail.split(':').length-b.detail.split(':').length||a.detail.localeCompare(b.detail,'ru');
+ const winners=Array.from(wins.values(),g=>g.sort(byScope)).sort(([a],[b])=>b.year-a.year||serviceIndex(a.slug)-serviceIndex(b.slug)||a.name.localeCompare(b.name,'ru'));
+ const others=Array.from(rest.values(),g=>g.sort(byRank)).sort(([a],[b])=>byRank(a,b));
+ return {winners,others};
+}
+function winReference(r){
+ const label=r.detail==='Framework Django'?'Django':(r.detail||r.type).replace(/: /g,' → ');
+ const desc=[r.name,r.type,r.detail,'1-е место',r.year].filter(Boolean).join(' · ');
+ return `<a class="winLink" href="${rankText(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="${rankText(desc)}" title="${rankText(desc)}">${rankText(label)}&nbsp;↗</a>`;
+}
+function winningRows(groups){
+ const years=rankUnique(groups.map(([r])=>r.year));
+ return join(years.map(year=>{
+  const rows=groups.filter(([r])=>r.year===year);
+  const title=winCount(rows.flat().length)+' · '+year;
+  return `<div class="winning"><h3>${title}</h3>
+   <table class="firstTable" aria-label="${title}, Рейтинг Рунета">
+   <thead><tr><th scope="col">Место</th><th scope="col">Направление</th><th scope="col">Срезы и ссылки на таблицы</th></tr></thead>
+   <tbody>${join(rows.map(g=>`<tr><td class="winPlace">1<span>-е место</span></td><th scope="row">${rankText(g[0].name)}</th><td><div class="winLinks">${join(g.map(winReference))}</div></td></tr>`))}</tbody></table>
+  </div>`;
+ }));
+}
 function rankList(f){
- const grouped=f.lists.some(rows=>rows.length>1);
+ const {winners,others}=f;
+ const grouped=others.some(rows=>rows.length>1);
  const count=f.result.length;
  const active=f.filtered||f.year!==rankYear(f.source);
- const summary=count+' '+plural(count,'позиция','позиции','позиций')+(f.source==='runet'&&count?' · '+rankUnique(f.result.map(r=>r.name)).length+' '+plural(rankUnique(f.result.map(r=>r.name)).length,'направление','направления','направлений'):'');
+ const dirs=rankUnique(f.result.map(r=>r.name)).length;
+ const summary=count+' '+plural(count,'позиция','позиции','позиций')+(f.source==='runet'&&count?' · '+dirs+' '+plural(dirs,'направление','направления','направлений'):'');
  const tools=`<div class="rankLine"><span role="status" aria-live="polite">${summary}</span>
  ${f.source==='runet'?`<label class="rankFirst"><input type="checkbox" data-ranking="first" ${f.first?'checked':''}>Только первые места</label>`:''}
- ${grouped?`<button type="button" class="reset rankGlobal" data-rank-all aria-expanded="${f.filtered}" aria-controls="rankTable">${f.filtered?'Свернуть все срезы':'Раскрыть все срезы'}</button>`:''}
  ${active?'<button type="button" class="reset" data-rank-clear>Сбросить фильтры</button>':''}</div>`;
  if(!count)return tools+`<p class="rankEmpty">По этим условиям позиций нет. Выберите другой срез или измените запрос.</p>`;
- return tools+`<table class="rankTable" id="rankTable" aria-label="${rankSources.find(([k])=>k===f.source)[1]}, места R52.RU">
+ const head=tools+winningRows(winners);
+ if(!others.length)return head;
+ const disclosure=grouped?`<button type="button" class="reset rankGlobal" data-rank-all aria-expanded="${f.filtered}" aria-controls="rankTable">${f.filtered?'Свернуть все срезы':'Раскрыть все срезы'}</button>`:'';
+ const extraTitle=winners.length?`<h3>Остальные позиции · ${others.flat().length}</h3>`:'';
+ return head+(extraTitle||disclosure?`<div class="rankOther">${extraTitle}${disclosure}</div>`:'')+`<table class="rankTable" id="rankTable" aria-label="${rankSources.find(([k])=>k===f.source)[1]}, ${winners.length?'остальные позиции':'места'} R52.RU">
  <thead><tr><th scope="col">${f.source==='runet'?'Направление':'Рейтинг'}</th><th scope="col">Место</th><th scope="col">${f.source==='runet'?'Рейтинг или срез':'Категория'}</th><th scope="col">Источник</th></tr></thead>
- ${join(f.lists.map((rows,i)=>rankGroup(rows,i,f.filtered)))}</table>`;
+ ${join(others.map((rows,i)=>rankGroup(rows,i,f.filtered)))}</table>`;
 }
 function rankCatalogue(hash){
  const f=rankFilters(Object.fromEntries(new URLSearchParams(hash.split('?')[1]||'')));
  return `<div id="rankPanel">${rankControls(f)}<div class="rankBody">${rankList(f)}</div></div>`;
 }
-
 const moreClients=['Законодательное собрание Нижегородской области','Работа России','Павловская курочка','ОКО','Нижегородец','ФизКульт'];
 const companyLinks=[['/about','О компании'],['/clients','Клиенты'],['/awards','Награды и достижения'],['/industries','Отрасли'],['/regions','География проектов'],['/blog','Лайв'],['/legal','Юридическая информация']];
 const topLinks=[['/services','Услуги'],['/projects','Проекты'],['/about','О компании'],['/contacts','Контакты']];
@@ -1071,23 +1162,28 @@ function footer(){
 function serviceRows(){
  return dirs.map(d=>`<article class="service"><div><h3>${arrow(servPath(d),d.name)}</h3><p>${d.lead}</p>${taglinks(dLinks(d))}</div>${link(servPath(d),media('Знак «'+d.name+'»'),'servmark')}</article>`).join('');
 }
-const rankings=rankSources.map(([id,name])=>({id,name,rows:rankRows.filter(r=>r.source===id)}));
-function rankbox(ix=0){
- const r=rankings[ix], rows=r.rows;
- const get=path=>rows.find(v=>v.url==='https://ratingruneta.ru/'+path+'/');
- const picks=ix===0?[
-  [get('seo/nizhny-novgorod'),'SEO-агентства Нижнего Новгорода и области'],
-  [get('web/fuel'),'Разработка сайтов для топливной отрасли'],
-  [get('web+seo'),'Разработка и продвижение сайтов, основной рейтинг']
- ]:ix===1?[
-  [rows.find(v=>v.url.endsWith('/targeted-advertising/')&&v.year===2025),'Таргетированная реклама в социальных сетях'],
-  [rows.find(v=>v.url.endsWith('/intranet/')&&v.year===2025),'Интранет-системы и корпоративные порталы']
- ]:rows.filter(v=>v.year===2026).sort((a,b)=>+a.place - +b.place).map(v=>[v,v.name+(v.place==='50'?' (разделили место с другими агентствами)':'')]);
- const year=picks[0][0].year;
- const deep='/awards'+(ix?'?source='+r.id:'');
- return `<div class="ratings"><div class="sources" role="group" aria-label="Источник рейтинга">${join(rankings.map((item,k)=>`<button type="button" data-rank="${k}" aria-pressed="${ix===k}">${item.name}</button>`))}</div>${media('Логотип «'+r.name+'»')}<div aria-live="polite"><h3>${r.name} · ${year}</h3>
- <dl class="places">${join(picks.map(([row,label])=>`<div><dt>${row.place} место</dt><dd><a href="${row.url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></dd></div>`))}</dl>
- ${ix?link(deep,'Все позиции '+r.name+' →','quietlink'):''}</div></div>`;
+function rankbox(){
+ const winners=rankFilters({first:'1'}).winners.flat();
+ const local=winners.filter(r=>r.category==='local');
+ const groups=[
+  ['Топливо','Топливная отрасль','Сайты, продвижение и полный цикл'],
+  ['Государственные структуры','Госсектор','Внедрение CRM'],
+  ['Химическая промышленность','Химическая промышленность','Комплексная реклама'],
+  ['Водный транспорт','Водный транспорт','Агентства полного цикла'],
+  ['Экологический консалтинг','Экологический консалтинг','Контекстная реклама и полный цикл'],
+  ['Django','Разработка чат-ботов','Фреймворк Django']
+ ];
+ const areas=groups.map(([q,label,what])=>{
+  const count=winners.filter(r=>r.detail.includes(q)).length;
+  return `<li><a href="#/awards?first=1&amp;q=${encodeURIComponent(q)}"><strong>${label} →</strong><small>${what} · ${winCount(count)}</small></a></li>`;
+ });
+ const region=local.map(r=>`<li><a href="${rankText(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="1-е место, ${rankText(r.name)}, Нижний Новгород и область, 2026">${rankText(shortServices[r.slug]||r.name)} ↗</a></li>`);
+ return `<div class="leaderHome">
+  <div class="leadTotal">${media('Логотип «Рейтинга Рунета»','Формат 8∶5')}<div><h3>Рейтинг Рунета · 2026</h3>
+  <p><strong>${winners.length}</strong> первых мест</p>${link('/awards?first=1','Все первые места →','quietlink')}</div></div>
+  <div class="leadLocal"><h3>Нижний Новгород и область</h3><p>${link('/awards?kind=local&amp;first=1',winCount(local.length)+' →')}</p><ul>${join(region)}</ul></div>
+  <div class="leadSector"><h3>Отрасли и технологии</h3><p>${winCount(winners.length-local.length)}</p><ul>${join(areas)}</ul></div>
+ </div>`;
 }
 function aboutLinks(exclude){return navgroup(companyLinks.filter(([p])=>p!==exclude))}
 function groupPage(d){
@@ -1184,7 +1280,7 @@ function home(f){
  return firstScreen+section(title('Услуги')+serviceRows(),'services')+
  section(title('Проекты','С 1999 года помогаем компаниям продавать и обслуживать клиентов в интернете.')+cardGrid(projects.slice(0,3))+centerLink('/projects','Все проекты'),'projects')+
  section(title('Доверие','Среди наших клиентов — промышленные предприятия, банки, торговые сети и государственные организации.')+catalogue('trust',f),'trust')+
- section(title('Рейтинги','В 2026 году заняли первые места по 10 направлениям в Нижнем Новгороде и области по версии «Рейтинга Рунета».')+rankbox()+honors+centerLink('/awards','Все рейтинги и срезы'),'ratings')+
+ section(title('Рейтинги')+rankbox()+honors+centerLink('/awards','Все рейтинги и срезы'),'ratings')+
  section(title(lab('/blog'))+`<div class="live">${posts.slice(0,4).map(liveCard).join('')}</div>`+centerLink('/blog','Все статьи'),'live');
 }
 function about(){
@@ -1195,9 +1291,9 @@ function about(){
  section(title('Клиенты и награды')+taglinks([['/clients','Наши клиенты'],['/awards','Награды и достижения']]));
 }
 function awards(hash){
- return heading('Награды и достижения','В 2026 году заняли первые места в 26 срезах «Рейтинга Рунета». В Нижнем Новгороде и области лидируем по 10 направлениям, включая SEO, контекстную рекламу и внедрение CRM.')+
+ return heading('Награды и достижения','В 2026 году заняли 26 первых мест в «Рейтинге Рунета». Лидируем по 10 направлениям в Нижнем Новгороде и области, в 15 отраслевых срезах и в разработке чат-ботов на Django.')+
  section(rankCatalogue(hash),'award-list')+
-section(title('Дипломы и сертификаты')+`<div class="three">${join([['RUWARD · 2017','99-е место в «Золотой сотне российского диджитала».','Диплом RUWARD'],['ТПП РФ','Состоим в Торгово-промышленной палате Российской Федерации.','Свидетельство ТПП'],['ISO 9001:2015','Система менеджмента качества прошла сертификацию.','Сертификат ISO']].map(([h,p,img])=>`<div class="item award">${media(img,'3 × 4')}<h3>${h}</h3><p>${p}</p></div>`))}</div>`)+section(aboutLinks('/awards'));
+section(title('Дипломы и сертификаты')+`<div class="three">${join([['«Золотая сотня» RUWARD','Вошли в сотню ведущих digital-агентств России в <a href="https://ruward.ru/index-ruward/golden100-2015/" target="_blank" rel="noopener noreferrer">2015</a> и <a href="https://ruward.ru/index-ruward/golden100-2017/" target="_blank" rel="noopener noreferrer">2017</a> годах.','Диплом RUWARD'],['ТПП РФ','Состоим в Торгово-промышленной палате Российской Федерации.','Свидетельство ТПП'],['ISO 9001:2015','Система менеджмента качества прошла сертификацию.','Сертификат ISO']].map(([h,p,img])=>`<div class="item award">${media(img,'3 × 4')}<h3>${h}</h3><p>${p}</p></div>`))}</div>`)+section(aboutLinks('/awards'));
 }
 function directory(regional){
  const p=regional?'/regions':'/industries';
@@ -1381,10 +1477,7 @@ document.addEventListener('click',e=>{
  if(hit.matches('[data-field],[data-reset]')){updateFilters(hit);return}
  if(hit.matches('[data-provider],[data-rank-clear]')){refreshRanks(hit);return}
  if(hit.matches('[data-extras],[data-rank-all]')){toggleRanks(hit);return}
- if(hit.matches('[data-rank]')){
-   const box=hit.closest('.ratings'),key=+hit.dataset.rank;
-   box.outerHTML=rankbox(key);one('[data-rank="'+key+'"]').focus({preventScroll:true});return
- }
+
  if(hit.matches('[data-open]')){
    collapse();const form=one('form',dialog);
    populate(form);one('.notice',dialog).hidden=true;
